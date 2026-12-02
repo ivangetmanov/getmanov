@@ -1,7 +1,10 @@
 ---
-const { locale, animal, articleSlug } = Astro.props as { locale: "ru" | "en" | "sr"; animal: "dog" | "cat"; articleSlug: string };
+import { petArticleToolLocalization } from "../data/pet-article-tool-localization";
+
+const { locale, animal, articleSlug } = Astro.props as { locale: "ru" | "en" | "sr" | "hu" | "uk" | "de"; animal: "dog" | "cat"; articleSlug: string };
 const isEnglish = locale === "en";
 const isSerbian = locale === "sr";
+const localizedCopy = locale === "hu" || locale === "uk" || locale === "de" ? petArticleToolLocalization[locale].checklist : undefined;
 const isDog = animal === "dog";
 const itemsByLocale = {
   ru: {
@@ -74,17 +77,21 @@ const itemsByLocale = {
     ],
   },
 };
-const items = itemsByLocale[locale][animal];
+const items = localizedCopy?.[animal] ?? itemsByLocale[locale as "ru" | "en" | "sr"][animal];
+const eyebrow = localizedCopy?.eyebrow ?? (isEnglish ? "Pre-trip checklist" : isSerbian ? "Kontrolna lista pred put" : "Чек-лист перед поездкой");
+const heading = localizedCopy ? (isDog ? localizedCopy.dogTitle : localizedCopy.catTitle) : isEnglish ? isDog ? "Check your dog's preparation" : "Check your cat's preparation" : isSerbian ? isDog ? "Priprema psa za boravak" : "Priprema mačke za boravak" : isDog ? "Проверьте подготовку собаки" : "Проверьте подготовку кошки";
+const initialProgress = localizedCopy?.progress(0, items.length) ?? (isEnglish ? `Checked: 0 of ${items.length}` : isSerbian ? `Označeno: 0 od ${items.length}` : `Отмечено: 0 из ${items.length}`);
+const note = localizedCopy?.note ?? (isEnglish ? "Selections are stored only on this page and reset when it is reloaded." : isSerbian ? "Oznake se čuvaju samo na ovoj stranici i brišu se kada je ponovo učitate." : "Отметки хранятся только на этой странице и сбросятся после обновления.");
 ---
 
 <section class="pet-article-tool pet-article-checklist" data-article-checklist data-tool-type={`${animal}_preparation_checklist`} data-article-slug={articleSlug} data-locale={locale} aria-labelledby={`${animal}-checklist-title`}>
-  <p class="pet-article-tool__eyebrow">{isEnglish ? "Pre-trip checklist" : isSerbian ? "Kontrolna lista pred put" : "Чек-лист перед поездкой"}</p>
-  <h2 id={`${animal}-checklist-title`}>{isEnglish ? isDog ? "Check your dog's preparation" : "Check your cat's preparation" : isSerbian ? isDog ? "Priprema psa za boravak" : "Priprema mačke za boravak" : isDog ? "Проверьте подготовку собаки" : "Проверьте подготовку кошки"}</h2>
-  <p data-checklist-progress aria-live="polite">{isEnglish ? `Checked: 0 of ${items.length}` : isSerbian ? `Označeno: 0 od ${items.length}` : `Отмечено: 0 из ${items.length}`}</p>
+  <p class="pet-article-tool__eyebrow">{eyebrow}</p>
+  <h2 id={`${animal}-checklist-title`}>{heading}</h2>
+  <p data-checklist-progress aria-live="polite">{initialProgress}</p>
   <div class="pet-article-checklist__items">
     {items.map((item) => <label><input type="checkbox" /><span>{item}</span></label>)}
   </div>
-  <p class="pet-article-checklist__note">{isEnglish ? "Selections are stored only on this page and reset when it is reloaded." : isSerbian ? "Oznake se čuvaju samo na ovoj stranici i brišu se kada je ponovo učitate." : "Отметки хранятся только на этой странице и сбросятся после обновления."}</p>
+  <p class="pet-article-checklist__note">{note}</p>
 </section>
 
 <script>
@@ -93,9 +100,11 @@ const items = itemsByLocale[locale][animal];
     const progress = root.querySelector<HTMLElement>('[data-checklist-progress]');
     const isEnglish = root.dataset.locale === 'en';
     const isSerbian = root.dataset.locale === 'sr';
+    const locale = root.dataset.locale;
+    const progressText = { hu: (checked, total) => `Ellenőrizve: ${checked}/${total}`, uk: (checked, total) => `Позначено: ${checked} з ${total}`, de: (checked, total) => `Erledigt: ${checked} von ${total}` }[locale];
     inputs.forEach((input) => input.addEventListener('change', () => {
       const checked = inputs.filter((item) => item.checked).length;
-      if (progress) progress.textContent = isEnglish ? `Checked: ${checked} of ${inputs.length}` : isSerbian ? `Označeno: ${checked} od ${inputs.length}` : `Отмечено: ${checked} из ${inputs.length}`;
+      if (progress) progress.textContent = progressText ? progressText(checked, inputs.length) : isEnglish ? `Checked: ${checked} of ${inputs.length}` : isSerbian ? `Označeno: ${checked} od ${inputs.length}` : `Отмечено: ${checked} из ${inputs.length}`;
       if (typeof window.gtag === 'function') {
         window.gtag('event', 'pet_sitting_article_checklist_interaction', {
           article_slug: root.dataset.articleSlug,

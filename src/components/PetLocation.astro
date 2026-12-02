@@ -1,23 +1,29 @@
 ---
-const { locale = "ru" } = Astro.props as { locale?: "ru" | "en" | "sr" };
-const isEnglish = locale === "en";
-const isSerbian = locale === "sr";
+const { locale = "ru" } = Astro.props as { locale?: "ru" | "en" | "sr" | "hu" | "uk" | "de" };
+const copy = {
+  ru: { eyebrow: "Где проходит передержка", place: "Петроварадин, Нови-Сад", address: "Точный адрес отправим перед знакомством или передержкой.", map: "Карта района Петроварадин без точного адреса", privacy: "На карте показан район, а не точка нашего дома." },
+  en: { eyebrow: "Where the stay takes place", place: "Petrovaradin, Novi Sad", address: "We will send the exact address before the introduction or stay.", map: "Approximate Petrovaradin area map", privacy: "The map shows the general area, not our home." },
+  sr: { eyebrow: "Gde ljubimac boravi", place: "Petrovaradin, Novi Sad", address: "Tačnu adresu šaljemo pre upoznavanja ili boravka.", map: "Približna mapa Petrovaradina", privacy: "Mapa prikazuje šire područje, ne lokaciju našeg doma." },
+  hu: { eyebrow: "Hol történik a felügyelet?", place: "Petrovaradin, Novi Sad (Újvidék)", address: "A pontos címet az ismerkedés vagy a felügyelet előtt küldjük el.", map: "Petrovaradin hozzávetőleges térképe", privacy: "A térkép a környéket mutatja, nem az otthonunk címét." },
+  uk: { eyebrow: "Де відбувається перетримка", place: "Петроварадин, Новий Сад", address: "Точну адресу надішлемо перед знайомством або перетримкою.", map: "Приблизна карта району Петроварадина", privacy: "На карті показано район, а не адресу нашого дому." },
+  de: { eyebrow: "Wo die Betreuung stattfindet", place: "Petrovaradin, Novi Sad", address: "Die genaue Adresse senden wir vor dem Kennenlernen oder Aufenthalt.", map: "Ungefähre Karte von Petrovaradin", privacy: "Die Karte zeigt das Gebiet, nicht die Adresse unseres Zuhauses." },
+}[locale];
 const mapUrl = "https://www.openstreetmap.org/export/embed.html?bbox=19.84%2C45.235%2C19.90%2C45.275&layer=mapnik";
 ---
 
 <section class="pet-location" aria-labelledby="pet-location-title">
   <div class="pet-location__copy">
-    <p class="eyebrow">{isEnglish ? "Where the stay takes place" : isSerbian ? "Gde ljubimac boravi" : "Где проходит передержка"}</p>
-    <h2 id="pet-location-title">{isEnglish ? "Petrovaradin, Novi Sad" : isSerbian ? "Petrovaradin, Novi Sad" : "Петроварадин, Нови-Сад"}</h2>
-    <p>{isEnglish ? "We will send the exact address before the introduction or stay." : isSerbian ? "Tačnu adresu šaljemo pre upoznavanja ili boravka." : "Точный адрес отправим перед знакомством или передержкой."}</p>
+    <p class="eyebrow">{copy.eyebrow}</p>
+    <h2 id="pet-location-title">{copy.place}</h2>
+    <p>{copy.address}</p>
   </div>
   <div class="pet-location__map">
     <iframe
       src={mapUrl}
-      title={isEnglish ? "Approximate Petrovaradin area map" : isSerbian ? "Približna mapa Petrovaradina" : "Карта района Петроварадин без точного адреса"}
+      title={copy.map}
       loading="lazy"
       referrerpolicy="no-referrer-when-downgrade"
     ></iframe>
-    <span>{isEnglish ? "The map shows the general area, not our home." : isSerbian ? "Mapa prikazuje šire područje, ne lokaciju našeg doma." : "На карте показан район, а не точка нашего дома."}</span>
+    <span>{copy.privacy}</span>
   </div>
 </section>

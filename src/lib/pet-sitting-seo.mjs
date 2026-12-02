@@ -22,7 +22,7 @@ export function petSittingWebsiteEntity() {
     "@id": petSittingSchemaIds.website,
     url: `${siteOrigin}/`,
     name: "GETMANOV",
-    inLanguage: ["en", "ru", "sr-Latn"],
+    inLanguage: ["en", "ru", "sr-Latn", "hu", "uk", "de"],
     publisher: { "@id": petSittingSchemaIds.ivan },
   };
 }

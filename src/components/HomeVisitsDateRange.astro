@@ -1,18 +1,23 @@
 ---
-const { locale = "ru" } = Astro.props as { locale?: "ru" | "en" | "sr" };
+const { locale = "ru" } = Astro.props as { locale?: "ru" | "en" | "sr" | "hu" | "uk" | "de" };
 const isEnglish = locale === "en";
 const isSerbian = locale === "sr";
+const copy = {
+  hu: { dates: "Dátumok", choose: "Válassza ki az első napot.", month: "Hónapváltás", previous: "Előző hónap", next: "Következő hónap" },
+  uk: { dates: "Дати", choose: "Виберіть перший день.", month: "Перегляд місяців", previous: "Попередній місяць", next: "Наступний місяць" },
+  de: { dates: "Termine", choose: "Wählen Sie den ersten Tag.", month: "Monatsnavigation", previous: "Vorheriger Monat", next: "Nächster Monat" },
+}[locale as "hu" | "uk" | "de"];
 ---
 
 <div class="visit-dates" data-home-visit-dates data-locale={locale}>
   <div class="visit-dates__header">
     <div>
-      <strong>{isEnglish ? "Dates" : isSerbian ? "Datumi" : "Даты"}</strong>
-      <p data-date-status aria-live="polite">{isEnglish ? "Choose the first day." : isSerbian ? "Najpre izaberite prvi dan." : "Сначала выберите первый день."}</p>
+      <strong>{copy?.dates ?? (isEnglish ? "Dates" : isSerbian ? "Datumi" : "Даты")}</strong>
+      <p data-date-status aria-live="polite">{copy?.choose ?? (isEnglish ? "Choose the first day." : isSerbian ? "Najpre izaberite prvi dan." : "Сначала выберите первый день.")}</p>
     </div>
-    <div class="visit-dates__controls" aria-label={isEnglish ? "Month navigation" : isSerbian ? "Promena meseca" : "Навигация по месяцам"}>
-      <button type="button" data-date-prev aria-label={isEnglish ? "Previous month" : isSerbian ? "Prethodni mesec" : "Предыдущий месяц"}>←</button>
-      <button type="button" data-date-next aria-label={isEnglish ? "Next month" : isSerbian ? "Sledeći mesec" : "Следующий месяц"}>→</button>
+    <div class="visit-dates__controls" aria-label={copy?.month ?? (isEnglish ? "Month navigation" : isSerbian ? "Promena meseca" : "Навигация по месяцам")}>
+      <button type="button" data-date-prev aria-label={copy?.previous ?? (isEnglish ? "Previous month" : isSerbian ? "Prethodni mesec" : "Предыдущий месяц")}>←</button>
+      <button type="button" data-date-next aria-label={copy?.next ?? (isEnglish ? "Next month" : isSerbian ? "Sledeći mesec" : "Следующий месяц")}>→</button>
     </div>
   </div>
   <div class="visit-dates__month" data-date-month></div>
@@ -24,8 +29,15 @@ const isSerbian = locale === "sr";
   document.querySelectorAll('[data-home-visit-dates]').forEach((root) => {
     if (root.dataset.ready === 'true') return;
     root.dataset.ready = 'true';
-    const isEnglish = root.dataset.locale === 'en';
-    const isSerbian = root.dataset.locale === 'sr';
+    const locale = root.dataset.locale || 'ru';
+    const isEnglish = locale === 'en';
+    const isSerbian = locale === 'sr';
+    const localeCode = ({ ru: 'ru-RU', en: 'en-GB', sr: 'sr-Latn-RS', hu: 'hu-HU', uk: 'uk-UA', de: 'de-DE' })[locale] || 'ru-RU';
+    const messages = {
+      hu: { first: 'Válassza ki az első napot.', last: (date) => `${date} — válassza ki az utolsó napot.` },
+      uk: { first: 'Виберіть перший день.', last: (date) => `${date} — тепер виберіть останній день.` },
+      de: { first: 'Wählen Sie den ersten Tag.', last: (date) => `${date} — wählen Sie nun den letzten Tag.` },
+    }[locale];
     const monthNode = root.querySelector('[data-date-month]');
     const status = root.querySelector('[data-date-status]');
     const fromInput = root.querySelector('[data-date-from]');
@@ -35,12 +47,8 @@ const isSerbian = locale === "sr";
     let cursor = new Date(today.getFullYear(), today.getMonth(), 1);
     let start = '';
     let end = '';
-    const monthNames = isEnglish
-      ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-      : isSerbian
-        ? ['januar', 'februar', 'mart', 'april', 'maj', 'jun', 'jul', 'avgust', 'septembar', 'oktobar', 'novembar', 'decembar']
-        : ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
-    const weekdays = isEnglish ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] : isSerbian ? ['pon', 'uto', 'sre', 'čet', 'pet', 'sub', 'ned'] : ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+    const monthNames = Array.from({ length: 12 }, (_, month) => new Intl.DateTimeFormat(localeCode, { month: 'long' }).format(new Date(2024, month, 1)));
+    const weekdays = Array.from({ length: 7 }, (_, day) => new Intl.DateTimeFormat(localeCode, { weekday: 'short' }).format(new Date(2024, 0, day + 1)));
 
     function toKey(year, month, day) {
       return `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
@@ -50,7 +58,7 @@ const isSerbian = locale === "sr";
       return new Date(year, month - 1, day);
     }
     function formatDate(key) {
-      return new Intl.DateTimeFormat(isEnglish ? 'en-GB' : isSerbian ? 'sr-Latn' : 'ru-RU', { day: 'numeric', month: 'long' }).format(fromKey(key));
+      return new Intl.DateTimeFormat(localeCode, { day: 'numeric', month: 'long' }).format(fromKey(key));
     }
     function sync() {
       root.dataset.dateFrom = start;
@@ -60,9 +68,9 @@ const isSerbian = locale === "sr";
       fromInput.setAttribute('value', start);
       toInput.setAttribute('value', end);
       status.textContent = !start
-        ? isEnglish ? 'Choose the first day.' : isSerbian ? 'Najpre izaberite prvi dan.' : 'Сначала выберите первый день.'
+        ? messages?.first ?? (isEnglish ? 'Choose the first day.' : isSerbian ? 'Najpre izaberite prvi dan.' : 'Сначала выберите первый день.')
         : !end
-          ? isEnglish ? `${formatDate(start)} — now choose the last day.` : isSerbian ? `${formatDate(start)} — sada izaberite poslednji dan.` : `${formatDate(start)} — теперь выберите последний день.`
+          ? messages?.last(formatDate(start)) ?? (isEnglish ? `${formatDate(start)} — now choose the last day.` : isSerbian ? `${formatDate(start)} — sada izaberite poslednji dan.` : `${formatDate(start)} — теперь выберите последний день.`)
           : `${formatDate(start)} — ${formatDate(end)}`;
       root.dispatchEvent(new CustomEvent('homevisit-dates-change', { bubbles: true, detail: { dateFrom: start, dateTo: end } }));
       render();
@@ -104,7 +112,7 @@ const isSerbian = locale === "sr";
         button.classList.toggle('is-start', key === start);
         button.classList.toggle('is-end', key === end);
         button.classList.toggle('is-range', Boolean(start && end && key > start && key < end));
-        button.setAttribute('aria-label', new Intl.DateTimeFormat(isEnglish ? 'en-GB' : isSerbian ? 'sr-Latn' : 'ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(year, month, day)));
+        button.setAttribute('aria-label', new Intl.DateTimeFormat(localeCode, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(year, month, day)));
         button.addEventListener('click', () => selectDate(key));
         grid.append(button);
       }

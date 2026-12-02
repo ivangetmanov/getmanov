@@ -1,0 +1,84 @@
+---
+import PetSittingArticleLayout from "../layouts/PetSittingArticleLayout.astro";
+import PetSittingArticleInteraction from "./PetSittingArticleInteraction.astro";
+import { petSittingArticleGuides } from "../data/pet-sitting";
+import { petSittingBusiness } from "../lib/pet-sitting-business.mjs";
+import { localizedPetArticles } from "../data/pet-sitting-localized-articles";
+
+const { locale, slug } = Astro.props as { locale: "hu" | "uk" | "de"; slug: string };
+const article = localizedPetArticles[locale]?.[slug];
+if (!article) throw new Error(`Missing localized pet-sitting article: ${locale}/${slug}`);
+const guide = petSittingArticleGuides.find((item) => item.slug === slug);
+const canonical = guide?.[locale].href ?? `/${locale}/novi-sad/pet-sitting/${slug}/`;
+const servicePath = petSittingBusiness.pagePaths[locale][article.service];
+const imageBySlug: Record<string, string> = {
+  "pet-sitter-vs-boarding": "/images/pet-sitting/dog-guest-02.webp",
+  "can-cat-stay-alone-for-a-week": "/images/pet-sitting/cat-guest-04.webp",
+  "prepare-dog-for-boarding": "/images/pet-sitting/dog-guest-06.webp",
+  "prepare-cat-for-boarding": "/images/pet-sitting/cat-guest-05.webp",
+  prices: "/images/pet-sitting/main-hero.webp",
+};
+const heroImage = imageBySlug[slug];
+const portrait = slug !== "prices";
+const frontmatter = {
+  locale,
+  title: article.title,
+  headline: article.headline,
+  description: article.description,
+  canonical,
+  servicePath,
+  heroImage,
+  heroImageAlt: article.alt,
+  heroImageWidth: portrait ? 720 : 1290,
+  heroImageHeight: portrait ? 1280 : 1039,
+  datePublished: article.published,
+  dateModified: article.modified,
+  faq: article.faq,
+};
+const hasInteractions = slug !== "prices";
+const faqTitle = { hu: "Gyakori kérdések", uk: "Поширені запитання", de: "Häufige Fragen" }[locale];
+const tableLabels = { hu: ["Szolgáltatás", "Példaár", "Megjegyzés"], uk: ["Послуга", "Приклад ціни", "Примітка"], de: ["Leistung", "Preisbeispiel", "Hinweis"] }[locale];
+const sourcesTitle = { hu: "Források", uk: "Джерела", de: "Quellen" }[locale];
+const homeVisitLabel = { hu: "Ismerje meg az otthoni látogatásokat és azok díjait", uk: "Детальніше про візити додому та їхню вартість", de: "Mehr zu Hausbesuchen und Preisen" }[locale];
+---
+
+<PetSittingArticleLayout frontmatter={frontmatter}>
+  <article class="pet-article__body">
+    <h1>{article.headline}</h1>
+    <p><strong>{article.lead}</strong></p>
+    <figure class="pet-article-media">
+      <img src={heroImage} alt={article.alt} width={frontmatter.heroImageWidth} height={frontmatter.heroImageHeight} loading="eager" />
+      <figcaption>{article.alt}</figcaption>
+    </figure>
+    {hasInteractions && <PetSittingArticleInteraction locale={locale} articleSlug={slug} placement="helper" />}
+    {slug === "prices" && article.priceRows && <div class="pet-article-table-wrap"><table><thead><tr>{tableLabels.map((label) => <th scope="col">{label}</th>)}</tr></thead><tbody>{article.priceRows.map((row) => <tr><th scope="row">{row.service}</th><td>{row.price}</td><td>{row.note}</td></tr>)}</tbody></table></div>}
+    {slug === "prices" && <p><a href={petSittingBusiness.pagePaths[locale].homeVisits}>{homeVisitLabel}</a></p>}
+    {article.sections.map((section, index) => (
+      <section>
+        <h2>{section.heading}</h2>
+        {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        {section.bullets && <ul>{section.bullets.map((item) => <li>{item}</li>)}</ul>}
+        {hasInteractions && index === 1 && <PetSittingArticleInteraction locale={locale} articleSlug={slug} placement="booking" />}
+      </section>
+    ))}
+    {article.sources && <section><h2>{sourcesTitle}</h2><ul>{article.sources.map((source) => <li><a href={source.href} rel="noreferrer">{source.label}</a></li>)}</ul></section>}
+    <section class="pet-article-faq"><h2>{faqTitle}</h2>{article.faq.map((item) => <details><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>
+  </article>
+</PetSittingArticleLayout>
+
+<style is:global>
+  .pet-article__body { max-width:820px; margin-inline:auto; }
+  .pet-article__body h1 { margin:1.2rem 0 1rem; font-size:clamp(36px,6vw,58px); line-height:1.08; letter-spacing:-.04em; }
+  .pet-article__body>p:first-of-type { font-size:19px; line-height:1.65; }
+  .pet-article__body section { margin:2.5rem 0; }
+  .pet-article__body h2 { margin:2.8rem 0 .9rem; font-size:clamp(26px,4vw,36px); line-height:1.16; }
+  .pet-article__body p,.pet-article__body li { font-size:17px; line-height:1.72; }
+  .pet-article__body li+li { margin-top:.55rem; }
+  .pet-article-table-wrap { overflow-x:auto; margin:2rem 0; }
+  .pet-article__body table { width:100%; border-collapse:collapse; font-size:15px; }
+  .pet-article__body th,.pet-article__body td { min-width:145px; border:1px solid var(--pet-line); padding:12px; text-align:left; vertical-align:top; }
+  .pet-article__body thead { background:#eef3ef; }
+  .pet-article-faq details { margin:.7rem 0; border:1px solid var(--pet-line); border-radius:10px; background:#fff; }
+  .pet-article-faq summary { padding:15px 18px; cursor:pointer; font-weight:780; }
+  .pet-article-faq details p { margin:0; padding:0 18px 18px; }
+</style>

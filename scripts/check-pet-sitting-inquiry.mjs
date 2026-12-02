@@ -114,6 +114,22 @@ assert.match(homeVisitNotification, /Visits per day: 2/);
 assert.match(homeVisitNotification, /Comment: Food, water, litter box and play\./);
 assert.match(homeVisitNotification, /Estimated price: 9,000 RSD \(1,500 RSD × 6\)/);
 assert.doesNotMatch(homeVisitNotification, /Number of pets|Medication \/ special care/);
+for (const locale of ["hu", "uk", "de"]) {
+  const boardingResult = preparePetSittingInquiry({
+    ...validPayload,
+    locale,
+    sourcePage: `/${locale}/novi-sad/pet-sitting/dogs/`,
+  });
+  assert.equal(boardingResult.ok, true, `${locale} boarding enquiries must be accepted`);
+  assert.equal(boardingResult.inquiry.quote.total, 4000, `${locale} boarding must keep the existing rate`);
+  const homeVisitResult = preparePetSittingInquiry({
+    ...validHomeVisitPayload,
+    locale,
+    sourcePage: `/${locale}/novi-sad/pet-sitting/home-visits/`,
+  });
+  assert.equal(homeVisitResult.ok, true, `${locale} home-visit enquiries must be accepted`);
+  assert.equal(homeVisitResult.inquiry.quote.total, 9000, `${locale} home visits must keep the existing quote`);
+}
 assert.deepEqual(
   preparePetSittingInquiry({ ...validHomeVisitPayload, sourcePage: "/en/novi-sad/pet-sitting/" }),
   { ok: false, error: "invalid_source" },

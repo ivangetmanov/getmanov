@@ -11,6 +11,7 @@ assert.deepEqual(homeVisitGeoJson.features.map((feature) => feature.properties.z
 assert(homeVisitGeoJson.features.every((feature) => feature.geometry.type === "Polygon"));
 assert(!JSON.stringify(homeVisitGeoJson.features).toLowerCase().includes("home"), "Service-area GeoJSON must not contain a home marker or label");
 const locales = ["ru", "en"];
+const serviceLocales = ["ru", "en", "sr", "hu", "uk", "de"];
 const serviceKinds = ["main", "dogs", "cats", "homeVisits"];
 const servicePath = (locale, kind) => `/${locale}/novi-sad/pet-sitting/${kind === "main" ? "" : kind === "homeVisits" ? "home-visits/" : `${kind}/`}`;
 const articlePath = (locale, slug) => `/${locale}/novi-sad/pet-sitting/${slug}/`;
@@ -123,14 +124,20 @@ function validateHead(document, path, locale, expectedCounterpart, expectedImage
   const title = document.querySelector("title")?.textContent;
   const description = document.querySelector('meta[name="description"]')?.content;
   const canonicalUrl = absolute(path);
-  assert.equal(document.documentElement.lang, locale, `${path} needs the correct document language`);
+  const languageTag = locale === "sr" ? "sr-Latn" : locale;
+  assert.equal(document.documentElement.lang, languageTag, `${path} needs the correct document language`);
   assert.equal(document.querySelectorAll('link[rel="canonical"]').length, 1, `${path} needs one canonical`);
   assert.equal(document.querySelector('link[rel="canonical"]')?.href, canonicalUrl, `${path} needs a self-referencing canonical`);
   assert.equal(document.querySelector('meta[name="robots"]')?.content, "index,follow,max-image-preview:large", `${path} must be indexable with large image previews`);
+  const localePath = (targetLocale) => canonicalUrl.replace(/^https:\/\/getmanov\.com\/(?:ru|en|sr|hu|uk|de)(?=\/)/, `https://getmanov.com/${targetLocale}`);
   const expectedAlternates = {
-    ru: locale === "ru" ? canonicalUrl : absolute(expectedCounterpart),
-    en: locale === "en" ? canonicalUrl : absolute(expectedCounterpart),
-    "x-default": locale === "en" ? canonicalUrl : absolute(expectedCounterpart),
+    ru: localePath("ru"),
+    en: localePath("en"),
+    "sr-Latn": localePath("sr"),
+    hu: localePath("hu"),
+    uk: localePath("uk"),
+    de: localePath("de"),
+    "x-default": localePath("en"),
   };
   for (const [hreflang, href] of Object.entries(expectedAlternates)) {
     assert.equal(document.querySelector(`link[rel="alternate"][hreflang="${hreflang}"]`)?.href, href, `${path} has the wrong ${hreflang} alternate`);
@@ -204,7 +211,7 @@ const serviceSignatures = new Map();
 const allTitles = [];
 const allDescriptions = [];
 const allCanonicalUrls = [];
-for (const locale of locales) {
+for (const locale of serviceLocales) {
   for (const kind of serviceKinds) {
     const path = servicePath(locale, kind);
     const { document } = await renderedDocument(path);
@@ -218,7 +225,7 @@ for (const locale of locales) {
     const graph = schemaGraph(document, path);
     auditedGraphs.push(graph);
     const { webPage, image } = validateCommonGraph(graph, path, head, expectedImage, width, height);
-    assert.equal(webPage.inLanguage, locale, `${path} WebPage language must match the document`);
+    assert.equal(webPage.inLanguage, locale === "sr" ? "sr-Latn" : locale, `${path} WebPage language must match the document`);
     const service = entityOfType(graph, "Service", path);
     assert.equal(service["@id"], petSittingSchemaIds.services[kind], `${path} needs its stable service entity`);
     assert.equal(service.description, head.description);
@@ -257,24 +264,37 @@ for (const locale of locales) {
       serviceSignatures.set(kind, signature);
     }
     const bodyText = document.body.textContent;
-    if (locale === "ru") {
-      assert.match(bodyText, /Аня и Ваня/, `${path} should use the conversational RU pair wording`);
-      assert.doesNotMatch(bodyText, /Аня и Иван/, `${path} should not use the formal name in the visible RU pair wording`);
-    } else {
-      assert.match(bodyText, /Anna and Ivan/, `${path} should retain the English pair wording`);
-      assert.doesNotMatch(bodyText, /Anna and Vanya/);
-    }
+    const pairWording = {
+      ru: "Аня и Ваня",
+      en: "Anna and Ivan",
+      sr: "Ana i Ivan",
+      hu: "Anna és Ivan",
+      uk: "Анна та Іван",
+      de: "Anna und Ivan",
+    }[locale];
+    assert(bodyText.includes(pairWording), `${path} should use the localized pair wording`);
+    if (locale === "ru") assert.doesNotMatch(bodyText, /Аня и Иван/, `${path} should use the conversational RU pair wording`);
+    if (locale === "en") assert.doesNotMatch(bodyText, /Anna and Vanya/);
     if (kind === "main") {
-      const expectedHeroAlt = locale === "ru" ? "Аня с нашим котом" : "Anna holding one of our cats";
+      const expectedHeroAlt = {
+        ru: "Аня с нашим котом",
+        en: "Anna holding one of our cats",
+        sr: "Ana drži jednu od naših mačaka",
+        hu: "Anna az egyik macskájával",
+        uk: "Анна тримає на руках одного зі своїх котів",
+        de: "Anna hält eine ihrer Katzen im Arm",
+      }[locale];
       assert.equal(hero.getAttribute("alt"), expectedHeroAlt, `${path} needs image-grounded hero alt text`);
       assert.equal(document.querySelector('meta[property="og:image:alt"]')?.content, expectedHeroAlt);
       assert.equal(document.querySelector('meta[name="twitter:image:alt"]')?.content, expectedHeroAlt);
-      const capacityQuestion = locale === "ru"
-        ? "Сколько животных у вас бывает одновременно?"
-        : "How many guest pets do you host at once?";
-      const expectedCapacityAnswer = locale === "ru"
-        ? "Одновременно берём максимум двух гостевых животных — и только от одних хозяев. То есть к вашему питомцу не подселим незнакомое животное другого клиента."
-        : "We host no more than two guest pets at once, and only from the same owners. We won’t place an unfamiliar animal from another client with your pet.";
+      const [capacityQuestion, expectedCapacityAnswer] = {
+        ru: ["Сколько животных у вас бывает одновременно?", "Одновременно берём максимум двух гостевых животных — и только от одних хозяев. То есть к вашему питомцу не подселим незнакомое животное другого клиента."],
+        en: ["How many guest pets do you host at once?", "We host no more than two guest pets at once, and only from the same owners. We won’t place an unfamiliar animal from another client with your pet."],
+        sr: ["Koliko ljubimaca čuvate istovremeno?", "Primamo najviše dva ljubimca iz istog domaćinstva. Nećemo smestiti nepoznatu životinju drugog klijenta uz vašeg ljubimca."],
+        hu: ["Hány vendégállatot fogadnak egyszerre?", "Egyszerre legfeljebb két vendégállatot fogadunk, és csak ugyanabból a háztartásból. Kedvencéhez tehát nem kerül egy másik ügyfél ismeretlen állata."],
+        uk: ["Скільки тварин ви приймаєте одночасно?", "Одночасно приймаємо не більш як двох тварин і лише з одного домогосподарства. До вашого улюбленця не підселятимемо тварину іншого клієнта."],
+        de: ["Wie viele Gasttiere nehmen Sie gleichzeitig auf?", "Gleichzeitig betreuen wir höchstens zwei Gasttiere und nur aus demselben Haushalt. Ihr Tier wird also nicht mit einem fremden Tier eines anderen Kunden zusammengebracht."],
+      }[locale];
       const capacityDetails = [...document.querySelectorAll(".faq-list details")]
         .find((details) => details.querySelector("summary")?.textContent.trim() === capacityQuestion);
       assert.equal(capacityDetails?.querySelector("p")?.textContent.trim(), expectedCapacityAnswer);
@@ -311,7 +331,8 @@ for (const locale of locales) {
       assert(document.querySelector('[data-map-canvas][role="application"]'), `${path} needs an accessible interactive map label`);
       assert(document.querySelector(".service-map-legend"), `${path} needs a visible map legend`);
       assert(!document.querySelector('img[src="/images/pet-sitting/home-visits-area.svg"]'), `${path} must not retain the static map`);
-      assert(document.body.textContent.includes("Novi Sad") || document.body.textContent.includes("Нови-Сад"));
+      const localizedCity = { ru: "Нови-Сад", en: "Novi Sad", sr: "Novi Sad", hu: "Újvidék", uk: "Новому Саді", de: "Novi Sad" }[locale];
+      assert(document.body.textContent.includes(localizedCity), `${path} should name its service city in the page language`);
       assert(document.querySelector(`a[href="${servicePath(locale, "main")}"]`), `${path} must link back to boarding`);
       assert(!document.querySelector('[data-pet-calendar]'), `${path} must not reuse the boarding calendar`);
       assert.deepEqual(

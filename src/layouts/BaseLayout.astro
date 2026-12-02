@@ -42,28 +42,29 @@ const hasCaseGalleries = galleryPages.has(Astro.url.pathname);
 const currentPath = Astro.url.pathname.endsWith("/")
   ? Astro.url.pathname
   : `${Astro.url.pathname}/`;
-const petSittingSectionMatch = currentPath.match(/^\/(ru|en|sr)\/novi-sad\/pet-sitting\//);
+const petSittingSectionMatch = currentPath.match(/^\/(ru|en|sr|hu|uk|de)\/novi-sad\/pet-sitting\//);
 const isPetSittingSection = Boolean(petSittingSectionMatch);
-const petSectionLocale = (petSittingSectionMatch?.[1] ?? "en") as "ru" | "en" | "sr";
+const petSectionLocale = (petSittingSectionMatch?.[1] ?? "en") as "ru" | "en" | "sr" | "hu" | "uk" | "de";
 const petSectionBase = `/${petSectionLocale}/novi-sad/pet-sitting/`;
-const petSectionPathForLocale = (locale: "ru" | "en" | "sr") => currentPath.replace(/^\/(?:ru|en|sr)(?=\/)/, `/${locale}`);
+const petSectionPathForLocale = (locale: "ru" | "en" | "sr" | "hu" | "uk" | "de") => currentPath.replace(/^\/(?:ru|en|sr|hu|uk|de)(?=\/)/, `/${locale}`);
 const isHomeVisitsPage = currentPath === `${petSectionBase}home-visits/`;
 const petSectionLabels = {
   ru: { nav: "Уход за питомцами", home: "Главная", dogs: "Собаки", cats: "Кошки", visits: "Выезды домой", guides: "Полезное", explore: "Раздел", all: "Все условия", guideList: "Полезные статьи", boarding: "Домашняя передержка", homeVisits: "Выезды к питомцам домой", city: "Нови-Сад", area: "Петроварадин, Нови-Сад", homeVisitsNote: "Питомец остаётся дома, а мы приезжаем к нему.", boardingNote: "Собаки и кошки живут у нас дома.", contact: "Связаться с Аней", language: "Язык страницы", ru: "Русский", en: "English", sr: "Srpski", author: "Автор", toc: "Содержание" },
   en: { nav: "Pet care", home: "Home", dogs: "Dogs", cats: "Cats", visits: "Home visits", guides: "Guides", explore: "Explore", all: "All details", guideList: "Useful guides", boarding: "Home boarding", homeVisits: "In-home pet sitting", city: "Novi Sad", area: "Petrovaradin, Novi Sad", homeVisitsNote: "Your pet stays home, and we come to them.", boardingNote: "Dogs and cats stay with us in our home.", contact: "Contact Anna", language: "Page language", ru: "Русский", en: "English", sr: "Srpski", author: "Written by", toc: "Table of contents" },
   sr: { nav: "Briga o ljubimcima", home: "Početna", dogs: "Psi", cats: "Mačke", visits: "Obilasci", guides: "Korisno", explore: "Usluge", all: "Svi detalji", guideList: "Korisni vodiči", boarding: "Čuvanje ljubimaca kod nas", homeVisits: "Obilasci ljubimaca kod kuće", city: "Novi Sad", area: "Petrovaradin, Novi Sad", homeVisitsNote: "Ljubimac ostaje kod kuće, a mi dolazimo kod njega.", boardingNote: "Psi i mačke borave kod nas.", contact: "Kontakt sa Anom", language: "Jezik stranice", ru: "Русский", en: "English", sr: "Srpski", author: "Autor", toc: "Sadržaj" },
+  hu: { nav: "Kisállat-felügyelet", home: "Főoldal", dogs: "Kutyák", cats: "Macskák", visits: "Otthoni látogatások", guides: "Útmutatók", explore: "Szolgáltatások", all: "Minden részlet", guideList: "Hasznos útmutatók", boarding: "Felügyelet az otthonunkban", homeVisits: "Kisállat-felügyelet az Ön otthonában", city: "Novi Sad", area: "Petrovaradin, Novi Sad", homeVisitsNote: "Kedvence otthon marad, mi pedig elmegyünk hozzá.", boardingNote: "A kutyák és macskák nálunk, az otthonunkban laknak.", contact: "Kapcsolat Annával", language: "Az oldal nyelve", ru: "Русский", en: "English", sr: "Srpski", author: "Szerző", toc: "Tartalom" },
+  uk: { nav: "Догляд за тваринами", home: "Головна", dogs: "Собаки", cats: "Коти", visits: "Візити додому", guides: "Поради", explore: "Послуги", all: "Усі подробиці", guideList: "Корисні матеріали", boarding: "Перетримка в нашому домі", homeVisits: "Догляд за тваринами вдома", city: "Новий Сад", area: "Петроварадин, Новий Сад", homeVisitsNote: "Улюбленець залишається вдома, а ми приїжджаємо до нього.", boardingNote: "Собаки й коти живуть у нас удома.", contact: "Зв’язатися з Анною", language: "Мова сторінки", ru: "Русский", en: "English", sr: "Srpski", author: "Автор", toc: "Зміст" },
+  de: { nav: "Haustierbetreuung", home: "Startseite", dogs: "Hunde", cats: "Katzen", visits: "Hausbesuche", guides: "Ratgeber", explore: "Leistungen", all: "Alle Details", guideList: "Nützliche Ratgeber", boarding: "Betreuung bei uns zu Hause", homeVisits: "Betreuung bei Ihnen zu Hause", city: "Novi Sad", area: "Petrovaradin, Novi Sad", homeVisitsNote: "Ihr Tier bleibt zu Hause, wir kommen zu ihm.", boardingNote: "Hunde und Katzen wohnen bei uns zu Hause.", contact: "Anna kontaktieren", language: "Seitensprache", ru: "Русский", en: "English", sr: "Srpski", author: "Autor", toc: "Inhalt" },
 }[petSectionLocale];
-const petSectionLocaleNames = petSectionLocale === "sr"
-  ? { ru: "RU", en: "EN", sr: "SR" }
-  : { ru: petSectionLabels.ru, en: petSectionLabels.en, sr: petSectionLabels.sr };
+const petSectionLocaleNames = { ru: "RU", en: "EN", sr: "SR", hu: "HU", uk: "UK", de: "DE" };
 const petSectionTelegram = telegramUrl();
 const petSittingArticleMatch = currentPath.match(
-  /^\/(ru|en|sr)\/novi-sad\/pet-sitting\/([^/]+)\/$/,
+  /^\/(ru|en|sr|hu|uk|de)\/novi-sad\/pet-sitting\/([^/]+)\/$/,
 );
 const isPetSittingArticle = Boolean(
   petSittingArticleMatch && !["cats", "dogs", "home-visits"].includes(petSittingArticleMatch[2]),
 );
-const petArticleLocale = (petSittingArticleMatch?.[1] ?? "en") as "ru" | "en" | "sr";
+const petArticleLocale = (petSittingArticleMatch?.[1] ?? "en") as "ru" | "en" | "sr" | "hu" | "uk" | "de";
 const petArticleSlug = petSittingArticleMatch?.[2] ?? "";
 const petArticleServiceKind = petArticleSlug.includes("cat")
   ? "cats"
@@ -103,6 +104,27 @@ const articleCta = isB2BSeoArticle
           title: petArticleServiceKind === "cats" ? "Čuvanje mačaka" : petArticleServiceKind === "dogs" ? "Čuvanje pasa" : "Čuvanje ljubimaca u Novom Sadu",
           description: "Pogledajte uslove, cene i slobodne termine.",
         }
+      : petArticleLocale === "hu"
+      ? {
+          href: petArticleServicePath,
+          eyebrow: "Otthoni kisállat-felügyelet",
+          title: petArticleServiceKind === "cats" ? "Macskafelügyelet" : petArticleServiceKind === "dogs" ? "Kutyafelügyelet" : "Kisállat-felügyelet Novi Sadban",
+          description: "Feltételek, árak, szabad időpontok és valódi vendégfotók.",
+        }
+      : petArticleLocale === "uk"
+      ? {
+          href: petArticleServicePath,
+          eyebrow: "Домашня перетримка",
+          title: petArticleServiceKind === "cats" ? "Перетримка котів" : petArticleServiceKind === "dogs" ? "Перетримка собак" : "Перетримка тварин у Новому Саді",
+          description: "Умови, ціни, вільні дати та справжні фото наших гостей.",
+        }
+      : petArticleLocale === "de"
+      ? {
+          href: petArticleServicePath,
+          eyebrow: "Betreuung bei uns zu Hause",
+          title: petArticleServiceKind === "cats" ? "Katzenbetreuung" : petArticleServiceKind === "dogs" ? "Hundebetreuung" : "Haustierbetreuung in Novi Sad",
+          description: "Bedingungen, freie Termine, Preise und echte Fotos unserer tierischen Gäste.",
+        }
       : {
           href: petArticleServicePath,
           eyebrow: "Home boarding",
@@ -139,7 +161,7 @@ const criticalStyles = `${globalStyles}\n${markdownStyles}`;
     ))}
     <meta name="robots" content={robots} />
     <meta property="og:type" content={ogType} />
-    <meta property="og:locale" content={lang === "ru" ? "ru_RU" : lang.startsWith("sr") ? "sr_RS" : "en_US"} />
+    <meta property="og:locale" content={lang === "ru" ? "ru_RU" : lang.startsWith("sr") ? "sr_RS" : lang === "hu" ? "hu_HU" : lang === "uk" ? "uk_UA" : lang === "de" ? "de_DE" : "en_US"} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
@@ -219,7 +241,7 @@ const criticalStyles = `${globalStyles}\n${markdownStyles}`;
           window.gtag('event', 'chrome_store_click', parameters);
         }
 
-        const petPage = /^\/(ru|en|sr)\/novi-sad\/pet-sitting(?:\/|$)/.exec(window.location.pathname);
+        const petPage = /^\/(ru|en|sr|hu|uk|de)\/novi-sad\/pet-sitting(?:\/|$)/.exec(window.location.pathname);
         if (petPage) {
           const protocol = targetUrl.protocol.toLowerCase();
           const hostname = targetUrl.hostname.toLowerCase();
@@ -266,24 +288,26 @@ const criticalStyles = `${globalStyles}\n${markdownStyles}`;
       </div>
     )}
 
-    <a class="skip-link" href="#content">{lang === "ru" ? "К основному содержимому" : lang.startsWith("sr") ? "Pređite na glavni sadržaj" : "Skip to content"}</a>
+    <a class="skip-link" href="#content">{lang === "ru" ? "К основному содержимому" : lang.startsWith("sr") ? "Pređite na glavni sadržaj" : lang === "hu" ? "Ugrás a fő tartalomhoz" : lang === "uk" ? "Перейти до основного вмісту" : lang === "de" ? "Zum Hauptinhalt springen" : "Skip to content"}</a>
 
     <header class:list={["site-header", { "site-header--pet": isPetSittingSection }]}>
       <div class="container header-inner">
         <a class="brand" href={isPetSittingSection ? petSectionBase : "/"}>
           <span class="brand-mark">GETMANOV</span>
-          {isPetSittingSection && <span class="pet-brand-context">{petSectionLocale === "ru" ? "Уход за питомцами" : petSectionLocale === "sr" ? "Čuvanje ljubimaca" : "Pet sitting"}</span>}
+          {isPetSittingSection && <span class="pet-brand-context">{petSectionLabels.nav}</span>}
         </a>
 
         {isPetSittingSection ? (
           <nav class="nav pet-nav" aria-label={petSectionLabels.nav}>
-            <a href={petSectionBase} aria-current={currentPath === petSectionBase ? "page" : undefined}>{petSectionLabels.home}</a>
-            <a href={`${petSectionBase}dogs/`} aria-current={currentPath === `${petSectionBase}dogs/` ? "page" : undefined}>{petSectionLabels.dogs}</a>
-            <a href={`${petSectionBase}cats/`} aria-current={currentPath === `${petSectionBase}cats/` ? "page" : undefined}>{petSectionLabels.cats}</a>
-            <a href={`${petSectionBase}home-visits/`} aria-current={currentPath === `${petSectionBase}home-visits/` ? "page" : undefined}>{petSectionLabels.visits}</a>
-            <a href={isHomeVisitsPage ? "#guides" : `${petSectionBase}#guides`}>{petSectionLabels.guides}</a>
+            <span class="pet-nav__links">
+              <a href={petSectionBase} aria-current={currentPath === petSectionBase ? "page" : undefined}>{petSectionLabels.home}</a>
+              <a href={`${petSectionBase}dogs/`} aria-current={currentPath === `${petSectionBase}dogs/` ? "page" : undefined}>{petSectionLabels.dogs}</a>
+              <a href={`${petSectionBase}cats/`} aria-current={currentPath === `${petSectionBase}cats/` ? "page" : undefined}>{petSectionLabels.cats}</a>
+              <a href={`${petSectionBase}home-visits/`} aria-current={currentPath === `${petSectionBase}home-visits/` ? "page" : undefined}>{petSectionLabels.visits}</a>
+              <a href={isHomeVisitsPage ? "#guides" : `${petSectionBase}#guides`}>{petSectionLabels.guides}</a>
+            </span>
             <span class="pet-nav__locales" aria-label={petSectionLabels.language}>
-              {(["ru", "en", "sr"] as const).map((locale, index) => (
+              {(["ru", "en", "sr", "hu", "uk", "de"] as const).map((locale, index) => (
                 <>
                   {index > 0 && <span aria-hidden="true">|</span>}
                   <a href={petSectionPathForLocale(locale)} hreflang={locale === "sr" ? "sr-Latn" : locale} aria-current={petSectionLocale === locale ? "page" : undefined}>{locale.toUpperCase()}</a>
@@ -313,7 +337,7 @@ const criticalStyles = `${globalStyles}\n${markdownStyles}`;
           <slot />
           {hasArticleNavigation && (
             <details class="article-mobile-toc">
-              <summary>{lang === "ru" ? "Содержание" : lang.startsWith("sr") ? "Sadržaj" : "Table of contents"}</summary>
+              <summary>{lang === "ru" ? "Содержание" : lang.startsWith("sr") ? "Sadržaj" : petSectionLabels.toc}</summary>
               <ol class="article-mobile-toc__list"></ol>
             </details>
           )}
@@ -321,7 +345,7 @@ const criticalStyles = `${globalStyles}\n${markdownStyles}`;
 
         {hasArticleNavigation && (
           <aside class="article-toc" aria-labelledby="article-toc-title">
-            <a class="article-author" href="/" aria-label={lang === "ru" ? "Об Иване Гетманове" : lang.startsWith("sr") ? "O Ivanu Getmanovu" : "About Ivan Getmanov"}>
+            <a class="article-author" href="/" aria-label={lang === "ru" ? "Об Иване Гетманове" : lang.startsWith("sr") ? "O Ivanu Getmanovu" : lang === "hu" ? "Ivan Getmanov bemutatása" : lang === "uk" ? "Про Івана Гетманова" : lang === "de" ? "Über Ivan Getmanov" : "About Ivan Getmanov"}>
               <img
                 src="/images/ivan-getmanov.webp"
                 alt=""
@@ -330,14 +354,14 @@ const criticalStyles = `${globalStyles}\n${markdownStyles}`;
                 loading="eager"
               />
               <span>
-                <small>{lang === "ru" ? "Автор" : lang.startsWith("sr") ? "Autor" : "Written by"}</small>
+                <small>{lang === "ru" ? "Автор" : lang.startsWith("sr") ? "Autor" : lang === "hu" ? "Szerző" : lang === "uk" ? "Автор" : lang === "de" ? "Verfasst von" : "Written by"}</small>
                 <strong>Ivan Getmanov</strong>
               </span>
             </a>
 
             <nav>
               <p id="article-toc-title" class="article-toc__title">
-                {lang === "ru" ? "Содержание" : lang.startsWith("sr") ? "Sadržaj" : "Table of contents"}
+                {lang === "ru" ? "Содержание" : lang.startsWith("sr") ? "Sadržaj" : petSectionLabels.toc}
               </p>
               <ol class="article-toc__list"></ol>
             </nav>
@@ -347,7 +371,7 @@ const criticalStyles = `${globalStyles}\n${markdownStyles}`;
                 <small>{articleCta.eyebrow}</small>
                 <strong>{articleCta.title}</strong>
                 <span>{articleCta.description}</span>
-                <b aria-hidden="true">{isPetSittingArticle ? lang === "ru" ? "Посмотреть условия →" : lang.startsWith("sr") ? "Pogledajte uslove →" : "View boarding details →" : "Open tool →"}</b>
+                <b aria-hidden="true">{isPetSittingArticle ? lang === "ru" ? "Посмотреть условия →" : lang.startsWith("sr") ? "Pogledajte uslove →" : lang === "hu" ? "Feltételek megtekintése →" : lang === "uk" ? "Переглянути умови →" : lang === "de" ? "Betreuungsdetails ansehen →" : "View boarding details →" : "Open tool →"}</b>
               </a>
             )}
           </aside>
@@ -376,9 +400,9 @@ const criticalStyles = `${globalStyles}\n${markdownStyles}`;
             <div class="footer-title">{petSectionLabels.contact}</div>
             <div class="footer-text">
               <a href={petSectionTelegram} target="_blank" rel="noreferrer">Telegram</a><br />
-              {(petSectionLocale === "en" || petSectionLocale === "sr") && <PetMessagingLinks locale={petSectionLocale} />}
-              {(petSectionLocale === "en" || petSectionLocale === "sr") && <br />}
-              <span class="footer-locales" aria-label={petSectionLabels.language}>{(["ru", "en", "sr"] as const).map((locale, index) => <>{index > 0 && " | "}<a href={petSectionPathForLocale(locale)} hreflang={locale === "sr" ? "sr-Latn" : locale}>{petSectionLocaleNames[locale]}</a></>)}</span>
+              {petSectionLocale !== "ru" && <PetMessagingLinks locale={petSectionLocale} />}
+              {petSectionLocale !== "ru" && <br />}
+              <span class="footer-locales" aria-label={petSectionLabels.language}>{(["ru", "en", "sr", "hu", "uk", "de"] as const).map((locale, index) => <>{index > 0 && " | "}<a href={petSectionPathForLocale(locale)} hreflang={locale === "sr" ? "sr-Latn" : locale}>{petSectionLocaleNames[locale]}</a></>)}</span>
             </div>
           </div>
         </div>

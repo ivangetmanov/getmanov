@@ -14,4 +14,19 @@ export const petSittingBillingFaq = {
     question: "Kako se računaju dani čuvanja?",
     answer: "Boravak se obračunava u periodima od 24 sata, počevši od vremena dolaska.\n\nNa primer, ako ljubimac dođe 8. septembra u 9.00, a odete po njega 10. septembra u 9.00, to su dva dana čuvanja.\n\nAko po ljubimca dođete kasnije nego što je dogovoreno vreme dolaska, počinje novi obračunski period.\n\nTačno vreme dolaska i preuzimanja dogovorićemo pre boravka.",
   },
+  hu: {
+    helpLabel: "Hogyan számoljuk a felügyeleti napokat?",
+    question: "Hogyan számoljuk a felügyeleti napokat?",
+    answer: "A díjat a bejelentkezés időpontjától számított 24 órás időszakok alapján számoljuk.\n\nPéldául ha kedvence szeptember 8-án 9:00-kor érkezik, és szeptember 10-én 9:00-kor viszik haza, az 2 felügyeleti nap.\n\nHa az átvétel később történik, mint az eredeti érkezési idő, megkezdődik a következő fizetendő időszak.\n\nA pontos érkezési és átvételi időpontot a felügyelet előtt egyeztetjük.",
+  },
+  uk: {
+    helpLabel: "Як рахуються дні перетримки?",
+    question: "Як рахуються дні перетримки?",
+    answer: "Оплата нараховується за кожні 24 години від часу заселення.\n\nНаприклад, якщо улюбленець приїхав 8 вересня о 9:00, а його забрали 10 вересня о 9:00, це 2 доби перетримки.\n\nЯкщо улюбленця забирають пізніше за час заселення, починається наступний оплачуваний період.\n\nТочний час приїзду та забирання узгоджуємо до початку перетримки.",
+  },
+  de: {
+    helpLabel: "Wie werden Betreuungstage berechnet?",
+    question: "Wie werden die Betreuungstage berechnet?",
+    answer: "Wir rechnen in 24-Stunden-Zeiträumen ab dem Zeitpunkt der Ankunft ab.\n\nWenn Ihr Tier zum Beispiel am 8. September um 9 Uhr ankommt und am 10. September um 9 Uhr abgeholt wird, sind das 2 Betreuungstage.\n\nWird Ihr Tier später als zur ursprünglichen Ankunftszeit abgeholt, beginnt der nächste abrechenbare Zeitraum.\n\nDie genaue Ankunfts- und Abholzeit vereinbaren wir vor der Betreuung.",
+  },
 } as const;

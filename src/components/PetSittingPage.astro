@@ -6,6 +6,7 @@ import PetLocation from "./PetLocation.astro";
 import PetPricing from "./PetPricing.astro";
 import PetSittingCalendar from "./PetSittingCalendar.astro";
 import { petSittingBillingFaq } from "../data/pet-sitting-faq";
+import { localizedPetFaq } from "../data/pet-sitting-localized-faq";
 import { petSittingBusiness } from "../lib/pet-sitting-business.mjs";
 import {
   petSittingConfig,
@@ -13,6 +14,9 @@ import {
   petSittingPages,
   petSittingPagesEn,
   petSittingPagesSr,
+  petSittingPagesHu,
+  petSittingPagesUk,
+  petSittingPagesDe,
   telegramUrl,
   type PetSittingPageKind,
 } from "../data/pet-sitting";
@@ -26,20 +30,42 @@ import {
   primaryImageEntity,
 } from "../lib/pet-sitting-seo.mjs";
 
-const { kind, locale = "ru" } = Astro.props as { kind: PetSittingPageKind; locale?: "ru" | "en" | "sr" };
+const { kind, locale = "ru" } = Astro.props as { kind: PetSittingPageKind; locale?: "ru" | "en" | "sr" | "hu" | "uk" | "de" };
 const isEnglish = locale === "en";
 const isSerbian = locale === "sr";
-const localizedPages = isEnglish ? petSittingPagesEn : isSerbian ? petSittingPagesSr : petSittingPages;
+const isNewLocale = ["hu", "uk", "de"].includes(locale);
+const localizedPages = {
+  ru: petSittingPages,
+  en: petSittingPagesEn,
+  sr: petSittingPagesSr,
+  hu: petSittingPagesHu,
+  uk: petSittingPagesUk,
+  de: petSittingPagesDe,
+}[locale];
 const page = localizedPages[kind];
 const telegram = telegramUrl();
 const isMain = kind === "main";
 const isDogs = kind === "dogs";
 const isCats = kind === "cats";
-const priceLabel = isEnglish ? "From 1,500 RSD per day." : isSerbian ? "Od 1.500 RSD dnevno" : "От 1 500 RSD в сутки";
+const ui = {
+  ru: { geography: "Петроварадин · Нови-Сад", from: "От 1 500 RSD в сутки", check: "Проверить даты", message: "Написать Ане в Telegram", other: "Другой формат ухода", stayHome: "Питомцу спокойнее остаться дома?", homeVisit: "Мы можем приезжать к кошке или собаке домой в Нови-Саде.", homeVisitLink: "Посмотреть выезды домой", faq: "Частые вопросы", faqTitles: ["Что обычно спрашивают", "О передержке собак", "О передержке кошек"], guideEyebrow: "Полезно перед передержкой", guideTitle: "Короткие практические гайды", guideNav: "Полезные статьи о передержке", next: "Следующий шаг", need: "Нужна передержка?", serviceType: ["Домашняя передержка и петситтинг", "Домашняя передержка собак", "Домашняя передержка кошек"], home: "Главная", service: "Передержка животных" },
+  en: { geography: "Petrovaradin · Novi Sad", from: "From 1,500 RSD per day.", check: "Check available dates", message: "Message Anna on Telegram", other: "Another care format", stayHome: "Would your pet be more comfortable staying at home?", homeVisit: "We can visit your cat or dog in their own home in Novi Sad.", homeVisitLink: "See in-home pet sitting", faq: "Frequently asked questions", faqTitles: ["Pet boarding FAQ", "Dog boarding FAQ", "Cat boarding FAQ"], guideEyebrow: "Useful before the stay", guideTitle: "Short practical guides", guideNav: "Useful pet boarding guides", next: "Next step", need: "Need pet boarding?", serviceType: ["Home pet boarding and pet sitting", "Home dog boarding and dog sitting", "Home cat boarding and cat sitting"], home: "Home", service: "Pet boarding in Novi Sad" },
+  sr: { geography: "Petrovaradin · Novi Sad", from: "Od 1.500 RSD dnevno", check: "Proverite slobodne termine", message: "Pišite Ani na Telegramu", other: "Još jedan način brige", stayHome: "Da li bi vašem ljubimcu više prijalo da ostane kod kuće?", homeVisit: "Možemo da obilazimo vašu mačku ili psa u njihovom domu u Novom Sadu.", homeVisitLink: "Pogledajte obilaske ljubimaca kod kuće", faq: "Česta pitanja", faqTitles: ["Najčešća pitanja", "Čuvanje pasa — pitanja", "Čuvanje mačaka — pitanja"], guideEyebrow: "Korisno pre boravka", guideTitle: "Kratki praktični vodiči", guideNav: "Korisni vodiči o čuvanju ljubimaca", next: "Sledeći korak", need: "Treba vam čuvanje ljubimca?", serviceType: ["Kućno čuvanje ljubimaca i pet sitting", "Kućno čuvanje pasa", "Kućno čuvanje mačaka"], home: "Početna", service: "Čuvanje ljubimaca u Novom Sadu" },
+  hu: { geography: "Petrovaradin · Novi Sad (Újvidék)", from: "Napi 1 500 RSD-től", check: "Szabad időpontok ellenőrzése", message: "Üzenet Annának Telegramon", other: "Másik gondozási lehetőség", stayHome: "Nyugodtabb lenne kedvencének otthon maradni?", homeVisit: "Novi Sadban a saját otthonában látogathatjuk meg kutyáját vagy macskáját.", homeVisitLink: "Otthoni látogatások megtekintése", faq: "Gyakori kérdések", faqTitles: ["Kisállat-felügyelet: gyakori kérdések", "Kutyafelügyelet: gyakori kérdések", "Macskafelügyelet: gyakori kérdések"], guideEyebrow: "Hasznos a felügyelet előtt", guideTitle: "Rövid, gyakorlati útmutatók", guideNav: "Hasznos útmutatók a felügyeletről", next: "Következő lépés", need: "Kisállat-felügyeletre van szüksége?", serviceType: ["Otthoni kisállat-felügyelet", "Otthoni kutyafelügyelet", "Otthoni macskafelügyelet"], home: "Főoldal", service: "Kisállat-felügyelet Novi Sadban" },
+  uk: { geography: "Петроварадин · Новий Сад", from: "Від 1 500 RSD за добу", check: "Перевірити вільні дати", message: "Написати Анні в Telegram", other: "Інший формат догляду", stayHome: "Можливо, улюбленцеві спокійніше залишитися вдома?", homeVisit: "Ми можемо відвідувати вашого кота чи собаку вдома в Новому Саді.", homeVisitLink: "Переглянути візити додому", faq: "Поширені запитання", faqTitles: ["Перетримка тварин: поширені запитання", "Перетримка собак: запитання", "Перетримка котів: запитання"], guideEyebrow: "Корисно перед перетримкою", guideTitle: "Короткі практичні поради", guideNav: "Корисні матеріали про перетримку", next: "Наступний крок", need: "Потрібна перетримка?", serviceType: ["Домашня перетримка тварин", "Домашня перетримка собак", "Домашня перетримка котів"], home: "Головна", service: "Перетримка тварин у Новому Саді" },
+  de: { geography: "Petrovaradin · Novi Sad", from: "Ab 1.500 RSD pro Tag", check: "Freie Termine prüfen", message: "Anna über Telegram schreiben", other: "Eine andere Betreuungsform", stayHome: "Wäre Ihr Tier zu Hause entspannter?", homeVisit: "Wir können Ihre Katze oder Ihren Hund zu Hause in Novi Sad besuchen.", homeVisitLink: "Hausbesuche ansehen", faq: "Häufige Fragen", faqTitles: ["Häufige Fragen zur Betreuung", "Häufige Fragen zur Hundebetreuung", "Häufige Fragen zur Katzenbetreuung"], guideEyebrow: "Nützlich vor der Betreuung", guideTitle: "Kurze praktische Ratgeber", guideNav: "Nützliche Ratgeber zur Haustierbetreuung", next: "Nächster Schritt", need: "Suchen Sie eine Betreuung?", serviceType: ["Haustierbetreuung bei uns zu Hause", "Hundebetreuung bei uns zu Hause", "Katzenbetreuung bei uns zu Hause"], home: "Startseite", service: "Haustierbetreuung in Novi Sad" },
+}[locale];
+const priceLabel = ui.from;
 const heroPhoto = petSittingConfig.heroPhotos[kind];
 const heroPhotoWidth = isMain ? 1290 : 720;
 const heroPhotoHeight = isMain ? 1039 : 1280;
-const heroAlt = isSerbian
+const heroAlt = locale === "hu"
+  ? isDogs ? "Vendégkutya pihen Anna és Ivan petrovaradini lakásában" : isCats ? "Két macska pihen Anna és Ivan petrovaradini lakásában" : "Anna az egyik macskájával"
+  : locale === "uk"
+  ? isDogs ? "Собака-гість відпочиває у квартирі Анни та Івана в Петроварадині" : isCats ? "Два коти відпочивають у квартирі Анни та Івана в Петроварадині" : "Анна тримає на руках одного зі своїх котів"
+  : locale === "de"
+  ? isDogs ? "Ein Gasthund entspannt sich in Annas und Ivans Wohnung in Petrovaradin" : isCats ? "Zwei Katzen entspannen sich in Annas und Ivans Wohnung in Petrovaradin" : "Anna hält eine ihrer Katzen im Arm"
+  : isSerbian
   ? isDogs ? "Pas gost odmara u našem stanu u Petrovaradinu" : isCats ? "Dve mačke odmaraju u našem stanu u Petrovaradinu" : "Ana drži jednu od naših mačaka"
   : isEnglish
   ? isDogs
@@ -52,18 +78,24 @@ const heroAlt = isSerbian
     : isCats
       ? "Два кота отдыхают у нас дома в Петроварадине"
       : "Аня с нашим котом";
-const videoLabel = isDogs
-  ? isEnglish ? "Video of a dog staying with us" : isSerbian ? "Snimak psa koji boravi kod nas" : "Видео с собакой на домашней передержке"
-  : isCats
-    ? isEnglish ? "Video of a cat staying with us" : isSerbian ? "Snimak mačke koja boravi kod nas" : "Видео с кошкой на домашней передержке"
-    : isEnglish ? "Video of a pet staying with us" : isSerbian ? "Snimak ljubimca koji boravi kod nas" : "Видео с питомцем на домашней передержке";
+const videoLabel = locale === "hu"
+  ? isDogs ? "Videó a nálunk megszálló kutyáról" : isCats ? "Videó a nálunk megszálló macskáról" : "Videó a nálunk megszálló kisállatról"
+  : locale === "uk"
+  ? isDogs ? "Відео з собакою під час перетримки" : isCats ? "Відео з котом під час перетримки" : "Відео з твариною під час перетримки"
+  : locale === "de"
+  ? isDogs ? "Video eines Hundes bei uns" : isCats ? "Video einer Katze bei uns" : "Video eines Tieres bei uns"
+  : isDogs
+    ? isEnglish ? "Video of a dog staying with us" : isSerbian ? "Snimak psa koji boravi kod nas" : "Видео с собакой на домашней передержке"
+    : isCats
+      ? isEnglish ? "Video of a cat staying with us" : isSerbian ? "Snimak mačke koja boravi kod nas" : "Видео с кошкой на домашней передержке"
+      : isEnglish ? "Video of a pet staying with us" : isSerbian ? "Snimak ljubimca koji boravi kod nas" : "Видео с питомцем на домашней передержке";
 const guestPhotos = petSittingConfig.guestPhotos.filter(
   (photo) => !photo.kind || photo.kind === kind || kind === "main",
-).map((photo) => ({ src: photo.src, alt: isEnglish ? photo.altEn : isSerbian ? photo.altSr : photo.alt }));
+).map((photo) => ({ src: photo.src, alt: locale === "hu" ? photo.altHu : locale === "uk" ? photo.altUk : locale === "de" ? photo.altDe : isEnglish ? photo.altEn : isSerbian ? photo.altSr : photo.alt }));
 const residentCatPhotos = isMain
   ? petSittingConfig.residentCats.map((cat) => ({
       src: cat.image,
-      alt: isEnglish ? `${cat.nameEn}, our resident cat` : isSerbian ? `${cat.nameEn}, naša mačka` : `${cat.name}, наш домашний питомец`,
+      alt: locale === "hu" ? `${cat.nameEn}, a mi macskánk` : locale === "uk" ? `${cat.nameEn}, наша домашня кішка` : locale === "de" ? `${cat.nameEn}, unsere Katze` : isEnglish ? `${cat.nameEn}, our resident cat` : isSerbian ? `${cat.nameEn}, naša mačka` : `${cat.name}, наш домашний питомец`,
     }))
   : [];
 const photos = [...guestPhotos, ...residentCatPhotos];
@@ -71,13 +103,25 @@ const videos = (isMain
   ? petSittingConfig.guestVideos
   : petSittingConfig.guestVideos.filter((video) => video.animal === (isDogs ? "dog" : "cat"))
 ).sort((first, second) => Number(Boolean(second.featured)) - Number(Boolean(first.featured)));
-const mediaHeading = isEnglish ? "Photos and videos every day" : isSerbian ? "Fotografije i video-snimci svakog dana" : "Фото и видео каждый день";
-const mediaPromise = isEnglish ? "We send photos and videos at least three times a day." : isSerbian ? "Šaljemo fotografije i video-snimke najmanje tri puta dnevno." : "Минимум 3 раза в день присылаем фото и видео.";
-const mediaLabel = isEnglish
+const mediaHeading = locale === "hu" ? "Fényképek és videók minden nap" : locale === "uk" ? "Фото й відео щодня" : locale === "de" ? "Jeden Tag Fotos und Videos" : isEnglish ? "Photos and videos every day" : isSerbian ? "Fotografije i video-snimci svakog dana" : "Фото и видео каждый день";
+const mediaPromise = locale === "hu" ? "Naponta legalább háromszor küldünk fényképet és videót." : locale === "uk" ? "Надсилаємо фото й відео щонайменше тричі на день." : locale === "de" ? "Wir senden mindestens dreimal täglich Fotos und Videos." : isEnglish ? "We send photos and videos at least three times a day." : isSerbian ? "Šaljemo fotografije i video-snimke najmanje tri puta dnevno." : "Минимум 3 раза в день присылаем фото и видео.";
+const mediaLabel = locale === "hu"
+  ? isDogs ? "nálunk vendégeskedő kutyákról" : isCats ? "nálunk vendégeskedő macskákról" : "nálunk vendégeskedő kisállatokról"
+  : locale === "uk"
+  ? isDogs ? "собак-гістьових тварин" : isCats ? "котів-гістьових тварин" : "тварин, яких ми доглядаємо"
+  : locale === "de"
+  ? isDogs ? "Gasthunden" : isCats ? "Gastkatzen" : "betreuten Tieren"
+  : isEnglish
   ? isDogs ? "guest dogs" : isCats ? "guest cats" : "guest pets"
   : isSerbian ? isDogs ? "pasa koji borave kod nas" : isCats ? "mačaka koje borave kod nas" : "ljubimaca koje čuvamo"
     : isDogs ? "собак-гостей" : isCats ? "кошек-гостей" : "гостей";
-const mediaCopy = isEnglish
+const mediaCopy = locale === "hu"
+  ? isCats ? "Láthatja, hogyan eszik, alszik, játszik, pihen és szokik hozzá fokozatosan a macskája az új környezethez — nem csak annyit írunk, hogy minden rendben." : "Láthatja, hogyan eszik, alszik, sétál, játszik, pihen és szokik hozzá kedvence az új környezethez."
+  : locale === "uk"
+  ? isCats ? "Ви побачите, як кіт їсть, спить, грається, відпочиває та поступово звикає до нового місця, а не лише отримаєте повідомлення, що все добре." : "Ви побачите, як улюбленець їсть, спить, гуляє, грається, відпочиває та звикає до нового місця."
+  : locale === "de"
+  ? isCats ? "Sie sehen, wie Ihre Katze frisst, schläft, spielt, sich ausruht und sich nach und nach eingewöhnt — nicht nur eine Nachricht, dass alles in Ordnung ist." : "Sie sehen, wie Ihr Tier frisst, schläft, spazieren geht, spielt, sich ausruht und sich eingewöhnt."
+  : isEnglish
   ? isCats
     ? "You see how your cat eats, sleeps, plays, relaxes, and gradually gets comfortable—not just a message saying everything is fine."
     : "You see how your pet eats, sleeps, walks, plays, relaxes, and gets comfortable—not just a message saying everything is fine."
@@ -88,7 +132,13 @@ const mediaCopy = isEnglish
   : isCats
     ? "Показываем, как кошка ест, спит, играет, отдыхает и постепенно осваивается, — а не просто пишем, что всё хорошо."
     : "Показываем, как питомец ест, спит, гуляет, играет, отдыхает и осваивается, — а не просто пишем, что всё хорошо.";
-const heroCopy = isEnglish
+const heroCopy = locale === "hu"
+  ? isDogs ? "Kutyafelügyeletet keres Novi Sadban? Anna és Ivan vagyunk. Kutyája a petrovaradini otthonunkban lakik velünk és a két macskánkkal. Egy háztartásból legfeljebb két kutyát fogadunk." : isCats ? "Macskafelügyeletet keres Novi Sadban? Anna és Ivan vagyunk. Macskája a petrovaradini otthonunkban lakik velünk és a két macskánkkal. Egy háztartásból legfeljebb két macskát fogadunk, és szükség esetén külön szobát biztosítunk." : "Anna és Ivan vagyunk. Kisállatokat felügyelünk petrovaradini otthonunkban, ahol kedvence a két macskánkkal együtt lakik. Egyszerre legfeljebb két, ugyanabból a háztartásból érkező vendégállatot fogadunk."
+  : locale === "uk"
+  ? isDogs ? "Шукаєте перетримку для собаки в Новому Саді? Ми — Анна та Іван. Собака житиме з нами в Петроварадині разом із нашими двома котами. Приймаємо до двох собак з одного домогосподарства." : isCats ? "Шукаєте перетримку для кота в Новому Саді? Ми — Анна та Іван. Кіт житиме з нами в Петроварадині разом із нашими двома котами. Приймаємо до двох котів з одного домогосподарства й за потреби надаємо окрему кімнату." : "Ми — Анна та Іван. Доглядаємо за тваринами вдома в Петроварадині; улюбленець житиме з нами та нашими двома котами. Одночасно приймаємо не більш як двох тварин з одного домогосподарства."
+  : locale === "de"
+  ? isDogs ? "Suchen Sie eine Hundebetreuung in Novi Sad? Wir sind Anna und Ivan. Ihr Hund wohnt bei uns in Petrovaradin zusammen mit unseren zwei Katzen. Wir nehmen höchstens zwei Hunde aus demselben Haushalt auf." : isCats ? "Suchen Sie eine Katzenbetreuung in Novi Sad? Wir sind Anna und Ivan. Ihre Katze wohnt bei uns in Petrovaradin zusammen mit unseren zwei Katzen. Wir nehmen höchstens zwei Katzen aus demselben Haushalt auf und stellen bei Bedarf ein separates Zimmer bereit." : "Wir sind Anna und Ivan. Wir betreuen Haustiere bei uns zu Hause in Petrovaradin. Ihr Tier wohnt bei uns und unseren zwei Katzen. Wir nehmen gleichzeitig höchstens zwei Tiere aus demselben Haushalt auf."
+  : isEnglish
   ? isDogs
     ? "Looking for a dog sitter in Novi Sad? We’re Anna and Ivan, offering dog sitting and home dog boarding in our Petrovaradin apartment. Your dog stays with us and our two cats; we host up to two dogs from one household."
     : isCats
@@ -270,13 +320,19 @@ const faqByPageSr: Record<PetSittingPageKind, string[][]> = {
 };
 const billingFaq = petSittingBillingFaq[locale];
 const boardingDaysFaq = [billingFaq.question, billingFaq.answer];
-const faq = [boardingDaysFaq, ...(isEnglish ? faqByPageEn : isSerbian ? faqByPageSr : faqByPage)[kind]];
+const faq = [boardingDaysFaq, ...(locale === "hu" || locale === "uk" || locale === "de" ? localizedPetFaq(locale, kind) : isEnglish ? faqByPageEn[kind] : isSerbian ? faqByPageSr[kind] : faqByPage[kind])];
 const faqGroupIndexes: Record<PetSittingPageKind, [number[], number[]]> = {
   main: [[1, 2, 4, 5, 6, 7, 8, 9], [0, 3, 10, 11, 12, 13, 14]],
   dogs: [[1, 2, 3, 4, 5, 6, 10, 11, 12], [0, 7, 8, 9, 13, 14, 15, 16]],
   cats: [[1, 2, 4, 5, 6, 11, 12], [0, 3, 7, 8, 9, 10, 13, 14, 15, 16]],
 };
-const faqGroupTitles = isEnglish
+const faqGroupTitles = locale === "hu"
+  ? [isDogs ? "Az Ön kutyája és az otthonunk" : isCats ? "Az Ön macskája és az otthonunk" : "Kedvence és az otthonunk", "Napirend és felügyelet"]
+  : locale === "uk"
+  ? [isDogs ? "Ваш собака і наш дім" : isCats ? "Ваш кіт і наш дім" : "Ваш улюбленець і наш дім", "Режим і догляд"]
+  : locale === "de"
+  ? [isDogs ? "Ihr Hund und unser Zuhause" : isCats ? "Ihre Katze und unser Zuhause" : "Ihr Tier und unser Zuhause", "Alltag und Betreuung"]
+  : isEnglish
   ? [isDogs ? "Your dog and our home" : isCats ? "Your cat and our home" : "Your pet and our home", "Routine and care"]
   : isSerbian
     ? [isDogs ? "Vaš pas i naš dom" : isCats ? "Vaša mačka i naš dom" : "Vaš ljubimac i naš dom", "Rutina i nega"]
@@ -293,23 +349,21 @@ const guideSlugs: Record<PetSittingPageKind, string[]> = {
 const relatedGuides = guideSlugs[kind].flatMap((slug) => {
   const guide = petSittingArticleGuides.find((item) => item.slug === slug);
   if (!guide) return [];
-  const localizedGuide = isEnglish ? guide.en : isSerbian ? guide.sr : guide.ru;
+  const localizedGuide = guide[locale];
   const title = "titleByKind" in guide
-    ? guide.titleByKind[isEnglish ? "en" : isSerbian ? "sr" : "ru"][kind]
+    ? guide.titleByKind[locale][kind]
     : localizedGuide.title;
   return [{ ...localizedGuide, title }];
 });
-const serviceName = isEnglish
-  ? isMain ? "Home pet boarding in Novi Sad" : isDogs ? "Dog boarding in Novi Sad" : "Cat boarding in Novi Sad"
-  : page.h1;
-const serviceType = isEnglish
-  ? isMain ? "Home pet boarding and pet sitting" : isDogs ? "Home dog boarding and dog sitting" : "Home cat boarding and cat sitting"
-  : isSerbian ? isMain ? "Kućno čuvanje ljubimaca i pet sitting" : isDogs ? "Kućno čuvanje pasa" : "Kućno čuvanje mačaka"
-    : isMain ? "Домашняя передержка и петситтинг" : isDogs ? "Домашняя передержка собак" : "Домашняя передержка кошек";
+const serviceName = page.h1;
+const serviceType = ui.serviceType[kind === "main" ? 0 : kind === "dogs" ? 1 : 2];
 const alternates = [
   { hreflang: "ru", href: petSittingPages[kind].path },
   { hreflang: "en", href: petSittingPagesEn[kind].path },
   { hreflang: "sr-Latn", href: petSittingPagesSr[kind].path },
+  { hreflang: "hu", href: petSittingPagesHu[kind].path },
+  { hreflang: "uk", href: petSittingPagesUk[kind].path },
+  { hreflang: "de", href: petSittingPagesDe[kind].path },
   { hreflang: "x-default", href: petSittingPagesEn[kind].path },
 ];
 const canonicalUrl = absoluteSiteUrl(page.path);
@@ -356,8 +410,8 @@ const structuredData = {
       "@type": "BreadcrumbList",
       "@id": breadcrumbId,
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: isEnglish ? "Home" : isSerbian ? "Početna" : "Главная", item: "https://getmanov.com/" },
-        { "@type": "ListItem", position: 2, name: isEnglish ? "Pet boarding in Novi Sad" : isSerbian ? "Čuvanje ljubimaca u Novom Sadu" : "Передержка животных", item: mainServiceUrl },
+        { "@type": "ListItem", position: 1, name: ui.home, item: "https://getmanov.com/" },
+        { "@type": "ListItem", position: 2, name: ui.service, item: mainServiceUrl },
         ...(isMain ? [] : [{ "@type": "ListItem", position: 3, name: page.focus, item: canonicalUrl }]),
       ],
     },
@@ -390,7 +444,7 @@ const structuredData = {
   <div class:list={["pet-page", `pet-page--${kind}`]}>
     <section class="pet-hero">
       <div class="pet-hero__heading">
-        <p class="eyebrow">{isEnglish ? "Petrovaradin · Novi Sad" : isSerbian ? "Petrovaradin · Novi Sad" : "Петроварадин · Нови-Сад"}</p>
+        <p class="eyebrow">{ui.geography}</p>
         <h1>{page.h1}</h1>
       </div>
       <div class="hero-media">
@@ -400,9 +454,9 @@ const structuredData = {
         <p class="pet-hero__lead">{heroCopy}</p>
         <p class="pet-hero__price"><strong>{priceLabel}</strong></p>
         <div class="pet-actions">
-          <a class="pet-button pet-button--primary" href="#dates">{isEnglish ? "Check available dates" : isSerbian ? "Proverite slobodne termine" : "Проверить даты"}</a>
-          <a class="pet-button" href={telegram} target="_blank" rel="noreferrer">{isEnglish ? "Message Anna on Telegram" : isSerbian ? "Pišite Ani na Telegramu" : "Написать Ане в Telegram"}</a>
-          {(isEnglish || isSerbian) && <PetMessagingLinks locale={isEnglish ? "en" : "sr"} />}
+          <a class="pet-button pet-button--primary" href="#dates">{ui.check}</a>
+          <a class="pet-button" href={telegram} target="_blank" rel="noreferrer">{ui.message}</a>
+          {locale !== "ru" && <PetMessagingLinks locale={locale} />}
         </div>
       </div>
     </section>
@@ -422,15 +476,15 @@ const structuredData = {
 
     <aside class="cross-service" aria-labelledby="home-visits-link-title">
       <div>
-        <p class="eyebrow">{isEnglish ? "Another care format" : isSerbian ? "Još jedan način brige" : "Другой формат ухода"}</p>
-        <h2 id="home-visits-link-title">{isEnglish ? "Would your pet be more comfortable staying at home?" : isSerbian ? "Da li bi vašem ljubimcu više prijalo da ostane kod kuće?" : "Питомцу спокойнее остаться дома?"}</h2>
-        <p>{isEnglish ? "We can visit your cat or dog in their own home in Novi Sad." : isSerbian ? "Možemo da obilazimo vašu mačku ili psa u njihovom domu u Novom Sadu." : "Мы можем приезжать к кошке или собаке домой в Нови-Саде."}</p>
+        <p class="eyebrow">{ui.other}</p>
+        <h2 id="home-visits-link-title">{ui.stayHome}</h2>
+        <p>{ui.homeVisit}</p>
       </div>
-      <a class="pet-button" href={petSittingBusiness.pagePaths[locale].homeVisits}>{isEnglish ? "See in-home pet sitting" : isSerbian ? "Pogledajte obilaske ljubimaca kod kuće" : "Посмотреть выезды домой"}</a>
+      <a class="pet-button" href={petSittingBusiness.pagePaths[locale].homeVisits}>{ui.homeVisitLink}</a>
     </aside>
 
     <section class="faq-section" id="faq">
-      <div><p class="eyebrow">{isEnglish ? "Frequently asked questions" : isSerbian ? "Česta pitanja" : "Частые вопросы"}</p><h2>{isEnglish ? isDogs ? "Dog boarding FAQ" : isCats ? "Cat boarding FAQ" : "Pet boarding FAQ" : isSerbian ? isDogs ? "Čuvanje pasa — pitanja" : isCats ? "Čuvanje mačaka — pitanja" : "Najčešća pitanja" : isDogs ? "О передержке собак" : isCats ? "О передержке кошек" : "Что обычно спрашивают"}</h2></div>
+      <div><p class="eyebrow">{ui.faq}</p><h2>{ui.faqTitles[kind === "main" ? 0 : kind === "dogs" ? 1 : 2]}</h2></div>
       <div class="faq-columns">
         {faqGroups.map((group) => (
           <section class="faq-group" aria-labelledby={`faq-${kind}-${group.title === faqGroupTitles[0] ? "home" : "care"}`}>
@@ -449,20 +503,20 @@ const structuredData = {
 
     <section class="useful-guides" id="guides" aria-labelledby="useful-guides-title">
       <div>
-        <p class="eyebrow">{isEnglish ? "Useful before the stay" : isSerbian ? "Korisno pre boravka" : "Полезно перед передержкой"}</p>
-        <h2 id="useful-guides-title">{isEnglish ? "Short practical guides" : isSerbian ? "Kratki praktični vodiči" : "Короткие практические гайды"}</h2>
+        <p class="eyebrow">{ui.guideEyebrow}</p>
+        <h2 id="useful-guides-title">{ui.guideTitle}</h2>
       </div>
-      <nav aria-label={isEnglish ? "Useful pet boarding guides" : isSerbian ? "Korisni vodiči o čuvanju ljubimaca" : "Полезные статьи о передержке"}>
+      <nav aria-label={ui.guideNav}>
         {relatedGuides.map((guide) => <a href={guide.href}><span>{guide.title}</span><b aria-hidden="true">→</b></a>)}
       </nav>
     </section>
 
     <section class="final-cta">
-      <div><p class="eyebrow">{isEnglish ? "Next step" : isSerbian ? "Sledeći korak" : "Следующий шаг"}</p><h2>{isEnglish ? "Need pet boarding?" : isSerbian ? "Treba vam čuvanje ljubimca?" : "Нужна передержка?"}</h2></div>
+      <div><p class="eyebrow">{ui.next}</p><h2>{ui.need}</h2></div>
       <div class="pet-actions">
-        <a class="pet-button pet-button--primary" href="#dates">{isEnglish ? "Check available dates" : isSerbian ? "Proverite slobodne termine" : "Проверить даты"}</a>
-        <a class="pet-button" href={telegram} target="_blank" rel="noreferrer">{isEnglish ? "Message Anna on Telegram" : isSerbian ? "Pišite Ani na Telegramu" : "Написать Ане в Telegram"}</a>
-        {(isEnglish || isSerbian) && <PetMessagingLinks locale={isEnglish ? "en" : "sr"} />}
+        <a class="pet-button pet-button--primary" href="#dates">{ui.check}</a>
+        <a class="pet-button" href={telegram} target="_blank" rel="noreferrer">{ui.message}</a>
+        {locale !== "ru" && <PetMessagingLinks locale={locale} />}
       </div>
     </section>
   </div>

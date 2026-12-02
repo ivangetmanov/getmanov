@@ -245,10 +245,47 @@ for (const page of pages) {
 
 const calendarSource = await readFile(`${projectRoot}src/components/PetSittingCalendar.astro`, "utf8");
 assert.match(calendarSource, /configuredInitialMonth > currentMonth \? configuredInitialMonth : currentMonth/);
-assert.match(calendarSource, /Estimated price: \$\{formatRsd\(quote\.total, 'en'\)\} RSD/);
-assert.match(calendarSource, /Предварительная стоимость: \$\{formatRsd\(quote\.total, 'ru'\)\} RSD/);
+assert.match(calendarSource, /estimated: 'Estimated price'/);
+assert.match(calendarSource, /estimated: 'Предварительная стоимость'/);
+assert.match(calendarSource, /formatRsd\(quote\.total, settings\.locale\)/);
 assert.doesNotMatch(calendarSource, /Estimated total:/);
 assert.doesNotMatch(calendarSource, /Итого:/);
 assert.doesNotMatch(calendarSource, /contactPhone|wa\.me|viber:\/\//);
 
-console.log(`Pet-sitting calendar checks passed for ${pages.length} full shared instances.`);
+for (const locale of ["hu", "uk", "de"]) {
+  for (const kind of ["main", "dogs", "cats"]) {
+    const path = `${locale}/novi-sad/pet-sitting/${kind === "main" ? "" : `${kind}/`}index.html`;
+    const document = new JSDOM(await readFile(`${projectRoot}dist/${path}`, "utf8")).window.document;
+    const calendar = document.querySelector("[data-pet-calendar]");
+    assert.equal(document.documentElement.lang, locale, `${path} needs the correct language`);
+    assert.equal(document.querySelectorAll("[data-pet-calendar]").length, 1, `${path} needs one shared calendar`);
+    const config = JSON.parse(calendar.getAttribute("data-pet-calendar"));
+    assert.equal(config.locale, locale);
+    assert.equal(config.pageKind, kind);
+    assert.equal(config.sourcePage, `/${locale}/novi-sad/pet-sitting/${kind === "main" ? "" : `${kind}/`}`);
+    assert(calendar.querySelector("[data-enquiry-submit][disabled]"), `${path} must retain the working enquiry form`);
+    assert(calendar.querySelector("[data-inquiry-price-help]"), `${path} needs the billing explanation`);
+    assert(document.querySelector("#pricing table.price-table"), `${path} needs localized pricing tiers`);
+  }
+  const homePath = `${locale}/novi-sad/pet-sitting/home-visits/index.html`;
+  const home = new JSDOM(await readFile(`${projectRoot}dist/${homePath}`, "utf8")).window.document;
+  assert.equal(home.querySelectorAll("[data-home-visit-dates]").length, 1, `${homePath} needs one home-visit date picker`);
+  assert.equal(home.querySelectorAll("[data-service-area-map]").length, 1, `${homePath} needs one service-area map`);
+  assert.equal(home.querySelector("[data-home-visits-form-root]")?.dataset.locale, locale);
+  assert.equal(home.querySelector("[data-home-form] [name=telegramUsername]")?.required, true);
+  assert(home.querySelector(".service-map-legend"), `${homePath} needs the localized zone legend`);
+
+  for (const slug of ["pet-sitter-vs-boarding", "can-cat-stay-alone-for-a-week", "prepare-dog-for-boarding", "prepare-cat-for-boarding"]) {
+    const path = `${locale}/novi-sad/pet-sitting/${slug}/index.html`;
+    const document = new JSDOM(await readFile(`${projectRoot}dist/${path}`, "utf8")).window.document;
+    const calendar = document.querySelector('[data-article-interaction="booking"] [data-pet-calendar]');
+    assert(calendar, `${path} needs a shared booking calendar`);
+    const config = JSON.parse(calendar.getAttribute("data-pet-calendar"));
+    assert.equal(config.locale, locale);
+    assert.equal(config.articleSlug, slug);
+    assert.equal(config.sourcePage, `/${locale}/novi-sad/pet-sitting/${slug}/`);
+    assert(document.querySelector("#boarding-days.pet-article-billing-faq"), `${path} needs the shared billing explanation`);
+  }
+}
+
+console.log(`Pet-sitting calendar checks passed for ${pages.length} full shared instances and all added locales.`);

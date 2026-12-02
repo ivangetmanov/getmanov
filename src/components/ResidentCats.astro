@@ -1,7 +1,7 @@
 ---
 import { petSittingConfig } from "../data/pet-sitting";
 
-const { compact = false, note, showSeparationNote = true, locale = "ru" } = Astro.props as { compact?: boolean; note?: string; showSeparationNote?: boolean; locale?: "ru" | "en" | "sr" };
+const { compact = false, note, showSeparationNote = true, locale = "ru" } = Astro.props as { compact?: boolean; note?: string; showSeparationNote?: boolean; locale?: "ru" | "en" | "sr" | "hu" | "uk" | "de" };
 const isEnglish = locale === "en";
 const isSerbian = locale === "sr";
 const resolvedNote = note ?? (isEnglish ? "Your pet does not need to become friends with our cats." : isSerbian ? "Vaš ljubimac ne mora da se sprijatelji s našim mačkama." : "Вашему питомцу совершенно не обязательно с ними дружить.");

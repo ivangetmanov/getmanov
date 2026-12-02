@@ -171,4 +171,28 @@ for (const locale of locales) {
   }
 }
 
-console.log("Pet-sitting pricing guide checks passed for RU, EN, and SR routes.");
+const newLocales = ["hu", "uk", "de"];
+const targetSitemapHas = async (path) => {
+  const names = (await readdir(new URL("dist/", root))).filter((name) => /^sitemap.*\.xml$/.test(name));
+  const contents = await Promise.all(names.map((name) => readFile(new URL(`dist/${name}`, root), "utf8")));
+  return contents.join("\n").includes(`https://getmanov.com${path}`);
+};
+for (const locale of newLocales) {
+  const path = route(locale, "prices");
+  const document = new JSDOM(await html(path)).window.document;
+  assert(document.documentElement.lang === locale, `${path} must declare its language`);
+  assert(document.querySelector("title")?.textContent.trim(), `${path} needs a localized title`);
+  assert(document.querySelector(".pet-article h1")?.textContent.trim(), `${path} needs a localized H1`);
+  assert.equal(document.querySelector('link[rel="canonical"]')?.href, `https://getmanov.com${path}`);
+  assert.equal(document.querySelector('link[rel="alternate"][hreflang="x-default"]')?.href, `https://getmanov.com${route("en", "prices")}`);
+  for (const targetLocale of ["ru", "en", "sr-Latn", "hu", "uk", "de"]) {
+    const routeLocale = targetLocale === "sr-Latn" ? "sr" : targetLocale;
+    assert.equal(document.querySelector(`link[rel="alternate"][hreflang="${targetLocale}"]`)?.href, `https://getmanov.com${route(routeLocale, "prices")}`);
+  }
+  assert.equal(document.querySelectorAll(".pet-article table").length, 1, `${path} needs a localized price table`);
+  assert(document.querySelector(`.pet-article a[href="${route(locale, "home-visits")}"]`), `${path} needs a localized home-visit service link`);
+  assert(document.querySelector(`.pet-article__related a[href="${route(locale, "prepare-dog-for-boarding")}"]`), `${path} needs localized related guides`);
+  assert((document.querySelector(".pet-article")?.textContent.match(/\S+/g) ?? []).length > 400, `${path} needs substantive localized pricing guidance`);
+  assert(await targetSitemapHas(path), `${path} must appear in the generated sitemap`);
+}
+console.log("Pet-sitting pricing guide checks passed for all six locales.");

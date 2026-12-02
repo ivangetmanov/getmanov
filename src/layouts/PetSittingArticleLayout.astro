@@ -11,20 +11,31 @@ import {
 } from "../lib/pet-sitting-seo.mjs";
 
 const frontmatter = Astro.props.frontmatter ?? {};
-const locale = frontmatter.locale === "ru" ? "ru" : frontmatter.locale === "sr" ? "sr" : "en";
+const locale = ["ru", "en", "sr", "hu", "uk", "de"].includes(frontmatter.locale) ? frontmatter.locale : "en";
 const isRussian = locale === "ru";
 const isSerbian = locale === "sr";
 const canonical = frontmatter.canonical ?? Astro.url.pathname;
 const canonicalUrl = new URL(canonical, "https://getmanov.com").href;
 const alternatePaths = {
-  ru: canonical.replace(/^\/(?:ru|en|sr)(?=\/)/, "/ru"),
-  en: canonical.replace(/^\/(?:ru|en|sr)(?=\/)/, "/en"),
-  sr: canonical.replace(/^\/(?:ru|en|sr)(?=\/)/, "/sr"),
+  ru: canonical.replace(/^\/(?:ru|en|sr|hu|uk|de)(?=\/)/, "/ru"),
+  en: canonical.replace(/^\/(?:ru|en|sr|hu|uk|de)(?=\/)/, "/en"),
+  sr: canonical.replace(/^\/(?:ru|en|sr|hu|uk|de)(?=\/)/, "/sr"),
+  hu: canonical.replace(/^\/(?:ru|en|sr|hu|uk|de)(?=\/)/, "/hu"),
+  uk: canonical.replace(/^\/(?:ru|en|sr|hu|uk|de)(?=\/)/, "/uk"),
+  de: canonical.replace(/^\/(?:ru|en|sr|hu|uk|de)(?=\/)/, "/de"),
 };
 const faqItems = frontmatter.faq ?? [];
 const servicePath = frontmatter.servicePath ?? `/${locale}/novi-sad/pet-sitting/`;
-const serviceName = isRussian ? "Передержка животных в Нови-Саде" : isSerbian ? "Čuvanje ljubimaca u Novom Sadu" : "Pet boarding in Novi Sad";
+const serviceName = isRussian ? "Передержка животных в Нови-Саде" : isSerbian ? "Čuvanje ljubimaca u Novom Sadu" : locale === "hu" ? "Kisállat-felügyelet Novi Sadban" : locale === "uk" ? "Перетримка тварин у Новому Саді" : locale === "de" ? "Haustierbetreuung in Novi Sad" : "Pet boarding in Novi Sad";
 const serviceKind = servicePath.endsWith("/dogs/") ? "dogs" : servicePath.endsWith("/cats/") ? "cats" : "main";
+const ui = {
+  ru: { home: "Главная", nav: "Навигация", guide: "Гайд", language: "Язык страницы", serviceEyebrow: "Домашняя передержка в Петроварадине", serviceTitle: "Посмотрите условия и свободные даты", serviceLink: "Перейти к передержке", related: "Другие полезные гайды", relatedTitle: "Подготовьтесь к передержке" },
+  en: { home: "Home", nav: "Breadcrumbs", guide: "Guide", language: "Page language", serviceEyebrow: "Home boarding in Petrovaradin", serviceTitle: "Check conditions and available dates", serviceLink: "View boarding details", related: "Related practical guides", relatedTitle: "Prepare for the stay" },
+  sr: { home: "Početna", nav: "Putanja stranice", guide: "Vodič", language: "Jezik stranice", serviceEyebrow: "Čuvanje ljubimaca u Petrovaradinu", serviceTitle: "Pogledajte uslove i slobodne termine", serviceLink: "Pogledajte detalje čuvanja", related: "Još korisnih vodiča", relatedTitle: "Priprema za čuvanje" },
+  hu: { home: "Főoldal", nav: "Oldalútvonal", guide: "Útmutató", language: "Az oldal nyelve", serviceEyebrow: "Kisállat-felügyelet Petrovaradinban", serviceTitle: "Tekintse meg a feltételeket és a szabad időpontokat", serviceLink: "A felügyelet részletei", related: "Kapcsolódó gyakorlati útmutatók", relatedTitle: "Felkészülés a felügyeletre" },
+  uk: { home: "Головна", nav: "Навігаційний ланцюжок", guide: "Порада", language: "Мова сторінки", serviceEyebrow: "Домашня перетримка в Петроварадині", serviceTitle: "Перегляньте умови та вільні дати", serviceLink: "Детальніше про перетримку", related: "Інші корисні матеріали", relatedTitle: "Підготовка до перетримки" },
+  de: { home: "Startseite", nav: "Brotkrumennavigation", guide: "Ratgeber", language: "Seitensprache", serviceEyebrow: "Betreuung bei uns in Petrovaradin", serviceTitle: "Bedingungen und freie Termine ansehen", serviceLink: "Details zur Betreuung", related: "Weitere praktische Ratgeber", relatedTitle: "Vorbereitung auf die Betreuung" },
+}[locale];
 const datePublished = frontmatter.datePublished;
 const dateModified = frontmatter.dateModified ?? datePublished;
 const headline = frontmatter.headline ?? frontmatter.title;
@@ -109,7 +120,7 @@ const structuredData = {
         {
           "@type": "ListItem",
           position: 1,
-          name: isRussian ? "Главная" : isSerbian ? "Početna" : "Home",
+          name: ui.home,
           item: "https://getmanov.com/",
         },
         {
@@ -131,12 +142,15 @@ const structuredData = {
 
 const articleGuides = petSittingArticleGuides
   .filter((guide) => !("excludeFromRelatedArticles" in guide && guide.excludeFromRelatedArticles))
-  .map((guide) => isRussian ? guide.ru : isSerbian ? guide.sr : guide.en);
+  .map((guide) => guide[locale]);
 const relatedGuides = articleGuides.filter((guide) => guide.href !== canonical);
 const alternates = [
   { hreflang: "ru", href: alternatePaths.ru },
   { hreflang: "en", href: alternatePaths.en },
   { hreflang: "sr-Latn", href: alternatePaths.sr },
+  { hreflang: "hu", href: alternatePaths.hu },
+  { hreflang: "uk", href: alternatePaths.uk },
+  { hreflang: "de", href: alternatePaths.de },
   { hreflang: "x-default", href: alternatePaths.en },
 ];
 ---
@@ -158,17 +172,23 @@ const alternates = [
 >
   <div class="pet-article">
     <div class="pet-article__topline">
-      <nav class="pet-article__breadcrumbs" aria-label={isRussian ? "Навигация" : isSerbian ? "Putanja stranice" : "Breadcrumbs"}>
+      <nav class="pet-article__breadcrumbs" aria-label={ui.nav}>
         <a href={servicePath}>{serviceName}</a>
         <span aria-hidden="true">/</span>
-        <span>{isRussian ? "Гайд" : isSerbian ? "Vodič" : "Guide"}</span>
+        <span>{ui.guide}</span>
       </nav>
-      <nav class="pet-article__locale" aria-label={isRussian ? "Язык страницы" : isSerbian ? "Jezik stranice" : "Page language"}>
+      <nav class="pet-article__locale" aria-label={ui.language}>
         <a href={alternatePaths.ru} hreflang="ru" aria-current={isRussian ? "page" : undefined}>RU</a>
         <span aria-hidden="true"> | </span>
         <a href={alternatePaths.en} hreflang="en" aria-current={locale === "en" ? "page" : undefined}>EN</a>
         <span aria-hidden="true"> | </span>
         <a href={alternatePaths.sr} hreflang="sr-Latn" aria-current={isSerbian ? "page" : undefined}>SR</a>
+        <span aria-hidden="true"> | </span>
+        <a href={alternatePaths.hu} hreflang="hu" aria-current={locale === "hu" ? "page" : undefined}>HU</a>
+        <span aria-hidden="true"> | </span>
+        <a href={alternatePaths.uk} hreflang="uk" aria-current={locale === "uk" ? "page" : undefined}>UK</a>
+        <span aria-hidden="true"> | </span>
+        <a href={alternatePaths.de} hreflang="de" aria-current={locale === "de" ? "page" : undefined}>DE</a>
       </nav>
     </div>
 
@@ -176,17 +196,17 @@ const alternates = [
 
     <aside class="pet-article__service" aria-labelledby="pet-service-title">
       <div>
-        <p>{isRussian ? "Домашняя передержка в Петроварадине" : isSerbian ? "Čuvanje ljubimaca u Petrovaradinu" : "Home boarding in Petrovaradin"}</p>
+        <p>{ui.serviceEyebrow}</p>
         <h2 id="pet-service-title">
-          {isRussian ? "Посмотрите условия и свободные даты" : isSerbian ? "Pogledajte uslove i slobodne termine" : "Check conditions and available dates"}
+          {ui.serviceTitle}
         </h2>
       </div>
-      <a href={servicePath}>{isRussian ? "Перейти к передержке" : isSerbian ? "Pogledajte detalje čuvanja" : "View boarding details"}<span aria-hidden="true">→</span></a>
+      <a href={servicePath}>{ui.serviceLink}<span aria-hidden="true">→</span></a>
     </aside>
 
     <aside class="pet-article__related" aria-labelledby="pet-related-title">
-      <p>{isRussian ? "Другие полезные гайды" : isSerbian ? "Još korisnih vodiča" : "Related practical guides"}</p>
-      <h2 id="pet-related-title">{isRussian ? "Подготовьтесь к передержке" : isSerbian ? "Priprema za čuvanje" : "Prepare for the stay"}</h2>
+      <p>{ui.related}</p>
+      <h2 id="pet-related-title">{ui.relatedTitle}</h2>
       <nav>
         {relatedGuides.map((guide) => (
           <a href={guide.href}><span>{guide.title}</span><b aria-hidden="true">→</b></a>

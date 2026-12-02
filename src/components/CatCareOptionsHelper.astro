@@ -1,8 +1,11 @@
 ---
-const { locale, articleSlug } = Astro.props as { locale: "ru" | "en" | "sr"; articleSlug: string };
+import { petArticleToolLocalization } from "../data/pet-article-tool-localization";
+
+const { locale, articleSlug } = Astro.props as { locale: "ru" | "en" | "sr" | "hu" | "uk" | "de"; articleSlug: string };
 const isEnglish = locale === "en";
 const isSerbian = locale === "sr";
-const copy = isEnglish
+const localizedCopy = locale === "hu" || locale === "uk" || locale === "de" ? petArticleToolLocalization[locale].catCare : undefined;
+const defaultCopy = isEnglish
   ? {
       eyebrow: "Compare the options",
       title: "Which cat-care arrangement should you consider?",
@@ -56,9 +59,11 @@ const copy = isEnglish
       noOrUnknown: "Нет или не знаем",
       show: "Показать варианты",
     };
+const copy = localizedCopy ?? defaultCopy;
+const resultCopy = localizedCopy ? JSON.stringify({ regular: localizedCopy.regular, liveIn: localizedCopy.liveIn, boarding: localizedCopy.boarding, combined: localizedCopy.combined, result: localizedCopy.result, explanation: localizedCopy.explanation }) : undefined;
 ---
 
-<section class="pet-article-tool" data-cat-care-tool data-tool-type="cat_care_options" data-article-slug={articleSlug} data-locale={locale} aria-labelledby="cat-care-title">
+<section class="pet-article-tool" data-cat-care-tool data-tool-type="cat_care_options" data-article-slug={articleSlug} data-locale={locale} data-result-copy={resultCopy} aria-labelledby="cat-care-title">
   <p class="pet-article-tool__eyebrow">{copy.eyebrow}</p>
   <h2 id="cat-care-title">{copy.title}</h2>
   <p>{copy.description}</p>
@@ -92,6 +97,7 @@ const copy = isEnglish
     if (!form || !result) return;
     const isEnglish = root.dataset.locale === 'en';
     const isSerbian = root.dataset.locale === 'sr';
+    const resultCopy = root.dataset.resultCopy ? JSON.parse(root.dataset.resultCopy) : null;
     let started = false;
     const track = (name: string) => {
       if (typeof window.gtag !== 'function') return;
@@ -106,20 +112,20 @@ const copy = isEnglish
       event.preventDefault();
       const values = Object.fromEntries(new FormData(form));
       const options: string[] = [];
-      if (values.visits === 'yes' && values.alone === 'yes' && values.care === 'no') options.push(isEnglish ? 'regular drop-in visits' : isSerbian ? 'redovne kućne obilaske' : 'регулярные визиты зооняни на дом');
-      if (values.care === 'yes' || values.alone === 'no') options.push(isEnglish ? 'a live-in sitter in your home' : isSerbian ? 'pet sittera koji boravi u vašem domu' : 'ситтера с проживанием у вас дома');
-      if (values.duration !== 'short' || values.visits === 'no') options.push(isEnglish ? 'home boarding with a separate safe space' : isSerbian ? 'čuvanje u drugom domu uz odvojen, bezbedan prostor' : 'домашнюю передержку с отдельным безопасным пространством');
-      if (!options.length) options.push(isEnglish ? 'regular drop-in visits and home boarding' : isSerbian ? 'redovne kućne obilaske i čuvanje u drugom domu' : 'регулярные визиты зооняни и домашнюю передержку');
+      if (values.visits === 'yes' && values.alone === 'yes' && values.care === 'no') options.push(resultCopy?.regular ?? (isEnglish ? 'regular drop-in visits' : isSerbian ? 'redovne kućne obilaske' : 'регулярные визиты зооняни на дом'));
+      if (values.care === 'yes' || values.alone === 'no') options.push(resultCopy?.liveIn ?? (isEnglish ? 'a live-in sitter in your home' : isSerbian ? 'pet sittera koji boravi u vašem domu' : 'ситтера с проживанием у вас дома'));
+      if (values.duration !== 'short' || values.visits === 'no') options.push(resultCopy?.boarding ?? (isEnglish ? 'home boarding with a separate safe space' : isSerbian ? 'čuvanje u drugom domu uz odvojen, bezbedan prostor' : 'домашнюю передержку с отдельным безопасным пространством'));
+      if (!options.length) options.push(resultCopy?.combined ?? (isEnglish ? 'regular drop-in visits and home boarding' : isSerbian ? 'redovne kućne obilaske i čuvanje u drugom domu' : 'регулярные визиты зооняни и домашнюю передержку'));
       const uniqueOptions = [...new Set(options)];
       result.replaceChildren();
       const strong = document.createElement('strong');
-      strong.textContent = isEnglish ? `Consider comparing: ${uniqueOptions.join(', ')}.` : isSerbian ? `Vredi uporediti: ${uniqueOptions.join(', ')}.` : `Имеет смысл сравнить: ${uniqueOptions.join(', ')}.`;
+      strong.textContent = resultCopy ? `${resultCopy.result}${uniqueOptions.join(', ')}.` : isEnglish ? `Consider comparing: ${uniqueOptions.join(', ')}.` : isSerbian ? `Vredi uporediti: ${uniqueOptions.join(', ')}.` : `Имеет смысл сравнить: ${uniqueOptions.join(', ')}.`;
       const paragraph = document.createElement('p');
-      paragraph.textContent = isEnglish
+      paragraph.textContent = resultCopy?.explanation ?? (isEnglish
         ? 'Check which option best preserves your cat’s routine and provides the required level of observation. Discuss medication and health needs with the person providing care.'
         : isSerbian
           ? 'Proverite koji način najbolje čuva rutinu vaše mačke i pruža joj potrebnu pažnju. O lekovima i zdravstvenim potrebama unapred razgovarajte s osobom koja će brinuti o njoj.'
-          : 'Проверьте, какой вариант лучше сохраняет привычный режим кошки и обеспечивает нужную частоту наблюдения. Лекарства и особенности здоровья заранее обсудите с человеком, который будет ухаживать за питомцем.';
+          : 'Проверьте, какой вариант лучше сохраняет привычный режим кошки и обеспечивает нужную частоту наблюдения. Лекарства и особенности здоровья заранее обсудите с человеком, который будет ухаживать за питомцем.');
       result.append(strong, paragraph);
       result.hidden = false;
       track('pet_sitting_article_tool_result');

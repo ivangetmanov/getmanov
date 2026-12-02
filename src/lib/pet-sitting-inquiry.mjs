@@ -3,7 +3,7 @@ import { calendarDayDifference, isCalendarDateKey, rangeHasUnavailable } from ".
 import { calculateHomeVisitQuote, calculatePetSittingQuote, formatRsd, formatRussianStayDuration, isAllowedPetSittingSourcePage, petSittingBusiness } from "./pet-sitting-business.mjs";
 
 const animals = new Set(["dog", "cat"]);
-const locales = new Set(["ru", "en", "sr"]);
+const locales = new Set(["ru", "en", "sr", "hu", "uk", "de"]);
 const pageKinds = new Set(["main", "dogs", "cats"]);
 const homeVisitAnimals = new Set(petSittingBusiness.homeVisits.animals);
 

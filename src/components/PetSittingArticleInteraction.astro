@@ -4,9 +4,10 @@ import PetSittingCalendar from "./PetSittingCalendar.astro";
 import PetSittingChecklist from "./PetSittingChecklist.astro";
 import PetSittingComparisonHelper from "./PetSittingComparisonHelper.astro";
 import { petSittingBillingFaq } from "../data/pet-sitting-faq";
+import { petArticleToolLocalization } from "../data/pet-article-tool-localization";
 import type { PetSittingPageKind } from "../data/pet-sitting";
 
-type Locale = "ru" | "en" | "sr";
+type Locale = "ru" | "en" | "sr" | "hu" | "uk" | "de";
 type Placement = "helper" | "booking";
 type Tool = "comparison" | "cat-options" | "dog-checklist" | "cat-checklist";
 
@@ -26,6 +27,7 @@ const billingFaq = petSittingBillingFaq[locale];
 const sourcePage = `/${locale}/novi-sad/pet-sitting/${articleSlug}/`;
 const isEnglish = locale === "en";
 const isSerbian = locale === "sr";
+const localizedCopy = locale === "hu" || locale === "uk" || locale === "de" ? petArticleToolLocalization[locale].booking : undefined;
 ---
 
 {configuration && placement === "helper" && (
@@ -40,12 +42,12 @@ const isSerbian = locale === "sr";
 {configuration && placement === "booking" && (
   <section class="pet-article-booking" data-article-interaction="booking" data-article-slug={articleSlug} aria-labelledby={`article-availability-${articleSlug}`}>
     <div class="pet-article-booking__context">
-      <h2 id={`article-availability-${articleSlug}`}>{isEnglish ? "Check available dates" : isSerbian ? "Proverite slobodne termine" : "Проверьте свободные даты"}</h2>
-      <p>{isEnglish
+      <h2 id={`article-availability-${articleSlug}`}>{localizedCopy?.title ?? (isEnglish ? "Check available dates" : isSerbian ? "Proverite slobodne termine" : "Проверьте свободные даты")}</h2>
+      <p>{localizedCopy?.description ?? (isEnglish
         ? "Choose approximate dates to see availability and an estimated price. We’ll confirm everything in Telegram."
         : isSerbian
           ? "Izaberite okvirne datume da biste proverili dostupnost i okvirnu cenu. Sve ćemo potvrditi na Telegramu."
-          : "Выберите примерные даты — сразу покажем доступность и стоимость. Окончательно подтвердим всё в Telegram."}</p>
+          : "Выберите примерные даты — сразу покажем доступность и стоимость. Окончательно подтвердим всё в Telegram.")}</p>
     </div>
     <PetSittingCalendar
       locale={locale}

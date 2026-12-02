@@ -1,48 +1,43 @@
 ---
-import { petSittingConfig } from "../data/pet-sitting";
+import { petSittingBusiness } from "../lib/pet-sitting-business.mjs";
 
-const { locale = "ru" } = Astro.props as { locale?: "ru" | "en" | "sr" };
-const isEnglish = locale === "en";
-const isSerbian = locale === "sr";
-const englishDurations = ["1–3 days", "4–13 days", "14+ days"];
-const serbianDurations = ["1–3 dana", "4–13 dana", "14+ dana"];
-const durationLabel = (duration: string, index: number) => isEnglish ? englishDurations[index] : isSerbian ? serbianDurations[index] : duration;
-const priceLabel = (price: string, index: number) => isEnglish
-  ? index === 2 ? "Discuss individually" : price.replace(/(\d) (\d{3})/, "$1,$2").replace("в сутки", "per day")
-  : isSerbian
-    ? index === 2 ? "Dogovor po meri" : price.replace(/(\d) (\d{3})/, "$1.$2").replace("в сутки", "dnevno")
-    : price;
-const quantityLabels = isEnglish ? ["1 pet", "2 pets"] : isSerbian ? ["1 ljubimac", "2 ljubimca"] : ["1 животное", "2 животных"];
-const tiers = petSittingConfig.prices.oneAnimal.map((row, index) => ({
-  duration: durationLabel(row.duration, index),
-  onePet: priceLabel(row.price, index),
-  twoPets: priceLabel(petSittingConfig.prices.twoAnimals[index].price, index),
+const { locale = "ru" } = Astro.props as { locale?: "ru" | "en" | "sr" | "hu" | "uk" | "de" };
+const copy = {
+  ru: { duration: ["1–3 дня", "4–13 дней", "14+ дней"], pets: ["1 животное", "2 животных"], rate: "в сутки", individualOne: "обсуждаем цену и возможную скидку отдельно", individualTwo: "обсуждаем отдельно", freeIntro: "Знакомство · около 30 минут", free: "бесплатно", trial: "Пробная передержка · несколько часов", pricing: "Цена", title: "Без сложных тарифов", lead: "Для 14+ дней обсуждаем цену отдельно. Долгие проживания возможны примерно до двух месяцев.", table: "Стоимость передержки", length: "Срок", extras: "Знакомство и пробная передержка" },
+  en: { duration: ["1–3 days", "4–13 days", "14+ days"], pets: ["1 pet", "2 pets"], rate: "per day", individualOne: "Discuss individually", individualTwo: "Discuss individually", freeIntro: "Free introduction · around 30 minutes", free: "Free", trial: "Trial stay · a few hours", pricing: "Pricing", title: "How much does pet boarding cost?", lead: "Long stays can be discussed individually and may be possible for approximately up to two months.", table: "Pet boarding prices", length: "Length", extras: "Introduction and trial stay" },
+  sr: { duration: ["1–3 dana", "4–13 dana", "14+ dana"], pets: ["1 ljubimac", "2 ljubimca"], rate: "dnevno", individualOne: "Dogovor po meri", individualTwo: "Dogovor po meri", freeIntro: "Besplatno upoznavanje · oko 30 minuta", free: "Besplatno", trial: "Probni boravak · nekoliko sati", pricing: "Cene", title: "Koliko košta čuvanje ljubimca?", lead: "Za boravke od 14 ili više dana cenu dogovaramo posebno. Duži boravak može biti moguć do otprilike dva meseca.", table: "Cene čuvanja ljubimaca", length: "Trajanje", extras: "Upoznavanje i probni boravak" },
+  hu: { duration: ["1–3 nap", "4–13 nap", "14+ nap"], pets: ["1 kisállat", "2 kisállat"], rate: "naponta", individualOne: "Egyedi egyeztetés", individualTwo: "Egyedi egyeztetés", freeIntro: "Ingyenes ismerkedés · körülbelül 30 perc", free: "Ingyenes", trial: "Próba-felügyelet · néhány óra", pricing: "Árak", title: "Kisállat-felügyelet árai", lead: "A 14 napos vagy hosszabb tartózkodás árát külön egyeztetjük. Hosszabb, körülbelül legfeljebb két hónapos tartózkodás is lehetséges lehet.", table: "Kisállat-felügyelet árai", length: "Időtartam", extras: "Ismerkedés és próba-felügyelet" },
+  uk: { duration: ["1–3 доби", "4–13 діб", "14+ діб"], pets: ["1 тварина", "2 тварини"], rate: "за добу", individualOne: "Узгоджується окремо", individualTwo: "Узгоджується окремо", freeIntro: "Безкоштовне знайомство · близько 30 хвилин", free: "Безкоштовно", trial: "Пробна перетримка · кілька годин", pricing: "Ціни", title: "Вартість перетримки", lead: "Для перебування від 14 діб вартість узгоджуємо окремо. Триваліше перебування — орієнтовно до двох місяців — може бути можливим.", table: "Вартість перетримки", length: "Тривалість", extras: "Знайомство та пробна перетримка" },
+  de: { duration: ["1–3 Tage", "4–13 Tage", "14+ Tage"], pets: ["1 Tier", "2 Tiere"], rate: "pro Tag", individualOne: "Individuelle Absprache", individualTwo: "Individuelle Absprache", freeIntro: "Kostenloses Kennenlernen · etwa 30 Minuten", free: "Kostenlos", trial: "Probeaufenthalt · einige Stunden", pricing: "Preise", title: "Preise für die Betreuung", lead: "Bei Aufenthalten ab 14 Tagen vereinbaren wir den Preis individuell. Ein längerer Aufenthalt von ungefähr bis zu zwei Monaten kann möglich sein.", table: "Preise für die Haustierbetreuung", length: "Dauer", extras: "Kennenlernen und Probeaufenthalt" },
+}[locale];
+const format = (value: number) => {
+  const separator = locale === "en" ? "," : ["sr", "de"].includes(locale) ? "." : " ";
+  return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, separator);
+};
+const rows = [1, 2].map((quantity) => petSittingBusiness.pricing[quantity]);
+const tiers = copy.duration.map((duration, index) => ({
+  duration,
+  onePet: index === 2 ? copy.individualOne : `${format(index === 0 ? rows[0].shortStayDailyRate : rows[0].standardDailyRate)} RSD ${copy.rate}`,
+  twoPets: index === 2 ? copy.individualTwo : `${format(index === 0 ? rows[1].shortStayDailyRate : rows[1].standardDailyRate)} RSD ${copy.rate}`,
 }));
-const extras = isEnglish
-  ? [
-      { label: "Free introduction · around 30 minutes", price: "Free" },
-      { label: "Trial stay · a few hours", price: "1,000 RSD" },
-    ]
-  : isSerbian ? [
-      { label: "Besplatno upoznavanje · oko 30 minuta", price: "Besplatno" },
-      { label: "Probni boravak · nekoliko sati", price: "1.000 RSD" },
-    ] : [
-      { label: "Знакомство · около 30 минут", price: "бесплатно" },
-      { label: "Пробная передержка · несколько часов", price: "1 000 RSD" },
-    ];
+const quantityLabels = copy.pets;
+const extras = [
+  { label: copy.freeIntro, price: copy.free },
+  { label: copy.trial, price: `${format(1000)} RSD` },
+];
 ---
 
 <section class="pricing-section" id="pricing">
   <div>
-    <p class="eyebrow">{isEnglish ? "Pricing" : isSerbian ? "Cene" : "Цена"}</p>
-    <h2>{isEnglish ? "How much does pet boarding cost?" : isSerbian ? "Koliko košta čuvanje ljubimca?" : "Без сложных тарифов"}</h2>
-    <p>{isEnglish ? "Long stays can be discussed individually and may be possible for approximately up to two months." : isSerbian ? "Za boravke od 14 ili više dana cenu dogovaramo posebno. Duži boravak može biti moguć do otprilike dva meseca." : "Для 14+ дней обсуждаем цену отдельно. Долгие проживания возможны примерно до двух месяцев."}</p>
+    <p class="eyebrow">{copy.pricing}</p>
+    <h2>{copy.title}</h2>
+    <p>{copy.lead}</p>
   </div>
   <div class="pricing-content">
-    <table class="price-table" aria-label={isEnglish ? "Pet boarding prices" : isSerbian ? "Cene čuvanja ljubimaca" : "Стоимость передержки"}>
+    <table class="price-table" aria-label={copy.table}>
       <thead>
         <tr>
-          <th scope="col">{isEnglish ? "Length" : isSerbian ? "Trajanje" : "Срок"}</th>
+          <th scope="col">{copy.length}</th>
           <th scope="col">{quantityLabels[0]}</th>
           <th scope="col">{quantityLabels[1]}</th>
         </tr>
@@ -64,7 +59,7 @@ const extras = isEnglish
       </tbody>
     </table>
 
-    <dl class="price-extras" aria-label={isEnglish ? "Introduction and trial stay" : isSerbian ? "Upoznavanje i probni boravak" : "Знакомство и пробная передержка"}>
+    <dl class="price-extras" aria-label={copy.extras}>
       {extras.map((extra) => (
         <div>
           <dt>{extra.label}</dt>

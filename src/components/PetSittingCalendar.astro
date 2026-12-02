@@ -11,7 +11,7 @@ const {
   articleSlug = "",
   toolType = "full_enquiry",
 } = Astro.props as {
-  locale?: "ru" | "en" | "sr";
+  locale?: "ru" | "en" | "sr" | "hu" | "uk" | "de";
   kind?: PetSittingPageKind;
   sourcePage?: string;
   articleSlug?: string;
@@ -23,6 +23,14 @@ const isArticle = Boolean(articleSlug);
 const defaultAnimal = kind === "cats" ? "cat" : "dog";
 const billingFaq = petSittingBillingFaq[locale];
 const telegramDirectUrl = `https://t.me/${petSittingConfig.telegramUsername}`;
+const copy = {
+  ru: { aria: "Календарь доступности и заявка", availability: "Календарь", heading: "Проверить даты", intro: "Выберите примерные даты проживания. Календарь обновляем вручную: свободные даты окончательно подтвердим в Telegram.", choose: "Выберите заезд и выезд", first: "Сначала выберите дату заезда.", month: "Навигация по месяцам", previous: "Предыдущий месяц", next: "Следующий месяц", none: "Даты пока не выбраны.", flexible: "Даты примерные, можем немного сдвинуть", pet: "Питомец", dog: "собака", cat: "кошка", quantity: "Количество", telegram: "Ваш Telegram", telegramHelp: "Нужен, чтобы Анна могла быстро ответить.", website: "Website", send: "Отправить заявку", note: "Выберите даты и укажите Telegram username.", direct: "Или написать напрямую" },
+  en: { aria: "Availability calendar and enquiry", availability: "Availability", heading: "Check available dates", intro: "Choose approximate dates for the stay. We update the calendar manually and will confirm availability in Telegram.", choose: "Choose arrival and departure", first: "First choose an arrival date.", month: "Month navigation", previous: "Previous month", next: "Next month", none: "No dates selected yet.", flexible: "Approximate dates — we can move them slightly", pet: "Pet", dog: "dog", cat: "cat", quantity: "Number of pets", telegram: "Your Telegram", telegramHelp: "Anna needs this to reply quickly.", website: "Website", send: "Send enquiry", note: "Choose dates and enter your Telegram username.", direct: "Or message us directly" },
+  sr: { aria: "Kalendar dostupnosti i upit", availability: "Dostupnost", heading: "Proverite slobodne termine", intro: "Izaberite okvirne datume boravka. Kalendar ažuriramo ručno, a dostupnost ćemo potvrditi na Telegramu.", choose: "Izaberite dolazak i odlazak", first: "Najpre izaberite datum dolaska.", month: "Promena meseca", previous: "Prethodni mesec", next: "Sledeći mesec", none: "Datumi još nisu izabrani.", flexible: "Okvirni datumi — možemo ih malo pomeriti", pet: "Ljubimac", dog: "pas", cat: "mačka", quantity: "Broj ljubimaca", telegram: "Vaš Telegram", telegramHelp: "Ani je potreban da bi vam brzo odgovorila.", website: "Sajt", send: "Pošaljite upit", note: "Izaberite datume i unesite svoje Telegram korisničko ime.", direct: "Ili nam pišite direktno" },
+  hu: { aria: "Szabad időpontok és érdeklődés", availability: "Szabad időpontok", heading: "Dátum ellenőrzése", intro: "Válasszon hozzávetőleges időpontot. A naptárat kézzel frissítjük, a végleges elérhetőséget Telegramon erősítjük meg.", choose: "Válassza ki az érkezést és a távozást", first: "Először válassza ki az érkezés napját.", month: "Hónapváltás", previous: "Előző hónap", next: "Következő hónap", none: "Még nincs kiválasztva dátum.", flexible: "A dátum hozzávetőleges, kissé módosítható", pet: "Kisállat", dog: "kutya", cat: "macska", quantity: "Kisállatok száma", telegram: "Az Ön Telegram-felhasználóneve", telegramHelp: "Erre azért van szükségünk, hogy Anna gyorsan válaszolhasson.", website: "Weboldal", send: "Érdeklődés küldése", note: "Válassza ki a dátumokat, és adja meg Telegram-felhasználónevét.", direct: "Vagy írjon nekünk közvetlenül" },
+  uk: { aria: "Календар доступності та заявка", availability: "Доступність", heading: "Перевірити дати", intro: "Виберіть приблизні дати перебування. Ми оновлюємо календар вручну й підтвердимо доступність у Telegram.", choose: "Виберіть дати заїзду та виїзду", first: "Спочатку виберіть дату заїзду.", month: "Перемикання місяців", previous: "Попередній місяць", next: "Наступний місяць", none: "Дати ще не вибрано.", flexible: "Дати приблизні — їх можна трохи змінити", pet: "Улюбленець", dog: "собака", cat: "кіт", quantity: "Кількість тварин", telegram: "Ваш Telegram", telegramHelp: "Це допоможе Анні швидко відповісти.", website: "Вебсайт", send: "Надіслати запит", note: "Виберіть дати та вкажіть ім’я користувача Telegram.", direct: "Або напишіть нам напряму" },
+  de: { aria: "Verfügbarkeitskalender und Anfrage", availability: "Verfügbarkeit", heading: "Freie Termine prüfen", intro: "Wählen Sie ungefähre Betreuungstage. Wir aktualisieren den Kalender manuell und bestätigen die Verfügbarkeit über Telegram.", choose: "Ankunft und Abholung auswählen", first: "Wählen Sie zuerst den Ankunftstag.", month: "Monatsnavigation", previous: "Vorheriger Monat", next: "Nächster Monat", none: "Noch keine Termine ausgewählt.", flexible: "Ungefähre Termine — kleine Änderungen sind möglich", pet: "Tier", dog: "Hund", cat: "Katze", quantity: "Anzahl der Tiere", telegram: "Ihr Telegram-Nutzername", telegramHelp: "Damit kann Anna schnell antworten.", website: "Website", send: "Anfrage senden", note: "Wählen Sie Termine aus und geben Sie Ihren Telegram-Nutzernamen ein.", direct: "Oder schreiben Sie uns direkt" },
+}[locale];
 const config = {
   initialMonth: petSittingConfig.initialMonth,
   unavailablePeriods: petSittingConfig.unavailablePeriods,
@@ -39,14 +47,14 @@ const config = {
   id="dates"
   class:list={["availability", { "availability--article": isArticle }]}
   aria-labelledby={isArticle ? undefined : "availability-title"}
-  aria-label={isArticle ? (isEnglish ? "Availability calendar and enquiry" : isSerbian ? "Kalendar dostupnosti i upit" : "Календарь доступности и заявка") : undefined}
+  aria-label={isArticle ? copy.aria : undefined}
   data-pet-calendar={JSON.stringify(config)}
 >
   {!isArticle && (
     <div class="availability__intro">
-      <p class="eyebrow">{isEnglish ? "Availability" : isSerbian ? "Dostupnost" : "Календарь"}</p>
-      <h2 id="availability-title">{isEnglish ? "Check available dates" : isSerbian ? "Proverite slobodne termine" : "Проверить даты"}</h2>
-      <p>{isEnglish ? "Choose approximate dates for the stay. We update the calendar manually and will confirm availability in Telegram." : isSerbian ? "Izaberite okvirne datume boravka. Kalendar ažuriramo ručno, a dostupnost ćemo potvrditi na Telegramu." : "Выберите примерные даты проживания. Календарь обновляем вручную: свободные даты окончательно подтвердим в Telegram."}</p>
+      <p class="eyebrow">{copy.availability}</p>
+      <h2 id="availability-title">{copy.heading}</h2>
+      <p>{copy.intro}</p>
     </div>
   )}
 
@@ -54,19 +62,19 @@ const config = {
     <div class="calendar-panel__calendar">
       <div class="calendar-panel__header">
         <div>
-          <strong>{isEnglish ? "Choose arrival and departure" : isSerbian ? "Izaberite dolazak i odlazak" : "Выберите заезд и выезд"}</strong>
-          <p id="calendar-status" aria-live="polite">{isEnglish ? "First choose an arrival date." : isSerbian ? "Najpre izaberite datum dolaska." : "Сначала выберите дату заезда."}</p>
+          <strong>{copy.choose}</strong>
+          <p id="calendar-status" aria-live="polite">{copy.first}</p>
         </div>
-        <div class="calendar-controls" aria-label={isEnglish ? "Month navigation" : isSerbian ? "Promena meseca" : "Навигация по месяцам"}>
-          <button type="button" class="calendar-nav" data-calendar-prev aria-label={isEnglish ? "Previous month" : isSerbian ? "Prethodni mesec" : "Предыдущий месяц"}>←</button>
-          <button type="button" class="calendar-nav" data-calendar-next aria-label={isEnglish ? "Next month" : isSerbian ? "Sledeći mesec" : "Следующий месяц"}>→</button>
+        <div class="calendar-controls" aria-label={copy.month}>
+          <button type="button" class="calendar-nav" data-calendar-prev aria-label={copy.previous}>←</button>
+          <button type="button" class="calendar-nav" data-calendar-next aria-label={copy.next}>→</button>
         </div>
       </div>
       <div class="calendar-months" data-calendar-months></div>
     </div>
 
     <form class="inquiry-form" data-inquiry-form novalidate>
-      <div class="inquiry-summary" data-inquiry-summary>{isEnglish ? "No dates selected yet." : isSerbian ? "Datumi još nisu izabrani." : "Даты пока не выбраны."}</div>
+      <div class="inquiry-summary" data-inquiry-summary>{copy.none}</div>
       <div class="inquiry-price" data-inquiry-price hidden aria-live="polite"></div>
       <a class="inquiry-price-help" data-inquiry-price-help href="#boarding-days" hidden>
         {billingFaq.helpLabel}
@@ -74,37 +82,37 @@ const config = {
       <div class="inquiry-details" data-inquiry-details>
         <label class="checkbox-label">
           <input type="checkbox" name="flexible" />
-          <span>{isEnglish ? "Approximate dates — we can move them slightly" : isSerbian ? "Okvirni datumi — možemo ih malo pomeriti" : "Даты примерные, можем немного сдвинуть"}</span>
+          <span>{copy.flexible}</span>
         </label>
         <div class="inquiry-fields">
-          <label>{isEnglish ? "Pet" : isSerbian ? "Ljubimac" : "Питомец"}
+          <label>{copy.pet}
             <select name="animal">
-              <option value="dog" selected={defaultAnimal === "dog"}>{isEnglish ? "dog" : isSerbian ? "pas" : "собака"}</option>
-              <option value="cat" selected={defaultAnimal === "cat"}>{isEnglish ? "cat" : isSerbian ? "mačka" : "кошка"}</option>
+              <option value="dog" selected={defaultAnimal === "dog"}>{copy.dog}</option>
+              <option value="cat" selected={defaultAnimal === "cat"}>{copy.cat}</option>
             </select>
           </label>
-          <label>{isEnglish ? "Number of pets" : isSerbian ? "Broj ljubimaca" : "Количество"}
+          <label>{copy.quantity}
             <select name="quantity">
               <option value="1">1</option>
               <option value="2">2</option>
             </select>
           </label>
-          <label>{isEnglish ? "Your Telegram" : isSerbian ? "Vaš Telegram" : "Ваш Telegram"}
+          <label>{copy.telegram}
             <input name="username" type="text" inputmode="text" autocomplete="username" placeholder="@username" pattern="@?[A-Za-z0-9_]{5,32}" required aria-describedby="telegram-help" />
-            <small id="telegram-help">{isEnglish ? "Anna needs this to reply quickly." : isSerbian ? "Ani je potreban da bi vam brzo odgovorila." : "Нужен, чтобы Анна могла быстро ответить."}</small>
+            <small id="telegram-help">{copy.telegramHelp}</small>
           </label>
         </div>
         <div class="inquiry-honeypot" aria-hidden="true">
-          <label>{isSerbian ? "Sajt" : "Website"}<input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+          <label>{copy.website}<input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
         </div>
-        <button class="enquiry-submit" type="submit" data-enquiry-submit disabled>{isEnglish ? "Send enquiry" : isSerbian ? "Pošaljite upit" : "Отправить заявку"}</button>
-        <p class="form-note" data-form-note role="status" aria-live="polite">{isEnglish ? "Choose dates and enter your Telegram username." : isSerbian ? "Izaberite datume i unesite svoje Telegram korisničko ime." : "Выберите даты и укажите Telegram username."}</p>
+        <button class="enquiry-submit" type="submit" data-enquiry-submit disabled>{copy.send}</button>
+        <p class="form-note" data-form-note role="status" aria-live="polite">{copy.note}</p>
 
         <div class="direct-contact" data-direct-contact-group>
-          <p>{isEnglish ? "Or message us directly" : isSerbian ? "Ili nam pišite direktno" : "Или написать напрямую"}</p>
+          <p>{copy.direct}</p>
           <div class="direct-contact__links">
             <a href={telegramDirectUrl} data-direct-contact data-channel="telegram" target="_blank" rel="noreferrer">Telegram · @{petSittingConfig.telegramUsername}</a>
-            {(isEnglish || isSerbian) && <PetMessagingLinks locale={isEnglish ? "en" : "sr"} />}
+            {locale !== "ru" && <PetMessagingLinks locale={locale} />}
           </div>
         </div>
       </div>
@@ -114,7 +122,7 @@ const config = {
 
 <script>
   import { isDateUnavailable, rangeHasUnavailable } from "../lib/pet-sitting-calendar.mjs";
-  import { calculatePetSittingQuote, formatRsd, formatRussianStayDuration, formatSerbianStayDuration } from "../lib/pet-sitting-business.mjs";
+  import { calculatePetSittingQuote, formatRsd, formatLocalizedStayDuration } from "../lib/pet-sitting-business.mjs";
   import { trackAcceptedPetSittingEnquiry } from "../lib/pet-sitting-inquiry-response.mjs";
 
   const root = document.querySelector('[data-pet-calendar]');
@@ -122,6 +130,14 @@ const config = {
     const settings = JSON.parse(root.dataset.petCalendar || '{}');
     const isEnglish = settings.locale === 'en';
     const isSerbian = settings.locale === 'sr';
+    const msg = {
+      ru: { locale: 'ru-RU', day: 'день', pets: ['1 животное', '2 животных'], long: 'Для длительной передержки цену обсуждаем отдельно.', estimated: 'Предварительная стоимость', yes: 'да', no: 'нет', individual: 'обсуждается отдельно', animal: ['собака', 'кошка'], greeting: 'Здравствуйте! Хочу уточнить передержку.', dates: 'Даты', length: 'Срок', pet: 'Питомец', quantity: 'Количество', flexible: 'Даты примерные', price: 'Расчётная цена', username: 'Мой Telegram', sending: 'Отправляем…', success: 'Готово! Заявка отправлена. Ответим вам в Telegram.', error: 'Не получилось отправить заявку. Можно написать нам напрямую.', chooseDates: 'Выберите даты заезда и выезда.', invalidName: 'Укажите Telegram username: @username.', ready: 'Можно отправлять. Ответим в Telegram.', none: 'Даты пока не выбраны.', selected: 'Выбрано', arrival: 'Заезд', nextDeparture: 'Теперь выберите выезд.', firstArrival: 'Сначала выберите дату заезда.', send: 'Отправить заявку', badRange: 'В выбранном диапазоне есть недоступная дата. Выберите другие даты.', unavailable: 'недоступно', rateUnit: 'день' },
+      en: { locale: 'en-GB', day: 'day', pets: ['1 pet', '2 pets'], long: "For longer stays, we'll agree the price individually.", estimated: 'Estimated price', yes: 'yes', no: 'no', individual: 'discuss individually', animal: ['dog', 'cat'], greeting: "Hello! I'd like to ask about pet boarding.", dates: 'Dates', length: 'Length', pet: 'Pet', quantity: 'Number of pets', flexible: 'Dates flexible', price: 'Estimated price', username: 'My Telegram', sending: 'Sending enquiry…', success: "Sent! We'll reply to you on Telegram.", error: "Couldn't send the enquiry. You can message us directly instead.", chooseDates: 'Choose arrival and departure dates.', invalidName: 'Enter your Telegram username: @username.', ready: 'Ready to send. We will reply in Telegram.', none: 'No dates selected yet.', selected: 'Selected', arrival: 'Arrival', nextDeparture: 'Now choose a departure date.', firstArrival: 'First choose an arrival date.', send: 'Send enquiry', badRange: 'The selected range contains an unavailable date. Choose different dates.', unavailable: 'unavailable', rateUnit: 'day' },
+      sr: { locale: 'sr-Latn', day: 'dan', pets: ['1 ljubimac', '2 ljubimca'], long: 'Za duže boravke cenu dogovaramo pojedinačno.', estimated: 'Okvirna cena', yes: 'da', no: 'ne', individual: 'dogovara se pojedinačno', animal: ['pas', 'mačka'], greeting: 'Zdravo! Želeo/la bih da pitam za čuvanje ljubimca.', dates: 'Datumi', length: 'Trajanje', pet: 'Ljubimac', quantity: 'Broj ljubimaca', flexible: 'Datumi su okvirni', price: 'Okvirna cena', username: 'Moj Telegram', sending: 'Šaljemo upit…', success: 'Poslato! Odgovorićemo vam na Telegramu.', error: 'Upit nije poslat. Možete nam pisati direktno.', chooseDates: 'Izaberite datume dolaska i odlaska.', invalidName: 'Unesite svoje Telegram korisničko ime: @username.', ready: 'Spremno za slanje. Odgovorićemo vam na Telegramu.', none: 'Datumi još nisu izabrani.', selected: 'Izabrano', arrival: 'Dolazak', nextDeparture: 'Sada izaberite datum odlaska.', firstArrival: 'Najpre izaberite datum dolaska.', send: 'Pošaljite upit', badRange: 'Izabrani period sadrži nedostupan datum. Izaberite druge datume.', unavailable: 'nedostupno', rateUnit: 'dan' },
+      hu: { locale: 'hu-HU', day: 'nap', pets: ['1 kisállat', '2 kisállat'], long: 'Hosszabb tartózkodás esetén egyedileg egyeztetjük az árat.', estimated: 'Becsült ár', yes: 'igen', no: 'nem', individual: 'egyedileg egyeztetjük', animal: ['kutya', 'macska'], greeting: 'Üdvözlöm! A kisállat-felügyeletről szeretnék érdeklődni.', dates: 'Dátumok', length: 'Időtartam', pet: 'Kisállat', quantity: 'Kisállatok száma', flexible: 'A dátum rugalmas', price: 'Becsült ár', username: 'Telegram-felhasználónevem', sending: 'A kérést küldjük…', success: 'Elküldtük! Telegramon válaszolunk.', error: 'Nem sikerült elküldeni a kérést. Közvetlenül is írhat nekünk.', chooseDates: 'Válassza ki az érkezés és a távozás dátumát.', invalidName: 'Adja meg Telegram-felhasználónevét: @username.', ready: 'Elküldhető. Telegramon válaszolunk.', none: 'Még nincs kiválasztva dátum.', selected: 'Kiválasztva', arrival: 'Érkezés', nextDeparture: 'Most válassza ki a távozás napját.', firstArrival: 'Először válassza ki az érkezés napját.', send: 'Érdeklődés küldése', badRange: 'A kiválasztott időszakban van egy nem elérhető nap. Válasszon másik időpontot.', unavailable: 'nem elérhető', rateUnit: 'nap' },
+      uk: { locale: 'uk-UA', day: 'доба', pets: ['1 тварина', '2 тварини'], long: 'Для тривалішого перебування вартість узгоджуємо окремо.', estimated: 'Попередня вартість', yes: 'так', no: 'ні', individual: 'узгоджується окремо', animal: ['собака', 'кіт'], greeting: 'Вітаю! Хочу дізнатися про перетримку тварини.', dates: 'Дати', length: 'Тривалість', pet: 'Тварина', quantity: 'Кількість тварин', flexible: 'Дати можна змінити', price: 'Попередня вартість', username: 'Мій Telegram', sending: 'Надсилаємо запит…', success: 'Надіслано! Відповімо вам у Telegram.', error: 'Не вдалося надіслати запит. Ви можете написати нам напряму.', chooseDates: 'Виберіть дати заїзду та виїзду.', invalidName: 'Вкажіть ім’я користувача Telegram: @username.', ready: 'Можна надсилати. Відповімо у Telegram.', none: 'Дати ще не вибрано.', selected: 'Вибрано', arrival: 'Заїзд', nextDeparture: 'Тепер виберіть дату виїзду.', firstArrival: 'Спочатку виберіть дату заїзду.', send: 'Надіслати запит', badRange: 'У вибраному проміжку є недоступна дата. Виберіть інші дати.', unavailable: 'недоступно', rateUnit: 'добу' },
+      de: { locale: 'de-DE', day: 'Tag', pets: ['1 Tier', '2 Tiere'], long: 'Bei längeren Aufenthalten vereinbaren wir den Preis individuell.', estimated: 'Voraussichtlicher Preis', yes: 'ja', no: 'nein', individual: 'individuelle Preisabsprache', animal: ['Hund', 'Katze'], greeting: 'Guten Tag! Ich möchte mich nach der Haustierbetreuung erkundigen.', dates: 'Termine', length: 'Dauer', pet: 'Tier', quantity: 'Anzahl der Tiere', flexible: 'Termine sind flexibel', price: 'Voraussichtlicher Preis', username: 'Mein Telegram-Nutzername', sending: 'Anfrage wird gesendet…', success: 'Gesendet! Wir antworten Ihnen über Telegram.', error: 'Die Anfrage konnte nicht gesendet werden. Schreiben Sie uns gern direkt.', chooseDates: 'Wählen Sie Ankunft und Abholung aus.', invalidName: 'Geben Sie Ihren Telegram-Nutzernamen ein: @username.', ready: 'Bereit zum Senden. Wir antworten über Telegram.', none: 'Noch keine Termine ausgewählt.', selected: 'Ausgewählt', arrival: 'Ankunft', nextDeparture: 'Wählen Sie jetzt den Abholtag.', firstArrival: 'Wählen Sie zuerst den Ankunftstag.', send: 'Anfrage senden', badRange: 'Im gewählten Zeitraum liegt ein nicht verfügbarer Tag. Bitte wählen Sie andere Termine.', unavailable: 'nicht verfügbar', rateUnit: 'Tag' },
+    }[settings.locale] || {};
     const monthsNode = root.querySelector('[data-calendar-months]');
     const status = root.querySelector('#calendar-status');
     const summary = root.querySelector('[data-inquiry-summary]');
@@ -134,12 +150,8 @@ const config = {
     const today = new Date();
     const todayKey = toKey(today.getFullYear(), today.getMonth(), today.getDate());
     const unavailable = settings.unavailablePeriods || [];
-    const monthNames = isEnglish
-      ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-      : isSerbian
-        ? ['januar', 'februar', 'mart', 'april', 'maj', 'jun', 'jul', 'avgust', 'septembar', 'oktobar', 'novembar', 'decembar']
-        : ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
-    const weekdays = isEnglish ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] : isSerbian ? ['pon', 'uto', 'sre', 'čet', 'pet', 'sub', 'ned'] : ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+    const monthNames = Array.from({ length: 12 }, (_, month) => new Intl.DateTimeFormat(msg.locale, { month: 'long' }).format(new Date(2020, month, 1)));
+    const weekdays = Array.from({ length: 7 }, (_, day) => new Intl.DateTimeFormat(msg.locale, { weekday: 'short' }).format(new Date(2020, 5, 1 + day)));
     const currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
     const initialMonthMatch = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(settings.initialMonth || '');
     const configuredInitialMonth = initialMonthMatch
@@ -165,8 +177,7 @@ const config = {
     }
     function isPast(key) { return key < todayKey; }
     function formatDate(key) {
-      const dateLocale = isEnglish ? 'en-GB' : isSerbian ? 'sr-Latn' : 'ru-RU';
-      return new Intl.DateTimeFormat(dateLocale, { day: 'numeric', month: 'long' }).format(fromKey(key));
+      return new Intl.DateTimeFormat(msg.locale, { day: 'numeric', month: 'long' }).format(fromKey(key));
     }
     function normalizeUsername(value) {
       const trimmed = value.trim();
@@ -188,39 +199,32 @@ const config = {
       if (!quote) return;
 
       priceSummary.append(createPriceLine(
-        isEnglish ? `${quote.billableDays} days of stay` : isSerbian ? formatSerbianStayDuration(quote.billableDays) : formatRussianStayDuration(quote.billableDays),
+        formatLocalizedStayDuration(quote.billableDays, settings.locale),
         'inquiry-price__duration',
       ));
       if (quote.individualPricing) {
         priceSummary.append(createPriceLine(
-          isEnglish ? "For longer stays, we'll agree the price individually." : isSerbian ? 'Za duže boravke cenu dogovaramo pojedinačno.' : 'Для длительной передержки цену обсуждаем отдельно.',
+          msg.long,
         ));
         return;
       }
 
-      const quantityLabel = isEnglish
-        ? quote.quantity === 1 ? '1 pet' : '2 pets'
-        : isSerbian ? quote.quantity === 1 ? '1 ljubimac' : '2 ljubimca'
-          : quote.quantity === 1 ? '1 животное' : '2 животных';
-      const rate = `${formatRsd(quote.dailyRate, settings.locale)} RSD/${isEnglish ? 'day' : isSerbian ? 'dan' : 'день'}`;
+      const quantityLabel = msg.pets[quote.quantity - 1];
+      const rate = `${formatRsd(quote.dailyRate, settings.locale)} RSD/${msg.rateUnit}`;
       priceSummary.append(createPriceLine(`${quantityLabel} · ${rate}`));
       priceSummary.append(createPriceLine(
-        isEnglish ? `Estimated price: ${formatRsd(quote.total, 'en')} RSD` : isSerbian ? `Okvirna cena: ${formatRsd(quote.total, 'sr')} RSD` : `Предварительная стоимость: ${formatRsd(quote.total, 'ru')} RSD`,
+        `${msg.estimated}: ${formatRsd(quote.total, settings.locale)} RSD`,
         'inquiry-price__total',
       ));
     }
     function directMessage(quote, username) {
       const animalValue = form.querySelector('[name="animal"]').value;
-      const animal = isEnglish ? animalValue : isSerbian ? animalValue === 'dog' ? 'pas' : 'mačka' : animalValue === 'dog' ? 'собака' : 'кошка';
-      const flexible = form.querySelector('[name="flexible"]').checked ? (isEnglish ? 'yes' : isSerbian ? 'da' : 'да') : (isEnglish ? 'no' : isSerbian ? 'ne' : 'нет');
+      const animal = animalValue === 'dog' ? msg.animal[0] : msg.animal[1];
+      const flexible = form.querySelector('[name="flexible"]').checked ? msg.yes : msg.no;
       const price = quote.individualPricing
-        ? isEnglish ? 'discuss individually' : isSerbian ? 'dogovara se pojedinačno' : 'обсуждается отдельно'
+        ? msg.individual
         : `${formatRsd(quote.total, settings.locale)} RSD`;
-      return isEnglish
-        ? `Hello! I'd like to ask about pet boarding.\n\nDates: ${formatDate(start)} — ${formatDate(end)}\nLength: ${quote.billableDays} days of stay\nPet: ${animal}\nNumber of pets: ${quote.quantity}\nDates flexible: ${flexible}\nEstimated price: ${price}\nMy Telegram: ${username}`
-        : isSerbian
-          ? `Zdravo! Želeo/la bih da pitam za čuvanje ljubimca.\n\nDatumi: ${formatDate(start)} — ${formatDate(end)}\nTrajanje: ${formatSerbianStayDuration(quote.billableDays)}\nLjubimac: ${animal}\nBroj ljubimaca: ${quote.quantity}\nDatumi su okvirni: ${flexible}\nOkvirna cena: ${price}\nMoj Telegram: ${username}`
-          : `Здравствуйте! Хочу уточнить передержку.\n\nДаты: ${formatDate(start)} — ${formatDate(end)}\nСрок: ${formatRussianStayDuration(quote.billableDays)}\nПитомец: ${animal}\nКоличество: ${quote.quantity}\nДаты примерные: ${flexible}\nРасчётная цена: ${price}\nМой Telegram: ${username}`;
+      return `${msg.greeting}\n\n${msg.dates}: ${formatDate(start)} — ${formatDate(end)}\n${msg.length}: ${formatLocalizedStayDuration(quote.billableDays, settings.locale)}\n${msg.pet}: ${animal}\n${msg.quantity}: ${quote.quantity}\n${msg.flexible}: ${flexible}\n${msg.price}: ${price}\n${msg.username}: ${username}`;
     }
     function trackEvent(name, parameters = {}) {
       if (typeof window.gtag !== 'function') return;
@@ -246,17 +250,17 @@ const config = {
       formNote.classList.toggle('is-success', feedbackState === 'success');
       formNote.classList.toggle('is-error', feedbackState === 'error');
       if (feedbackState === 'sending') {
-        formNote.textContent = isEnglish ? 'Sending enquiry…' : isSerbian ? 'Šaljemo upit…' : 'Отправляем заявку…';
+        formNote.textContent = msg.sending;
       } else if (feedbackState === 'success') {
-        formNote.textContent = isEnglish ? "Sent! We'll reply to you on Telegram." : isSerbian ? 'Poslato! Odgovorićemo vam na Telegramu.' : 'Готово! Заявка отправлена. Ответим вам в Telegram.';
+        formNote.textContent = msg.success;
       } else if (feedbackState === 'error') {
-        formNote.textContent = isEnglish ? "Couldn't send the enquiry. You can message us directly instead." : isSerbian ? 'Upit nije poslat. Možete nam pisati direktno.' : 'Не получилось отправить заявку. Можно написать нам напрямую.';
+        formNote.textContent = msg.error;
       } else if (!start || !end) {
-        formNote.textContent = isEnglish ? 'Choose arrival and departure dates.' : isSerbian ? 'Izaberite datume dolaska i odlaska.' : 'Выберите даты заезда и выезда.';
+        formNote.textContent = msg.chooseDates;
       } else if (!validUsername) {
-        formNote.textContent = isEnglish ? 'Enter your Telegram username: @username.' : isSerbian ? 'Unesite svoje Telegram korisničko ime: @username.' : 'Укажите Telegram username: @username.';
+        formNote.textContent = msg.invalidName;
       } else {
-        formNote.textContent = isEnglish ? 'Ready to send. We will reply in Telegram.' : isSerbian ? 'Spremno za slanje. Odgovorićemo vam na Telegramu.' : 'Можно отправлять. Ответим в Telegram.';
+        formNote.textContent = msg.ready;
       }
     }
     function updateInquiry() {
@@ -268,17 +272,13 @@ const config = {
       usernameInput.setAttribute('aria-invalid', String(rawUsername.length > 0 && !validUsername));
 
       summary.textContent = quote
-          ? isEnglish
-          ? `Dates: ${formatDate(start)} — ${formatDate(end)} · ${quote.billableDays} days of stay`
-          : isSerbian
-            ? `Datumi: ${formatDate(start)} — ${formatDate(end)} · ${formatSerbianStayDuration(quote.billableDays)}`
-            : `Даты: ${formatDate(start)} — ${formatDate(end)} · ${formatRussianStayDuration(quote.billableDays)}`
-        : isEnglish ? 'No dates selected yet.' : isSerbian ? 'Datumi još nisu izabrani.' : 'Даты пока не выбраны.';
+        ? `${msg.dates}: ${formatDate(start)} — ${formatDate(end)} · ${formatLocalizedStayDuration(quote.billableDays, settings.locale)}`
+        : msg.none;
       status.textContent = quote
-        ? isEnglish ? `Selected: ${formatDate(start)} — ${formatDate(end)}.` : isSerbian ? `Izabrano: ${formatDate(start)} — ${formatDate(end)}.` : `Выбрано: ${formatDate(start)} — ${formatDate(end)}.`
+        ? `${msg.selected}: ${formatDate(start)} — ${formatDate(end)}.`
         : start
-          ? isEnglish ? `Arrival: ${formatDate(start)}. Now choose a departure date.` : isSerbian ? `Dolazak: ${formatDate(start)}. Sada izaberite datum odlaska.` : `Заезд: ${formatDate(start)}. Теперь выберите выезд.`
-          : isEnglish ? 'First choose an arrival date.' : isSerbian ? 'Najpre izaberite datum dolaska.' : 'Сначала выберите дату заезда.';
+          ? `${msg.arrival}: ${formatDate(start)}. ${msg.nextDeparture}`
+          : msg.firstArrival;
 
       renderPrice(quote);
       updateDirectLinks(quote, username);
@@ -286,8 +286,8 @@ const config = {
       const canSubmit = Boolean(quote && validUsername && !submitting && feedbackState !== 'success');
       submitButton.disabled = !canSubmit;
       submitButton.textContent = feedbackState === 'sending'
-        ? isEnglish ? 'Sending…' : isSerbian ? 'Šaljemo…' : 'Отправляем…'
-        : isEnglish ? 'Send enquiry' : isSerbian ? 'Pošaljite upit' : 'Отправить заявку';
+        ? msg.sending
+        : msg.send;
       return { quote, username, validUsername, canSubmit };
     }
     function choose(key) {
@@ -303,7 +303,7 @@ const config = {
       } else if (key === start) {
         start = '';
       } else if (rangeHasUnavailable(start, key, unavailable)) {
-        status.textContent = isEnglish ? 'The selected range contains an unavailable date. Choose different dates.' : isSerbian ? 'Izabrani period sadrži nedostupan datum. Izaberite druge datume.' : 'В выбранном диапазоне есть недоступная дата. Выберите другие даты.';
+        status.textContent = msg.badRange;
         return;
       } else {
         end = key;
@@ -329,7 +329,7 @@ const config = {
         button.textContent = String(day);
         button.dataset.date = key;
         button.disabled = isPast(key) || isUnavailable(key);
-        button.setAttribute('aria-label', `${formatDate(key)}${isUnavailable(key) ? (isEnglish ? ', unavailable' : isSerbian ? ', nedostupno' : ', недоступно') : ''}`);
+        button.setAttribute('aria-label', `${formatDate(key)}${isUnavailable(key) ? `, ${msg.unavailable}` : ''}`);
         if (isUnavailable(key)) button.classList.add('is-unavailable');
         if (key === start || key === end) button.classList.add('is-selected');
         if (start && end && key > start && key < end) button.classList.add('is-in-range');

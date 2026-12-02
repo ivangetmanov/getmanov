@@ -278,6 +278,54 @@ for (const locale of ["ru", "en"]) {
   }
 }
 
+for (const locale of ["hu", "uk", "de"]) {
+  for (const slug of [...slugs.map((article) => article.slug), "prices"]) {
+    const path = articlePath(locale, slug);
+    const html = await readFile(htmlFile(path), "utf8");
+    const document = new JSDOM(html).window.document;
+    const languageTag = locale === "uk" ? "uk" : locale;
+    assert.equal(document.documentElement.lang, languageTag, `${path} must use its localized document language`);
+    assert.equal(document.querySelector('link[rel="canonical"]')?.href, `https://getmanov.com${path}`, `${path} must have a self canonical`);
+    for (const targetLocale of ["ru", "en", "sr-Latn", "hu", "uk", "de"]) {
+      const routeLocale = targetLocale === "sr-Latn" ? "sr" : targetLocale;
+      assert.equal(
+        document.querySelector(`link[rel="alternate"][hreflang="${targetLocale}"]`)?.href,
+        `https://getmanov.com${articlePath(routeLocale, slug)}`,
+        `${path} needs its ${targetLocale} alternate`,
+      );
+    }
+    assert.equal(document.querySelector('link[rel="alternate"][hreflang="x-default"]')?.href, `https://getmanov.com${articlePath("en", slug)}`);
+    assert(document.querySelector(".article-author"), `${path} needs the shared author block`);
+    assert(document.querySelector(".article-toc"), `${path} needs the shared table of contents`);
+    assert(document.querySelector(".pet-article h1")?.textContent.trim(), `${path} needs a localized H1`);
+    const body = document.querySelector(".pet-article")?.textContent ?? "";
+    assert((body.match(/\S+/g) ?? []).length > 200, `${path} needs substantive localized article content`);
+    const graph = JSON.parse(document.querySelector('script[type="application/ld+json"]')?.textContent ?? "{}")["@graph"];
+    const page = graph.find((entity) => entity["@type"] === "WebPage");
+    const article = graph.find((entity) => entity["@type"] === "Article");
+    const faq = graph.find((entity) => entity["@type"] === "FAQPage");
+    assert.equal(page?.inLanguage, languageTag, `${path} WebPage schema needs the localized language`);
+    assert.equal(article?.inLanguage, languageTag, `${path} Article schema needs the localized language`);
+    assert(faq?.mainEntity?.length >= 4, `${path} needs localized FAQ structured data`);
+    if (slug !== "prices") {
+      const helper = document.querySelector('[data-article-interaction="helper"]');
+      const booking = document.querySelector('[data-article-interaction="booking"]');
+      const calendar = booking?.querySelector("[data-pet-calendar]");
+      assert(helper, `${path} needs its localized interactive helper`);
+      assert(booking, `${path} needs its localized booking calendar`);
+      assert.equal(document.querySelectorAll('[data-article-interaction="helper"]').length, 1);
+      assert.equal(document.querySelectorAll('[data-article-interaction="booking"]').length, 1);
+      assert.equal(JSON.parse(calendar.getAttribute("data-pet-calendar")).locale, locale);
+      assert.equal(JSON.parse(calendar.getAttribute("data-pet-calendar")).sourcePage, path);
+    } else {
+      assert.equal(document.querySelectorAll(".pet-article table").length, 1, `${path} needs the localized price comparison table`);
+      for (const sourceUrl of ["https://www.catplace.rs/cenovnik/", "https://darvin.rs/usluge-i-cene/"]) {
+        assert(document.querySelector(`.pet-article a[href="${sourceUrl}"]`), `${path} needs source ${sourceUrl}`);
+      }
+    }
+  }
+}
+
 for (const locale of ["ru", "en"]) {
   for (const [slug, expectedHash] of Object.entries(copyHashes[locale])) {
     const source = await readFile(new URL(`src/pages/${locale}/novi-sad/pet-sitting/${slug}/index.mdx`, root), "utf8");

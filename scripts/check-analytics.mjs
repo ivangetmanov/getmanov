@@ -21,11 +21,11 @@ const requestedPages = [
   path.join(distRoot, "index.html"),
   ...(await htmlFilesBelow(path.join(distRoot, "notes"))),
   ...(await htmlFilesBelow(path.join(distRoot, "tools"))),
-  ...(await Promise.all(["ru", "en", "sr"].map((locale) =>
+  ...(await Promise.all(["ru", "en", "sr", "hu", "uk", "de"].map((locale) =>
     htmlFilesBelow(path.join(distRoot, locale, "novi-sad", "pet-sitting")),
   ))).flat(),
 ];
-const isPetSittingPage = (file) => /[\\/]dist[\\/](ru|en|sr)[\\/]novi-sad[\\/]pet-sitting[\\/]/.test(file);
+const isPetSittingPage = (file) => /[\\/]dist[\\/](ru|en|sr|hu|uk|de)[\\/]novi-sad[\\/]pet-sitting[\\/]/.test(file);
 
 for (const file of requestedPages) {
   const html = await readFile(file, "utf8");
