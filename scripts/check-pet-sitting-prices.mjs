@@ -61,7 +61,7 @@ for (const locale of locales) {
   assert.equal(document.querySelector('meta[property="og:title"]')?.content, titles[locale]);
   assert.equal(document.querySelector('meta[property="og:description"]')?.content, document.querySelector('meta[name="description"]')?.content);
   assert.equal(document.querySelector('meta[property="article:published_time"]')?.content, "2026-11-22");
-  assert.equal(document.querySelector('meta[property="article:modified_time"]')?.content, "2026-11-22");
+  assert.equal(document.querySelector('meta[property="article:modified_time"]')?.content, "2026-12-02");
 
   const article = document.querySelector(".pet-article");
   assert(article, `${path} must use the shared article template`);
@@ -99,7 +99,7 @@ for (const locale of locales) {
   const schemaArticle = findType("Article")[0];
   assert.equal(schemaArticle.inLanguage, languageTags[locale]);
   assert.equal(schemaArticle.datePublished, "2026-11-22");
-  assert.equal(schemaArticle.dateModified, "2026-11-22");
+  assert.equal(schemaArticle.dateModified, "2026-12-02");
   assert.deepEqual(schemaArticle.author, { "@id": "https://getmanov.com/#ivan-getmanov" });
   const faq = findType("FAQPage")[0];
   assert.equal(faq?.mainEntity?.length, 6, `${path} must expose only the six visible supplied price FAQs`);

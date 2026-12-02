@@ -330,7 +330,7 @@ for (const locale of serviceLocales) {
       assert(document.body.textContent.includes(`${formatRsd(petSittingBusiness.homeVisits.standardVisitPrice, locale)} RSD`), `${path} needs the configured standard-visit price`);
       assert(document.body.textContent.includes(`${formatRsd(petSittingBusiness.homeVisits.dogVisitWithWalkPrice, locale)} RSD`), `${path} needs the configured dog-with-walk price`);
       assert(!/Standalone ~30|Отдельная прогулка/.test(document.body.textContent), `${path} must not sell a standalone walk`);
-      assert(!document.body.textContent.includes("Zone 1") && !document.body.textContent.includes("Zone 2"), `${path} must not expose retired zone pricing`);
+      assert(!/\bZone\s+[12](?![.,]\d)/i.test(document.body.textContent), `${path} must not expose retired zone pricing`);
       assert(document.body.textContent.includes(petSittingBusiness.homeVisits.reportingCopy[locale]), `${path} needs the configured after-every-visit reporting promise`);
       if (["ru", "en", "sr"].includes(locale)) {
         const heroFacts = document.querySelector(".hv-hero .hero-facts")?.textContent ?? "";
