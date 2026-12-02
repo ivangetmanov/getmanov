@@ -10,7 +10,7 @@ assert.equal(homeVisitGeoJson.type, "FeatureCollection");
 assert.deepEqual(homeVisitGeoJson.features.map((feature) => feature.properties.zone).sort(), ["base", "extended"]);
 assert(homeVisitGeoJson.features.every((feature) => feature.geometry.type === "Polygon"));
 assert(!JSON.stringify(homeVisitGeoJson.features).toLowerCase().includes("home"), "Service-area GeoJSON must not contain a home marker or label");
-const locales = ["ru", "en"];
+const locales = ["ru", "en", "sr"];
 const serviceLocales = ["ru", "en", "sr", "hu", "uk", "de"];
 const serviceKinds = ["main", "dogs", "cats", "homeVisits"];
 const servicePath = (locale, kind) => `/${locale}/novi-sad/pet-sitting/${kind === "main" ? "" : kind === "homeVisits" ? "home-visits/" : `${kind}/`}`;
@@ -53,6 +53,7 @@ async function discoverSupportArticles(locale) {
       datePublished: frontmatterValue(source, "datePublished"),
       dateModified: frontmatterValue(source, "dateModified"),
       servicePath: frontmatterValue(source, "servicePath"),
+      availableLocales: JSON.parse(frontmatterValue(source, "availableLocales") ?? JSON.stringify(serviceLocales)),
     });
   }
   return articles.sort((first, second) => first.slug.localeCompare(second.slug));
@@ -65,6 +66,11 @@ assert.deepEqual(
   discoveredByLocale.ru.map(({ slug }) => slug),
   discoveredByLocale.en.map(({ slug }) => slug),
   "Every discovered support article needs a localized counterpart",
+);
+assert.deepEqual(
+  discoveredByLocale.ru.map(({ slug }) => slug),
+  discoveredByLocale.sr.map(({ slug }) => slug),
+  "Every discovered RU/EN support article needs a Serbian Latin counterpart",
 );
 const articles = locales.flatMap((locale) => discoveredByLocale[locale]);
 assert(articles.length > 0, "At least one pet-sitting support article must be discovered from the source tree");
@@ -120,7 +126,7 @@ function validatePrivacyAndEntityTypes(graph, path) {
   validateAbsoluteSchemaUrls(graph, path);
 }
 
-function validateHead(document, path, locale, expectedCounterpart, expectedImage, width, height, pageType) {
+function validateHead(document, path, locale, expectedCounterpart, expectedImage, width, height, pageType, availableLocales = serviceLocales) {
   const title = document.querySelector("title")?.textContent;
   const description = document.querySelector('meta[name="description"]')?.content;
   const canonicalUrl = absolute(path);
@@ -130,18 +136,19 @@ function validateHead(document, path, locale, expectedCounterpart, expectedImage
   assert.equal(document.querySelector('link[rel="canonical"]')?.href, canonicalUrl, `${path} needs a self-referencing canonical`);
   assert.equal(document.querySelector('meta[name="robots"]')?.content, "index,follow,max-image-preview:large", `${path} must be indexable with large image previews`);
   const localePath = (targetLocale) => canonicalUrl.replace(/^https:\/\/getmanov\.com\/(?:ru|en|sr|hu|uk|de)(?=\/)/, `https://getmanov.com/${targetLocale}`);
-  const expectedAlternates = {
-    ru: localePath("ru"),
-    en: localePath("en"),
-    "sr-Latn": localePath("sr"),
-    hu: localePath("hu"),
-    uk: localePath("uk"),
-    de: localePath("de"),
-    "x-default": localePath("en"),
-  };
+  const localeTags = { ru: "ru", en: "en", sr: "sr-Latn", hu: "hu", uk: "uk", de: "de" };
+  const expectedAlternates = Object.fromEntries([
+    ...availableLocales.map((targetLocale) => [localeTags[targetLocale], localePath(targetLocale)]),
+    ["x-default", localePath(availableLocales.includes("en") ? "en" : locale)],
+  ]);
   for (const [hreflang, href] of Object.entries(expectedAlternates)) {
     assert.equal(document.querySelector(`link[rel="alternate"][hreflang="${hreflang}"]`)?.href, href, `${path} has the wrong ${hreflang} alternate`);
   }
+  assert.deepEqual(
+    [...document.querySelectorAll('link[rel="alternate"][hreflang]')].map((link) => link.hreflang).sort(),
+    Object.keys(expectedAlternates).sort(),
+    `${path} must only advertise its available localized pages`,
+  );
   assert.equal(document.querySelector('meta[property="og:type"]')?.content, pageType, `${path} has the wrong Open Graph type`);
   assert.equal(document.querySelector('meta[property="og:title"]')?.content, title, `${path} Open Graph title must match its unique title`);
   assert.equal(document.querySelector('meta[property="og:description"]')?.content, description, `${path} Open Graph description must match its description`);
@@ -238,7 +245,7 @@ for (const locale of serviceLocales) {
     ]);
     assert.deepEqual(
       new Set(service.areaServed.map((area) => area.name)),
-      kind === "homeVisits" ? new Set(["Novi Sad"]) : new Set(["Novi Sad", "Petrovaradin"]),
+      new Set(["Novi Sad", "Petrovaradin"]),
     );
     assert.deepEqual(new Set(entitiesOfType(graph, "Person").map((person) => person["@id"])), new Set([petSittingSchemaIds.ivan, petSittingSchemaIds.anna]));
     const ivan = graph.find((entity) => entity["@id"] === petSittingSchemaIds.ivan);
@@ -325,6 +332,17 @@ for (const locale of serviceLocales) {
       assert(!/Standalone ~30|Отдельная прогулка/.test(document.body.textContent), `${path} must not sell a standalone walk`);
       assert(!document.body.textContent.includes("Zone 1") && !document.body.textContent.includes("Zone 2"), `${path} must not expose retired zone pricing`);
       assert(document.body.textContent.includes(petSittingBusiness.homeVisits.reportingCopy[locale]), `${path} needs the configured after-every-visit reporting promise`);
+      if (["ru", "en", "sr"].includes(locale)) {
+        const heroFacts = document.querySelector(".hv-hero .hero-facts")?.textContent ?? "";
+        const expectedHeroFacts = locale === "en"
+          ? ["1,500 RSD", "green area", "+500 RSD", "30–60 minutes", "1–3 visits", "photos", "videos", "every visit"]
+          : locale === "sr"
+            ? ["1.500 RSD", "zelenoj zoni", "+500 RSD", "30–60 minuta", "1–3 posete", "fotografije", "video-snimci", "posle svake posete"]
+            : ["1 500 RSD", "зелёной зоне", "+500 RSD", "30–60 минут", "1–3 визита", "фото", "видео", "после каждого визита"];
+        for (const fact of expectedHeroFacts) {
+          assert(heroFacts.toLowerCase().includes(fact.toLowerCase()), `${path} hero facts should include ${fact}`);
+        }
+      }
       assert.equal(document.querySelectorAll('.home-visits-page .eyebrow').length, 1, `${path} should keep only the useful hero context label`);
       assert(document.querySelector('.proof-section .media-gallery'), `${path} needs the expandable full gallery`);
       assert(document.querySelector('[data-service-area-map][data-geojson="/data/home-visits-service-areas.geojson"]'), `${path} needs the interactive GeoJSON service-area map`);
@@ -361,6 +379,7 @@ for (const article of articles) {
     article.heroImageWidth,
     article.heroImageHeight,
     "article",
+    article.availableLocales,
   );
   const graph = schemaGraph(document, article.path);
   auditedGraphs.push(graph);
@@ -373,12 +392,13 @@ for (const article of articles) {
     article.heroImageHeight,
   );
   const articleEntity = entityOfType(graph, "Article", article.path);
-  assert.equal(webPage.inLanguage, article.locale, `${article.path} WebPage language must match the document`);
+  const articleLanguage = article.locale === "sr" ? "sr-Latn" : article.locale;
+  assert.equal(webPage.inLanguage, articleLanguage, `${article.path} WebPage language must match the document`);
   assert.equal(entitiesOfType(graph, "Service").length, 0, `${article.path} must not be marked as a Service page`);
   assert.equal(articleEntity.headline, document.querySelector(".pet-article h1")?.textContent.trim(), `${article.path} Article headline must match the visible H1`);
   assert.equal(articleEntity.headline, article.headline);
   assert.equal(articleEntity.description, article.description);
-  assert.equal(articleEntity.inLanguage, article.locale);
+  assert.equal(articleEntity.inLanguage, articleLanguage);
   assert.equal(articleEntity.datePublished, article.datePublished);
   assert.equal(articleEntity.dateModified, article.dateModified);
   assert.equal(document.querySelector('meta[property="article:published_time"]')?.content, article.datePublished);
@@ -400,7 +420,11 @@ for (const article of articles) {
   assert(document.querySelector(`a[href="${article.servicePath}"]`), `${article.path} must link to its relevant money page`);
   assert(document.querySelector(`.pet-article img[src="${article.heroImage}"]`), `${article.path} preferred image must be visible in the article`);
   assert.equal(entitiesOfType(graph, "VideoObject").length, 0, `${article.path} must not invent incomplete VideoObject metadata`);
-  validateVisibleFaq(graph, document, article.path);
+  if (["pet-care-handoff-checklist", "pet-care-options"].includes(article.slug)) {
+    assert.equal(entitiesOfType(graph, "FAQPage").length, 0, `${article.path} must not add FAQ markup without a visible FAQ`);
+  } else {
+    validateVisibleFaq(graph, document, article.path);
+  }
   allTitles.push(head.title);
   allDescriptions.push(head.description);
   allCanonicalUrls.push(head.canonicalUrl);
@@ -412,6 +436,48 @@ for (const locale of locales) {
       renderedMoneyPages.get(`${locale}:${kind}`)?.querySelector(`a[href="${article.path}"]`),
     );
     assert(linkedFromMoneyPage, `${article.path} must be linked from at least one localized money page`);
+  }
+}
+
+const handoffComponent = await readFile(new URL("src/components/PetCareHandoffChecklist.astro", projectRoot), "utf8");
+assert.match(handoffComponent, /window\.print\(\)/, "The handoff worksheet must expose the browser's native print action");
+assert.doesNotMatch(handoffComponent, /\b(fetch|localStorage|sessionStorage|gtag|dataLayer)\b/, "Worksheet answers must not be sent to storage or analytics");
+for (const locale of locales) {
+  const routeFor = (slug) => articlePath(locale, slug);
+  const handoffPath = routeFor("pet-care-handoff-checklist");
+  const { document: handoff } = await renderedDocument(handoffPath);
+  const worksheet = handoff.querySelector(".pet-care-handoff");
+  assert(worksheet, `${handoffPath} must render the handoff worksheet`);
+  assert.equal(worksheet.querySelectorAll("form").length, 0, `${handoffPath} must not submit worksheet data`);
+  assert.equal(worksheet.querySelectorAll("textarea").length, 15, `${handoffPath} must cover the seven handoff topics`);
+  assert.equal(worksheet.querySelectorAll("label[for]").length, 15, `${handoffPath} must label every worksheet field`);
+  assert.equal(worksheet.querySelectorAll("button[data-print-handoff]").length, 1, `${handoffPath} needs one print action`);
+  for (const slug of ["how-to-choose-a-pet-sitter", "pet-care-options", "home-visits", "cats", "dogs"]) {
+    assert(worksheet.querySelector(`a[href="${routeFor(slug)}"]`), `${handoffPath} must link to ${slug}`);
+  }
+  const handoffGraph = schemaGraph(handoff, handoffPath);
+  assert.equal(entitiesOfType(handoffGraph, "FAQPage").length, 0, `${handoffPath} must not add unsupported FAQ markup`);
+
+  const directoryPath = routeFor("pet-care-options");
+  const { document: directory } = await renderedDocument(directoryPath);
+  assert(directory.querySelector(".pet-care-reference .disclosure")?.textContent.includes("GetManov"), `${directoryPath} must disclose GetManov's inclusion`);
+  assert.equal(directory.querySelectorAll(".provider-card").length, 7, `${directoryPath} must compare the researched local providers`);
+  assert.equal(directory.querySelectorAll(".platform-list li").length, 7, `${directoryPath} must list the reviewed discovery platforms`);
+  for (const slug of ["", "prices", "home-visits", "pet-sitter-vs-boarding", "how-to-choose-a-pet-sitter", "pet-care-handoff-checklist"]) {
+    const path = slug ? routeFor(slug) : servicePath(locale, "main");
+    assert(directory.querySelector(`a[href="${path}"]`), `${directoryPath} must link to ${slug || "home boarding"}`);
+  }
+
+  const selectionPath = routeFor("how-to-choose-a-pet-sitter");
+  const { document: selection } = await renderedDocument(selectionPath);
+  for (const slug of ["pet-care-options", "pet-care-handoff-checklist", "home-visits", "prices"]) {
+    assert(selection.querySelector(`.pet-article a[href="${routeFor(slug)}"]`), `${selectionPath} must link to ${slug}`);
+  }
+  const { document: comparison } = await renderedDocument(articlePath(locale, "pet-sitter-vs-boarding"));
+  assert(comparison.querySelector(`.pet-article a[href="${selectionPath}"]`), `${articlePath(locale, "pet-sitter-vs-boarding")} must link to sitter-selection guidance`);
+  for (const slug of ["prepare-dog-for-boarding", "prepare-cat-for-boarding"]) {
+    const { document: preparation } = await renderedDocument(articlePath(locale, slug));
+    assert(preparation.querySelector(`.pet-article a[href="${handoffPath}"]`), `${articlePath(locale, slug)} must link to the handoff worksheet`);
   }
 }
 
@@ -450,6 +516,14 @@ for (const file of await filesBelow(new URL("dist/", projectRoot))) {
   let contents = await readFile(file, "utf8");
   for (const url of approvedMessagingUrls) contents = contents.replaceAll(url, "");
   assert.equal(contents.includes(privatePhoneDigits), false, `Private phone number leaked outside approved messaging links in ${file.pathname}`);
+}
+
+const sitemapNames = (await readdir(new URL("dist/", projectRoot))).filter((name) => /^sitemap.*\.xml$/.test(name));
+const sitemap = (await Promise.all(sitemapNames.map((name) => readFile(new URL(`dist/${name}`, projectRoot), "utf8")))).join("\n");
+for (const locale of locales) {
+  for (const slug of ["how-to-choose-a-pet-sitter", "pet-care-options", "pet-care-handoff-checklist"]) {
+    assert(sitemap.includes(absolute(articlePath(locale, slug))), `${articlePath(locale, slug)} must be included in the sitemap`);
+  }
 }
 
 console.log(`Pet-sitting SEO checks passed for 8 money pages and ${articles.length} discovered localized support articles.`);

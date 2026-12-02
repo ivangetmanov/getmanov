@@ -1,0 +1,154 @@
+---
+type Locale = "ru" | "en" | "sr";
+const { locale } = Astro.props as { locale: Locale };
+
+const copy = {
+  en: {
+    title: "Pet-care handoff worksheet",
+    intro: "Use this page to agree the routine with your sitter. Leave a field blank if it does not apply. For medicine or health questions, write down the instructions you and your veterinarian have already agreed.",
+    privacy: "This page does not send or save what you type, and it does not record worksheet answers in analytics. Store a printed copy safely.",
+    print: "Print worksheet",
+    sections: [
+      { title: "Pet and booking", fields: ["Pet name, species, age, and identifying details", "Care dates, agreed format, visit times or drop-off / collection plan"] },
+      { title: "Everyday routine", fields: ["Food, portions, times, water, treats, and food sensitivities", "Toilet or litter routine; walks, lead, harness, and usual route"] },
+      { title: "Comfort and behaviour", fields: ["Favourite activities, hiding place, rest routine, and comfort items", "Fears, triggers, handling preferences, and how the pet signals stress", "Toys, interactions, or actions to avoid"] },
+      { title: "Health instructions", fields: ["Owner / veterinarian written medicine instructions, if applicable", "Relevant health needs, mobility limits, and what the sitter should observe"] },
+      { title: "Contacts and emergencies", fields: ["Veterinary practice and phone; your contact while away", "Backup person, preferred emergency steps, and agreed spending / treatment authority"] },
+      { title: "Home access and supplies", fields: ["Key or entry method, alarm / door instructions, rooms off-limits, key return", "Where food, carrier, cleaning items, leash, and other supplies are kept"] },
+      { title: "Updates and final agreement", fields: ["Preferred update channel and timing; what to include in an update", "Other notes, special instructions, and any point still to confirm"] },
+    ],
+    links: "Related guides",
+    guide: "How to choose a pet sitter",
+    directory: "Novi Sad pet-care provider reference",
+    services: [
+      { href: "home-visits/", label: "Home visits" },
+      { href: "cats/", label: "Cat boarding" },
+      { href: "dogs/", label: "Dog boarding" },
+    ],
+    sources: "Care guidance: Cats Protection holiday-care advice and PDSA boarding guidance.",
+  },
+  ru: {
+    title: "Памятка для передачи ухода за питомцем",
+    intro: "Запишите здесь режим и договорённости с ситтером. Поля, которые не относятся к вашему питомцу, можно оставить пустыми. По вопросам здоровья и лекарств укажите инструкции, согласованные вами и ветеринаром.",
+    privacy: "Эта страница не отправляет и не сохраняет введённый текст и не передаёт ответы из памятки в аналитику. Храните распечатанный экземпляр в безопасном месте.",
+    print: "Распечатать памятку",
+    sections: [
+      { title: "Питомец и бронирование", fields: ["Кличка, вид, возраст и отличительные приметы питомца", "Даты ухода, формат, время визитов или план передачи и возврата"] },
+      { title: "Ежедневный режим", fields: ["Корм, порции, время, вода, лакомства и чувствительность к корму", "Туалет или лоток; прогулки, поводок, шлейка и привычный маршрут"] },
+      { title: "Комфорт и поведение", fields: ["Любимые занятия, место для укрытия, отдых и знакомые вещи", "Страхи, триггеры, особенности контакта и признаки стресса", "Игрушки, контакты и действия, которых стоит избегать"] },
+      { title: "Инструкции по здоровью", fields: ["Письменные инструкции владельца / ветеринара по лекарствам, если нужны", "Важные особенности здоровья, ограничения подвижности и что наблюдать"] },
+      { title: "Контакты и экстренный план", fields: ["Ветеринарная клиника и телефон; ваш номер на время поездки", "Запасной контакт, желаемые действия в экстренном случае и согласованные полномочия / расходы"] },
+      { title: "Доступ в дом и вещи", fields: ["Передача ключа или способ входа, сигнализация, закрытые комнаты и возврат ключа", "Где находятся корм, переноска, средства уборки, поводок и другие вещи"] },
+      { title: "Отчёты и итоговые договорённости", fields: ["Канал и время отчётов; что сообщать в каждом отчёте", "Другие заметки и пункты, которые ещё нужно подтвердить"] },
+    ],
+    links: "Полезные материалы",
+    guide: "Как выбрать петситтера",
+    directory: "Справочник услуг для животных в Нови-Саде",
+    services: [
+      { href: "home-visits/", label: "Визиты домой" },
+      { href: "cats/", label: "Передержка кошек" },
+      { href: "dogs/", label: "Передержка собак" },
+    ],
+    sources: "Рекомендации по уходу: советы Cats Protection на время отпуска и руководство PDSA по передержке.",
+  },
+  sr: {
+    title: "Radni list za predaju brige o ljubimcu",
+    intro: "Zapišite rutinu i dogovor sa čuvarom. Polja koja se ne odnose na vašeg ljubimca možete ostaviti prazna. Za pitanja o zdravlju i lekovima unesite uputstva koja ste već dogovorili sa veterinarom.",
+    privacy: "Ova stranica ne šalje niti čuva ono što upišete i ne beleži odgovore iz radnog lista u analitici. Odštampani primerak čuvajte na sigurnom.",
+    print: "Odštampaj radni list",
+    sections: [
+      { title: "Ljubimac i rezervacija", fields: ["Ime, vrsta, uzrast i prepoznatljive osobine ljubimca", "Datumi, dogovoreni format, vreme obilazaka ili plan predaje i preuzimanja"] },
+      { title: "Svakodnevna rutina", fields: ["Hrana, porcije, vreme, voda, poslastice i osetljivost na hranu", "Toalet ili posip; šetnje, povodac, am i uobičajena ruta"] },
+      { title: "Udobnost i ponašanje", fields: ["Omiljene aktivnosti, mesto za skrivanje, odmor i poznate stvari", "Strahovi, okidači, način prilaska i znaci stresa", "Igračke, kontakt i postupci koje treba izbegavati"] },
+      { title: "Uputstva o zdravlju", fields: ["Pisana uputstva vlasnika / veterinara za lekove, ako su potrebna", "Važne zdravstvene potrebe, ograničenja kretanja i šta čuvar treba da prati"] },
+      { title: "Kontakti i hitne situacije", fields: ["Veterinarska ambulanta i telefon; vaš broj dok ste odsutni", "Rezervni kontakt, željeni postupci u hitnom slučaju i dogovorena ovlašćenja / troškovi"] },
+      { title: "Pristup domu i oprema", fields: ["Ključ ili način ulaska, alarm, prostorije koje su zabranjene i vraćanje ključa", "Gde se nalaze hrana, transporter, sredstva za čišćenje, povodac i ostale potrepštine"] },
+      { title: "Izveštaji i završni dogovor", fields: ["Željeni kanal i vreme javljanja; šta uključiti u izveštaj", "Dodatne napomene i pitanja koja još treba potvrditi"] },
+    ],
+    links: "Povezani vodiči",
+    guide: "Kako izabrati pet sittera",
+    directory: "Pregled usluga za ljubimce u Novom Sadu",
+    services: [
+      { href: "home-visits/", label: "Kućni obilasci" },
+      { href: "cats/", label: "Čuvanje mačaka" },
+      { href: "dogs/", label: "Čuvanje pasa" },
+    ],
+    sources: "Smernice za brigu: saveti organizacije Cats Protection za odsustvo i PDSA vodič za smeštaj ljubimaca.",
+  },
+}[locale];
+
+const guidePath = `/${locale}/novi-sad/pet-sitting/how-to-choose-a-pet-sitter/`;
+const directoryPath = `/${locale}/novi-sad/pet-sitting/pet-care-options/`;
+const serviceBasePath = `/${locale}/novi-sad/pet-sitting/`;
+---
+
+<article class="pet-care-handoff">
+  <p class="handoff-intro">{copy.intro}</p>
+  <p class="handoff-privacy">{copy.privacy}</p>
+  <button class="handoff-print" type="button" data-print-handoff>{copy.print}</button>
+
+  <div class="handoff-sections">
+    {copy.sections.map((section, sectionIndex) => (
+      <section aria-labelledby={`handoff-section-${sectionIndex}`}>
+        <h2 id={`handoff-section-${sectionIndex}`}>{section.title}</h2>
+        <div class="handoff-fields">
+          {section.fields.map((label, fieldIndex) => {
+            const fieldId = `handoff-${sectionIndex}-${fieldIndex}`;
+            return (
+              <div class="handoff-field">
+                <label for={fieldId}>{label}</label>
+                <textarea id={fieldId} name={fieldId} rows="3" spellcheck="true"></textarea>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <nav class="handoff-related" aria-label={copy.links}>
+    <strong>{copy.links}:</strong>
+    <a href={guidePath}>{copy.guide}</a>
+    <a href={directoryPath}>{copy.directory}</a>
+    {copy.services.map((service) => <a href={`${serviceBasePath}${service.href}`}>{service.label}</a>)}
+  </nav>
+  <p class="handoff-sources">{copy.sources} <a href="https://www.cats.org.uk/help-and-advice/caring-for-your-cat/home-and-environment/going-on-holiday">Cats Protection</a> · <a href="https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/pet-boarding-kennels-and-holiday-care">PDSA</a></p>
+</article>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-print-handoff]").forEach((button) => {
+    button.addEventListener("click", () => window.print());
+  });
+</script>
+
+<style>
+  .pet-care-handoff { color: #26342f; }
+  .handoff-intro { font-size: 1.08rem; }
+  .handoff-privacy { border-left: 3px solid #39775d; background: #f2f7f3; padding: 12px 16px; }
+  .handoff-print { border: 0; border-radius: 8px; background: #39775d; color: white; cursor: pointer; font: inherit; font-weight: 700; padding: 12px 18px; }
+  .handoff-sections { display: grid; gap: 20px; margin-top: 24px; }
+  .handoff-sections section { border: 1px solid #dce5df; border-radius: 12px; padding: 18px; }
+  .handoff-sections h2 { margin-top: 0; }
+  .handoff-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .handoff-field { display: grid; gap: 7px; }
+  .handoff-field label { font-weight: 650; }
+  .handoff-field textarea { box-sizing: border-box; width: 100%; min-height: 5.5rem; resize: vertical; border: 1px solid #aebdb4; border-radius: 7px; padding: 9px; font: inherit; }
+  .handoff-related { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 24px; }
+  .handoff-sources { color: #586861; font-size: .92rem; }
+  @media (max-width: 640px) {
+    .handoff-fields { grid-template-columns: 1fr; }
+    .handoff-sections section { padding: 14px; }
+  }
+  @media print {
+    :global(.reading-progress), :global(.skip-link), :global(.site-header), :global(.site-footer), :global(.article-mobile-toc), :global(.article-toc), :global(.prose .pet-article-media), :global(.pet-article__topline), :global(.pet-article__service), :global(.pet-article__related), .handoff-print, .handoff-privacy, .handoff-related, .handoff-sources { display: none !important; }
+    :global(body), :global(.site-main), :global(.article-layout), :global(.prose) { width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; color: #000; background: #fff; box-shadow: none !important; }
+    .handoff-intro { margin-top: 0; font-size: 10pt; }
+    .handoff-sections { gap: 8px; margin-top: 10px; }
+    .handoff-sections section { break-inside: avoid; border: 1px solid #888; border-radius: 0; padding: 8px; }
+    .handoff-sections h2 { margin: 0 0 6px; font-size: 12pt; }
+    .handoff-fields { gap: 6px 10px; }
+    .handoff-field { gap: 3px; }
+    .handoff-field label { font-size: 9pt; }
+    .handoff-field textarea { min-height: 2.5rem; border-color: #777; border-radius: 0; padding: 4px; font-size: 9pt; }
+  }
+</style>

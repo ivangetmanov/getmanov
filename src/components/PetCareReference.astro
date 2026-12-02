@@ -1,0 +1,95 @@
+---
+import { petCareDiscoveryPlatforms, petCareReferenceCopy, petCareReferenceProviders, type PetCareReferenceLocale } from "../data/pet-care-reference";
+
+const { locale } = Astro.props as { locale: PetCareReferenceLocale };
+const copy = petCareReferenceCopy[locale];
+const localePath = (href: string) => href.replace(/^\/en(?=\/)/, `/${locale}`);
+---
+
+<article class="pet-care-reference">
+  <p class="checked-date">{copy.checked}</p>
+  <p class="disclosure">{copy.disclosure}</p>
+  <p class="reference-intro">{copy.intro}</p>
+
+  <section aria-labelledby="care-formats-title">
+    <h2 id="care-formats-title">{copy.formatsTitle}</h2>
+    <div class="format-grid">
+      {copy.formats.map((format) => (
+        <article class="format-card">
+          <h3>{format.title}</h3>
+          <p>{format.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="providers-title">
+    <h2 id="providers-title">{copy.providersTitle}</h2>
+    <div class="provider-list">
+      {petCareReferenceProviders.map((provider) => (
+        <article class="provider-card" id={provider.id}>
+          <h3>{provider.name}</h3>
+          <dl>
+            <div><dt>{copy.providerLabels.format}</dt><dd>{provider.format[locale]}</dd></div>
+            <div><dt>{copy.providerLabels.location}</dt><dd>{provider.location[locale]}</dd></div>
+            <div><dt>{copy.providerLabels.price}</dt><dd>{provider.price[locale]}</dd></div>
+            <div><dt>{copy.providerLabels.conditions}</dt><dd>{provider.conditions[locale]}</dd></div>
+            <div><dt>{copy.providerLabels.availability}</dt><dd>{provider.availability[locale]}</dd></div>
+          </dl>
+          <p class="source-links"><strong>{locale === "en" ? "Primary sources:" : locale === "sr" ? "Primarni izvori:" : "Первичные источники:"}</strong>
+            {provider.sources.map((source, index) => (
+              <span>{index > 0 ? " · " : ""}<a href={localePath(source.href)}>{source.label[locale]}</a></span>
+            ))}
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="platforms-title">
+    <h2 id="platforms-title">{copy.platformsTitle}</h2>
+    <p>{copy.platformsIntro}</p>
+    <ul class="platform-list">
+      {petCareDiscoveryPlatforms.map((platform) => (
+        <li><strong><a href={platform.href}>{platform.name}</a></strong> — {platform.copy[locale]}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="local-links-title">
+    <h2 id="local-links-title">{copy.linksTitle}</h2>
+    <ul class="related-links">
+      {copy.links.map((link) => <li><a href={localePath(link.href)}>{link.label}</a></li>)}
+    </ul>
+  </section>
+
+  <p class="reference-method">{copy.footer}</p>
+</article>
+
+<style>
+  .pet-care-reference { color: #26342f; }
+  .checked-date { color: #586861; font-size: .92rem; }
+  .disclosure { border-left: 3px solid #39775d; background: #f2f7f3; padding: 12px 16px; }
+  .reference-intro { font-size: 1.08rem; }
+  .format-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .format-card { border: 1px solid #dce5df; border-radius: 12px; padding: 16px 18px; background: #fcfcfa; }
+  .format-card h3 { margin-top: 0; }
+  .format-card p { margin-bottom: 0; }
+  .provider-list { display: grid; gap: 18px; }
+  .provider-card { border: 1px solid #dce5df; border-radius: 14px; padding: 20px; background: #fff; scroll-margin-top: 20px; }
+  .provider-card h3 { margin-top: 0; }
+  .provider-note { font-size: .92rem; }
+  .provider-card dl { margin: 0; }
+  .provider-card dl > div { display: grid; grid-template-columns: minmax(150px, .3fr) minmax(0, 1fr); gap: 14px; border-top: 1px solid #e7ece8; padding: 12px 0; }
+  .provider-card dt { font-weight: 700; }
+  .provider-card dd { margin: 0; }
+  .source-links { margin-bottom: 0; font-size: .93rem; }
+  .platform-list, .related-links { padding-left: 1.25rem; }
+  .platform-list li, .related-links li { margin: .65rem 0; }
+  .reference-method { border-top: 1px solid #dce5df; padding-top: 16px; color: #586861; font-size: .92rem; }
+  @media (max-width: 640px) {
+    .format-grid { grid-template-columns: 1fr; }
+    .provider-card { padding: 16px; }
+    .provider-card dl > div { grid-template-columns: 1fr; gap: 3px; }
+  }
+</style>

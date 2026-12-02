@@ -1,0 +1,13 @@
+---
+type Locale = "ru" | "en" | "sr";
+const { locale } = Astro.props as { locale: Locale };
+const alt = {
+  ru: "Аня с одной из своих кошек",
+  en: "Anna with one of her cats",
+  sr: "Ana sa jednom od svojih mačaka",
+}[locale];
+---
+
+<figure class="pet-article-media pet-article-media--wide">
+  <img src="/images/pet-sitting/main-hero.webp" alt={alt} width="1290" height="1039" loading="eager" />
+</figure>

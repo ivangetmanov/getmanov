@@ -342,14 +342,15 @@ const faqGroups = faqGroupIndexes[kind].map((indexes, groupIndex) => ({
   items: indexes.map((index) => faq[index]),
 }));
 const guideSlugs: Record<PetSittingPageKind, string[]> = {
-  main: ["pet-sitter-vs-boarding", "prepare-dog-for-boarding", "prepare-cat-for-boarding", "prices"],
-  dogs: ["prepare-dog-for-boarding", "pet-sitter-vs-boarding", "prices"],
-  cats: ["prepare-cat-for-boarding", "can-cat-stay-alone-for-a-week", "pet-sitter-vs-boarding", "prices"],
+  main: ["how-to-choose-a-pet-sitter", "pet-care-options", "pet-care-handoff-checklist", "prices"],
+  dogs: ["prepare-dog-for-boarding", "pet-sitter-vs-boarding", "pet-care-handoff-checklist", "prices"],
+  cats: ["prepare-cat-for-boarding", "can-cat-stay-alone-for-a-week", "pet-care-handoff-checklist", "prices"],
 };
 const relatedGuides = guideSlugs[kind].flatMap((slug) => {
   const guide = petSittingArticleGuides.find((item) => item.slug === slug);
   if (!guide) return [];
-  const localizedGuide = guide[locale];
+  const localizedGuide = (guide as Record<string, { href: string; title: string; description: string } | undefined>)[locale];
+  if (!localizedGuide) return [];
   const title = "titleByKind" in guide
     ? guide.titleByKind[locale][kind]
     : localizedGuide.title;

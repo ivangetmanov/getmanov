@@ -16,6 +16,10 @@ const isRussian = locale === "ru";
 const isSerbian = locale === "sr";
 const canonical = frontmatter.canonical ?? Astro.url.pathname;
 const canonicalUrl = new URL(canonical, "https://getmanov.com").href;
+const allLocales = ["ru", "en", "sr", "hu", "uk", "de"] as const;
+const pageLocales = Array.isArray(frontmatter.availableLocales)
+  ? allLocales.filter((supportedLocale) => frontmatter.availableLocales.includes(supportedLocale))
+  : [...allLocales];
 const alternatePaths = {
   ru: canonical.replace(/^\/(?:ru|en|sr|hu|uk|de)(?=\/)/, "/ru"),
   en: canonical.replace(/^\/(?:ru|en|sr|hu|uk|de)(?=\/)/, "/en"),
@@ -142,15 +146,22 @@ const structuredData = {
 
 const articleGuides = petSittingArticleGuides
   .filter((guide) => !("excludeFromRelatedArticles" in guide && guide.excludeFromRelatedArticles))
-  .map((guide) => guide[locale]);
+  .map((guide) => (guide as Record<string, { href: string; title: string; description: string } | undefined>)[locale])
+  .filter((guide): guide is { href: string; title: string; description: string } => Boolean(guide));
 const relatedGuides = articleGuides.filter((guide) => guide.href !== canonical);
+const localeLabels: Record<(typeof allLocales)[number], { label: string; hreflang: string }> = {
+  ru: { label: "RU", hreflang: "ru" },
+  en: { label: "EN", hreflang: "en" },
+  sr: { label: "SR", hreflang: "sr-Latn" },
+  hu: { label: "HU", hreflang: "hu" },
+  uk: { label: "UK", hreflang: "uk" },
+  de: { label: "DE", hreflang: "de" },
+};
 const alternates = [
-  { hreflang: "ru", href: alternatePaths.ru },
-  { hreflang: "en", href: alternatePaths.en },
-  { hreflang: "sr-Latn", href: alternatePaths.sr },
-  { hreflang: "hu", href: alternatePaths.hu },
-  { hreflang: "uk", href: alternatePaths.uk },
-  { hreflang: "de", href: alternatePaths.de },
+  ...pageLocales.map((pageLocale) => ({
+    hreflang: localeLabels[pageLocale].hreflang,
+    href: alternatePaths[pageLocale],
+  })),
   { hreflang: "x-default", href: alternatePaths.en },
 ];
 ---
@@ -161,6 +172,7 @@ const alternates = [
   canonical={canonical}
   lang={isSerbian ? "sr-Latn" : locale}
   alternates={alternates}
+  availableLocales={pageLocales}
   structuredData={structuredData}
   image={frontmatter.heroImage}
   imageAlt={heroImageAlt}
@@ -178,17 +190,14 @@ const alternates = [
         <span>{ui.guide}</span>
       </nav>
       <nav class="pet-article__locale" aria-label={ui.language}>
-        <a href={alternatePaths.ru} hreflang="ru" aria-current={isRussian ? "page" : undefined}>RU</a>
-        <span aria-hidden="true"> | </span>
-        <a href={alternatePaths.en} hreflang="en" aria-current={locale === "en" ? "page" : undefined}>EN</a>
-        <span aria-hidden="true"> | </span>
-        <a href={alternatePaths.sr} hreflang="sr-Latn" aria-current={isSerbian ? "page" : undefined}>SR</a>
-        <span aria-hidden="true"> | </span>
-        <a href={alternatePaths.hu} hreflang="hu" aria-current={locale === "hu" ? "page" : undefined}>HU</a>
-        <span aria-hidden="true"> | </span>
-        <a href={alternatePaths.uk} hreflang="uk" aria-current={locale === "uk" ? "page" : undefined}>UK</a>
-        <span aria-hidden="true"> | </span>
-        <a href={alternatePaths.de} hreflang="de" aria-current={locale === "de" ? "page" : undefined}>DE</a>
+        {pageLocales.map((pageLocale, index) => (
+          <>
+            {index > 0 && <span aria-hidden="true"> | </span>}
+            <a href={alternatePaths[pageLocale]} hreflang={localeLabels[pageLocale].hreflang} aria-current={locale === pageLocale ? "page" : undefined}>
+              {localeLabels[pageLocale].label}
+            </a>
+          </>
+        ))}
       </nav>
     </div>
 

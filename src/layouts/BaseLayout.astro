@@ -45,6 +45,10 @@ const currentPath = Astro.url.pathname.endsWith("/")
 const petSittingSectionMatch = currentPath.match(/^\/(ru|en|sr|hu|uk|de)\/novi-sad\/pet-sitting\//);
 const isPetSittingSection = Boolean(petSittingSectionMatch);
 const petSectionLocale = (petSittingSectionMatch?.[1] ?? "en") as "ru" | "en" | "sr" | "hu" | "uk" | "de";
+const allPetSectionLocales = ["ru", "en", "sr", "hu", "uk", "de"] as const;
+const petSectionLocales = Array.isArray(Astro.props.availableLocales)
+  ? allPetSectionLocales.filter((locale) => Astro.props.availableLocales.includes(locale))
+  : allPetSectionLocales;
 const petSectionBase = `/${petSectionLocale}/novi-sad/pet-sitting/`;
 const petSectionPathForLocale = (locale: "ru" | "en" | "sr" | "hu" | "uk" | "de") => currentPath.replace(/^\/(?:ru|en|sr|hu|uk|de)(?=\/)/, `/${locale}`);
 const isHomeVisitsPage = currentPath === `${petSectionBase}home-visits/`;
@@ -307,7 +311,7 @@ const criticalStyles = `${globalStyles}\n${markdownStyles}`;
               <a href={isHomeVisitsPage ? "#guides" : `${petSectionBase}#guides`}>{petSectionLabels.guides}</a>
             </span>
             <span class="pet-nav__locales" aria-label={petSectionLabels.language}>
-              {(["ru", "en", "sr", "hu", "uk", "de"] as const).map((locale, index) => (
+              {petSectionLocales.map((locale, index) => (
                 <>
                   {index > 0 && <span aria-hidden="true">|</span>}
                   <a href={petSectionPathForLocale(locale)} hreflang={locale === "sr" ? "sr-Latn" : locale} aria-current={petSectionLocale === locale ? "page" : undefined}>{locale.toUpperCase()}</a>
@@ -402,7 +406,7 @@ const criticalStyles = `${globalStyles}\n${markdownStyles}`;
               <a href={petSectionTelegram} target="_blank" rel="noreferrer">Telegram</a><br />
               {petSectionLocale !== "ru" && <PetMessagingLinks locale={petSectionLocale} />}
               {petSectionLocale !== "ru" && <br />}
-              <span class="footer-locales" aria-label={petSectionLabels.language}>{(["ru", "en", "sr", "hu", "uk", "de"] as const).map((locale, index) => <>{index > 0 && " | "}<a href={petSectionPathForLocale(locale)} hreflang={locale === "sr" ? "sr-Latn" : locale}>{petSectionLocaleNames[locale]}</a></>)}</span>
+              <span class="footer-locales" aria-label={petSectionLabels.language}>{petSectionLocales.map((locale, index) => <>{index > 0 && " | "}<a href={petSectionPathForLocale(locale)} hreflang={locale === "sr" ? "sr-Latn" : locale}>{petSectionLocaleNames[locale]}</a></>)}</span>
             </div>
           </div>
         </div>

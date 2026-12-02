@@ -11,6 +11,7 @@ import {
   absoluteSiteUrl,
   annaEntity,
   ivanEntity,
+  petSittingAreaServed,
   petSittingSchemaIds,
   petSittingWebsiteEntity,
   primaryImageEntity,
@@ -40,6 +41,12 @@ const breadcrumbId = `${canonicalUrl}#breadcrumb`;
 const serviceId = petSittingSchemaIds.services.homeVisits;
 const telegram = telegramUrl();
 const homeVisitRules = petSittingBusiness.homeVisits;
+const heroFacts = localized?.facts(formatRsd(homeVisitRules.standardVisitPrice, locale), homeVisitRules.usualDurationMinutes.min, homeVisitRules.usualDurationMinutes.max)
+  ?? (isEnglish
+    ? "1,500 RSD per visit in the green area · yellow area: +500 RSD per visit · usually 30–60 minutes · 1–3 visits a day · photos, videos and an update after every visit"
+    : isSerbian
+      ? "1.500 RSD po poseti u zelenoj zoni · žuta zona: +500 RSD po poseti · obično 30–60 minuta · 1–3 posete dnevno · fotografije, video-snimci i izveštaj posle svake posete"
+      : "1 500 RSD за визит в зелёной зоне · в жёлтой зоне +500 RSD за визит · обычно 30–60 минут · 1–3 визита в день · фото, видео и сообщение после каждого визита");
 
 const defaultFaq = isEnglish ? [
   ["What's included in a visit?", "A standard visit includes food, fresh water, cleaning the litter box or pet area, play, and company. If needed, we can give familiar medication following your instructions. After every visit, we send photos and videos and tell you how your pet is doing and what we did."],
@@ -113,14 +120,23 @@ const defaultHowItWorks = isEnglish ? [
 const defaultGuides = isEnglish ? [
   { href: "/en/novi-sad/pet-sitting/pet-sitter-vs-boarding/", title: "Pet sitter, home boarding, or pet hotel" },
   { href: "/en/novi-sad/pet-sitting/can-cat-stay-alone-for-a-week/", title: "Can a cat stay alone for a week?" },
+  { href: "/en/novi-sad/pet-sitting/how-to-choose-a-pet-sitter/", title: "How to choose a pet sitter" },
+  { href: "/en/novi-sad/pet-sitting/pet-care-handoff-checklist/", title: "Pet sitter handoff checklist" },
+  { href: "/en/novi-sad/pet-sitting/pet-care-options/", title: "Novi Sad pet-care provider reference" },
   { href: "/en/novi-sad/pet-sitting/prices/", title: "How much do in-home pet-sitting visits cost in Novi Sad?" },
 ] : isSerbian ? [
   { href: "/sr/novi-sad/pet-sitting/pet-sitter-vs-boarding/", title: "Pet sitter, čuvanje kod kuće ili hotel za ljubimce" },
   { href: "/sr/novi-sad/pet-sitting/can-cat-stay-alone-for-a-week/", title: "Može li mačka da ostane sama nedelju dana?" },
+  { href: "/sr/novi-sad/pet-sitting/how-to-choose-a-pet-sitter/", title: "Kako izabrati pet sittera" },
+  { href: "/sr/novi-sad/pet-sitting/pet-care-handoff-checklist/", title: "Spisak za predaju brige" },
+  { href: "/sr/novi-sad/pet-sitting/pet-care-options/", title: "Pregled usluga za ljubimce u Novom Sadu" },
   { href: "/sr/novi-sad/pet-sitting/prices/", title: "Koliko koštaju kućni obilasci ljubimaca u Novom Sadu?" },
 ] : [
   { href: "/ru/novi-sad/pet-sitting/pet-sitter-vs-boarding/", title: "Петситтер, домашняя передержка или зоогостиница" },
   { href: "/ru/novi-sad/pet-sitting/can-cat-stay-alone-for-a-week/", title: "Можно ли оставить кошку одну на неделю" },
+  { href: "/ru/novi-sad/pet-sitting/how-to-choose-a-pet-sitter/", title: "Как выбрать петситтера" },
+  { href: "/ru/novi-sad/pet-sitting/pet-care-handoff-checklist/", title: "Памятка для передачи ухода" },
+  { href: "/ru/novi-sad/pet-sitting/pet-care-options/", title: "Справочник услуг для животных в Нови-Саде" },
   { href: "/ru/novi-sad/pet-sitting/prices/", title: "Сколько стоят визиты петситтера на дом в Нови-Саде?" },
 ];
 const defaultKnownProof = isEnglish ? [
@@ -180,7 +196,7 @@ const structuredData = {
       name: localized?.serviceName ?? (isEnglish ? "In-home pet sitting in Novi Sad" : isSerbian ? "Obilasci ljubimaca u Novom Sadu" : "Петситтинг с выездом на дом в Нови-Саде"),
       description, serviceType: "In-home pet sitting and pet home visits", image: { "@id": imageId },
       provider: [{ "@id": petSittingSchemaIds.anna }, { "@id": petSittingSchemaIds.ivan }],
-      areaServed: [{ "@type": "City", name: "Novi Sad" }], subjectOf: { "@id": webPageId },
+      areaServed: petSittingAreaServed(), subjectOf: { "@id": webPageId },
     },
     {
       "@type": "BreadcrumbList", "@id": breadcrumbId,
@@ -230,7 +246,7 @@ const structuredData = {
       </figure>
       <div class="hv-hero__details">
         <p>{localized?.intro ?? (isEnglish ? "We’re Anna and Ivan. If your pet is calmer at home, we can visit them in Novi Sad, take care of the essentials, and keep them company." : isSerbian ? "Mi smo Ana i Ivan. Ako je vašem ljubimcu mirnije kod kuće, možemo da dolazimo, pobrinemo se za ono što mu treba i pravimo mu društvo." : "Мы — Аня и Ваня. Если питомцу спокойнее остаться дома, можем приезжать к нему в Нови-Саде, заботиться обо всём необходимом и составлять компанию.")}</p>
-        <p class="hero-facts">{localized ? localized.facts(formatRsd(homeVisitRules.standardVisitPrice, locale), homeVisitRules.usualDurationMinutes.min, homeVisitRules.usualDurationMinutes.max) : isEnglish ? `From ${formatRsd(homeVisitRules.standardVisitPrice, "en")} RSD per visit · around ${homeVisitRules.usualDurationMinutes.min}–${homeVisitRules.usualDurationMinutes.max} minutes · photos and videos after every visit` : isSerbian ? `Od ${formatRsd(homeVisitRules.standardVisitPrice, "sr")} RSD po poseti · oko ${homeVisitRules.usualDurationMinutes.min}–${homeVisitRules.usualDurationMinutes.max} minuta · fotografije i video posle svake posete` : `От ${formatRsd(homeVisitRules.standardVisitPrice, "ru")} RSD за визит · около ${homeVisitRules.usualDurationMinutes.min}–${homeVisitRules.usualDurationMinutes.max} минут · фото и видео после каждого визита`}</p>
+        <p class="hero-facts">{heroFacts}</p>
         <div class="actions">
           <a class="button button--primary" href="#request">{isEnglish ? "Send a request" : isSerbian ? "Pošaljite upit" : "Оставить запрос"}</a>
           <a class="button" href={telegram} data-home-telegram data-cta-location="hero" target="_blank" rel="noreferrer">{isEnglish ? "Message Anna on Telegram" : isSerbian ? "Pišite Ani na Telegramu" : "Написать Ане в Telegram"}</a>
