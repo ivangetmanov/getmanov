@@ -5,6 +5,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "test:indexnow": "node --test tests/indexnow.test.mjs",
     "check:links": "node scripts/check-site-links.mjs",
     "check:analytics": "node scripts/check-analytics.mjs",
     "test:session-saver": "node --test tests/session-saver-events.test.mjs",
