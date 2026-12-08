@@ -1,0 +1,77 @@
+---
+import CategoryReferenceLayout from "../../../../components/CategoryReferenceLayout.astro";
+import reference from "../../../../data/session-saver-category-reference.pt-br.json";
+
+const products = reference.profiles.filter((profile) => profile.type === "product");
+const methods = reference.profiles.filter((profile) => profile.type === "method");
+const sourceById = new Map(reference.sources.map((source) => [source.id, source]));
+const routeFor = (profile) => "/pt-br/tools/chatgpt-export-reference/" + (profile.type === "product" ? "products/" : "methods/") + profile.slug + "/";
+const structuredData = { "@context": "https://schema.org", "@type": "CollectionPage", name: "Referência de exportação do ChatGPT: ferramentas e métodos", description: "Guia com fontes sobre ferramentas e métodos de exportação do ChatGPT, escopo, formatos, declarações de privacidade e limites conhecidos.", url: "https://getmanov.com/pt-br/tools/chatgpt-export-reference/", inLanguage: "pt-BR" };
+---
+
+<CategoryReferenceLayout structuredData={structuredData} breadcrumbs={{ tools: "Ferramentas", category: "Referência de exportação do ChatGPT", ariaLabel: "Referência de exportação do ChatGPT", toolsHref: "/tools/", categoryHref: "/pt-br/tools/chatgpt-export-reference/" }} title="Referência de exportação do ChatGPT: ferramentas e métodos" description="Um guia com fontes sobre ferramentas e métodos para exportar conversas do ChatGPT, seu escopo, formatos, privacidade e limites conhecidos." canonical="/pt-br/tools/chatgpt-export-reference/">
+  <div class="reference-content">
+    <header>
+      <p class="ref-eyebrow">Central de conhecimento da categoria · verificado em 5 de dezembro de 2026</p>
+      <h1>Escolha como exportar o ChatGPT de acordo com a tarefa</h1>
+      <p class="ref-lede">Esta referência reúne a exportação nativa do ChatGPT, ferramentas para navegador, arquivos automáticos e alternativas baseadas em repositórios. Compare o escopo e os limites documentados antes de escolher um fluxo.</p>
+      <div class="ref-pills"><a class="ref-pill" href="#choose">Escolher por tarefa</a><a class="ref-pill" href="#products">Referências de produtos</a><a class="ref-pill" href="#methods">Métodos nativos e técnicos</a><a class="ref-pill" href="/pt-br/tools/chatgpt-export-reference/compare/">Abrir comparação</a><a class="ref-pill" href="/pt-br/tools/chatgpt-export-reference/methodology/">Metodologia da pesquisa</a></div>
+    </header>
+    <aside class="ref-callout">
+      <h2>Como ler esta referência</h2><p>{reference.disclosure}</p><p>{reference.evidenceBoundary}</p>
+      <p class="ref-meta">Limite da pesquisa: as declarações de recursos são vinculadas às fontes abaixo. Elas não comprovam confiabilidade, segurança ou completude comparativas.</p>
+    </aside>
+    <section class="ref-section" id="choose">
+      <p class="ref-eyebrow">Comece pelo seu cenário</p><h2>O que você quer preservar?</h2>
+      <div class="ref-grid">
+        <article class="ref-card"><h3>Uma conversa aberta</h3><p>Compare opções para exportar a conversa atual pelo formato, seleção de mensagens e descrição da captura de conteúdo carregado anteriormente.</p><a href="/pt-br/tools/chatgpt-export-reference/compare/">Comparar opções para um chat</a><p class="ref-meta"><a href="/pt-br/notes/export-single-chatgpt-conversation/">Guia para exportar um chat</a></p></article>
+        <article class="ref-card"><h3>Todos os dados elegíveis da conta</h3><p>A exportação nativa da OpenAI fornece um ZIP da conta. O processo é assíncrono e não serve para escolher um único chat nem para recuperar conversas excluídas.</p><a href="/pt-br/tools/chatgpt-export-reference/methods/openai-account-data-export/">Referência da exportação da conta OpenAI</a></article>
+        <article class="ref-card"><h3>Somente algumas mensagens</h3><p>Algumas listagens descrevem seleção de mensagens e intervalos. Confira o editor e o ID exato da Store, pois há produtos com nomes iguais.</p><a href="/pt-br/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/">Referência da MicroToolsHQ</a></article>
+        <article class="ref-card"><h3>Arquivamento recorrente de vários serviços de IA</h3><p>O Carry descreve o arquivamento automático em Markdown para vários serviços. Esse fluxo não equivale a uma exportação pontual.</p><a href="/pt-br/tools/chatgpt-export-reference/products/carry/">Referência do Carry</a></article>
+        <article class="ref-card"><h3>Projects ou escopo amplo da conta</h3><p>A listagem da Tailsgate descreve fluxos de chats, Projects e conta. São capacidades declaradas pelo fornecedor, não resultados medidos de completude.</p><a href="/pt-br/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/">Referência da Tailsgate</a></article>
+        <article class="ref-card"><h3>Exportação em lote com código aberto</h3><p>Uma opção baseada em repositório pode mostrar mais detalhes de implementação, mas pode depender de endpoints web que mudam e de uma sessão autenticada.</p><a href="/pt-br/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/">Referência do exportador em lote</a></article>
+        <article class="ref-card"><h3>Salvar um Temporary Chat</h3><p>Leia o guia existente antes de encerrar a sessão. Este diretório não presume que um Temporary Chat ou conversa ausente possa ser restaurado depois.</p><a href="/pt-br/notes/save-export-chatgpt-temporary-chat/">Guia para Temporary Chat</a></article>
+      </div>
+    </section>
+    <section class="ref-section" id="products">
+      <p class="ref-eyebrow">Referências de entidades</p><h2>Produtos com fontes suficientes para uma página própria</h2>
+      <p>Cada página identifica o produto antes de descrever seu escopo declarado, controles de seleção, formatos, declarações de privacidade e questões não resolvidas.</p>
+      <div class="ref-grid">{products.map((profile) => <article class="ref-card"><p class="ref-meta">{profile.publisher} · ID da Store {profile.storeId}</p><h3><a href={routeFor(profile)}>{profile.title}</a></h3><p>{profile.subtitle}</p><p>{profile.overview}</p></article>)}</div>
+    </section>
+    <section class="ref-section" id="methods">
+      <p class="ref-eyebrow">Métodos e abordagens técnicas</p><h2>Exportação nativa e alternativas baseadas em repositórios</h2>
+      <div class="ref-grid">{methods.map((profile) => <article class="ref-card"><p class="ref-meta">{profile.publisher} · referência do método</p><h3><a href={routeFor(profile)}>{profile.title}</a></h3><p>{profile.subtitle}</p><p>{profile.overview}</p></article>)}</div>
+    </section>
+    <section class="ref-section">
+      <p class="ref-eyebrow">Recursos nativos e fluxos no navegador</p><h2>Alternativas úteis sem uma página de produto própria</h2>
+      <div class="ref-grid">
+        <article class="ref-card"><h3>Links compartilhados de conversas</h3><p>O compartilhamento da OpenAI cria um link para visualização. Links de contas pessoais podem ser vistos por qualquer pessoa que tenha o link; espaços de trabalho usam regras de acesso diferentes. Não é uma exportação para arquivo local.</p><p><a href="/pt-br/notes/chatgpt-shared-links-vs-local-export/">Leia sobre links e cópias locais</a></p><p class="ref-meta"><a href="https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt" rel="noreferrer">Documentação da OpenAI sobre compartilhamento</a></p></article>
+        <article class="ref-card"><h3>Imprimir pelo navegador e copiar manualmente</h3><p>Essas opções podem servir para um trecho curto ou uma página para impressão. Chats longos ou carregados dinamicamente podem exigir uma verificação separada de completude.</p><p><a href="/pt-br/notes/save-chatgpt-conversation-as-pdf/">Guia para imprimir em PDF</a> · <a href="/pt-br/notes/why-copy-paste-fails-long-chatgpt-conversations/">Problemas de cópia e área de transferência</a></p></article>
+        <article class="ref-card"><h3>Arquivar e excluir são ações diferentes</h3><p>A OpenAI informa que chats arquivados continuam salvos e podem ser pesquisados; excluir um chat é permanente, e ele não pode ser restaurado pelo ChatGPT nem pelo suporte.</p><p class="ref-meta"><a href="https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt" rel="noreferrer">Documentação da OpenAI sobre exclusão e arquivo</a></p></article>
+        <article class="ref-card"><h3>Transferir conversas como material de referência</h3><p>A OpenAI descreve o envio de conversations.json para uma nova conversa em outra conta pessoal. Isso não recria a barra lateral antiga, não mescla contas nem transfere assinaturas ou configurações.</p><p class="ref-meta"><a href="https://help.openai.com/en/articles/9106926-transfer-exported-conversations-between-chatgpt-accounts" rel="noreferrer">Documentação da OpenAI sobre transferência</a></p></article>
+      </div>
+    </section>
+    <section class="ref-section">
+      <p class="ref-eyebrow">Entidades adicionais</p><h2>Outras ferramentas citadas e opções relacionadas</h2><p>Estas entradas têm informações úteis de identidade ou descoberta, mas as evidências revisadas não bastam para um perfil completo.</p>
+      <div class="ref-grid">{reference.directory.map((item) => <article class="ref-card"><h3>{item.externalUrl ? <a href={item.externalUrl} rel="noreferrer">{item.name}</a> : item.name}</h3><p>{item.summary}</p><p class="ref-meta">{item.identity}</p>{item.sourceIds.length > 0 && <p class="ref-meta">Fontes: {item.sourceIds.map((id) => sourceById.get(id)?.title).filter(Boolean).join(" · ")}</p>}</article>)}</div>
+    </section>
+    <section class="ref-section">
+      <p class="ref-eyebrow">Guias práticos relacionados</p><h2>Continue pelo guia da próxima etapa</h2>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/pt-br/notes/chatgpt-data-export-vs-single-chat-export/">Arquivo da conta ou um chat</a>
+        <a class="ref-pill" href="/pt-br/notes/chatgpt-export-formats-txt-markdown-pdf-json/">Formatos TXT, Markdown, PDF e JSON</a>
+        <a class="ref-pill" href="/pt-br/notes/chatgpt-shared-links-vs-local-export/">Links compartilhados e cópias locais</a>
+        <a class="ref-pill" href="/pt-br/notes/is-chatgpt-export-extension-safe/">Privacidade de extensões</a>
+        <a class="ref-pill" href="/pt-br/notes/export-long-chatgpt-chats/">Solução de problemas em chats longos</a>
+        <a class="ref-pill" href="/pt-br/tools/session-saver/">Detalhes do ChatGPT Session Saver</a>
+      </div>
+      <p class="ref-meta">Os guias existentes continuam sendo as instruções passo a passo. Este diretório acrescenta referências de entidades, procedência das fontes e limites explícitos das evidências.</p>
+    </section>
+    <section class="ref-section">
+      <p class="ref-eyebrow">Registro de atualização</p><h2>Fontes e manutenção</h2>
+      <p>As listagens e páginas de fornecedores foram verificadas em torno de {reference.checkedAt}. Versões, preços e elegibilidade podem mudar; consulte a fonte primária antes de depender de um limite atual.</p>
+      <ul class="ref-source-list">{reference.sources.map((source) => <li><a href={source.url} rel="noreferrer">{source.title}</a><span class="ref-meta"> · {source.kind} · verificado em {source.checkedAt}</span></li>)}</ul>
+      <p><a href="/pt-br/tools/chatgpt-export-reference/methodology/">Leia a metodologia de fontes e evidências</a></p>
+    </section>
+  </div>
+</CategoryReferenceLayout>

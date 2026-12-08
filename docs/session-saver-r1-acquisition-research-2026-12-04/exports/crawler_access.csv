@@ -1,0 +1,10 @@
+signal,current_observation,classification,visit_verified,source_or_limit
+robots permission,User-agent: *; no explicit AI-specific block on Saver URLs; legacy Tilda actions and escaped fragments disallowed,permission only,no,https://getmanov.com/robots.txt; robots allowance is not a visit
+sitemap,robots advertises https://getmanov.com/sitemap-index.xml,discovery hint,no,Sitemap submission/listing is not crawl proof
+OpenAI crawler,No origin/CDN request logs available,crawler visit unknown,no,Official bot docs describe user agents only
+Perplexity crawler,No origin/CDN request logs available,crawler visit unknown,no,"Separate AI referral sessions are human/site traffic signals, not crawler logs"
+Google crawler / Google-Extended,No origin/CDN request logs available,crawler visit unknown,no,GSC impressions/index status do not prove a specific crawler visit
+Microsoft/Bing crawler,No origin/CDN request logs available; Bing Webmaster reports inaccessible,crawler visit unknown,no,Bing GA4 organic sessions do not prove AI crawler activity
+Anthropic crawler,No origin/CDN request logs available,crawler visit unknown,no,No Claude AI referral session was visible in the examined period
+Brave crawler,No origin/CDN request logs available,crawler visit unknown,no,Brave referral sessions / Pet Sitting answer results are not crawler logs
+Applebot,No origin/CDN request logs available,crawler visit unknown,no,No site log source available

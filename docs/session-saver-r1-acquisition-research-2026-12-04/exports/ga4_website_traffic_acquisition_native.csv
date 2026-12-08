@@ -1,0 +1,59 @@
+# ----------------------------------------
+# Traffic acquisition: Session primary channel group (Default channel group)
+# Account: Getmanov Marketing
+# Property: Getmanov.com
+# ----------------------------------------
+# 
+# All Users
+# Start date: 20261105
+# End date: 20261202
+Session primary channel group (Default channel group),Session source/medium,Sessions,Engaged sessions,Engagement rate,Average online session engagement,Online session events,Event count,Key events,Session key event rate,Total revenue
+Direct,(direct) / (none),272,25,0.09191176470588236,18.731617647058822,4.165441176470588,1133,0,0,0
+Organic Search,google / organic,193,105,0.5440414507772021,41.63212435233161,4.025906735751295,777,0,0,0
+Referral,aocr.org / referral,67,0,0,0,3.582089552238806,240,0,0,0
+Organic Search,bing / organic,19,14,0.7368421052631579,46.8421052631579,4.421052631578948,84,0,0,0
+Organic Search,duckduckgo / organic,9,8,0.8888888888888888,98.88888888888889,4.777777777777778,43,0,0,0
+AI Assistant,chatgpt.com / ai-assistant,4,3,0.75,26.25,5,20,0,0,0
+Organic Search,yahoo / organic,3,2,0.6666666666666666,57.333333333333336,6.666666666666667,20,0,0,0
+Referral,search.brave.com / referral,3,2,0.6666666666666666,348,9.333333333333334,28,0,0,0
+Unassigned,(not set),2,0,0,3.5,1,2,0,0,0
+AI Assistant,perplexity.ai / ai-assistant,1,1,1,399,13,13,0,0,0
+Referral,chromewebstore.google.com / referral,1,0,0,3,4,4,0,0,0
+Referral,gipkd.com / referral,1,0,0,0,3,3,0,0,0
+Referral,serpcraft.online / referral,1,0,0,0,3,3,0,0,0
+Referral,ya.ru / referral,1,1,1,13,4,4,0,0,0
+Unassigned,producthunt / (not set),1,0,0,0,3,3,0,0,0
+Organic Search,yandex.com.tr / referral,0,0,0,0,0,0,0,0,0
+Organic Search,yandex.ru / referral,0,0,0,0,0,0,0,0,0
+Organic Social,facebook.com / referral,0,0,0,0,0,0,0,0,0
+Organic Social,m.facebook.com / referral,0,0,0,0,0,0,0,0,0
+Referral,away.vk.ru / referral,0,0,0,0,0,0,0,0,0
+Referral,google-admin.corp.google.com / referral,0,0,0,0,0,0,0,0,0
+Unassigned,perplexity / (not set),0,0,0,0,0,0,0,0,0
+
+# All Users
+# Start date: 20261008
+# End date: 20261104
+Session primary channel group (Default channel group),Session source/medium,Sessions,Engaged sessions,Engagement rate,Average online session engagement,Online session events,Event count,Key events,Session key event rate,Total revenue
+Direct,(direct) / (none),220,39,0.17727272727272728,3.827272727272727,3.4,748,0,0,0
+Organic Search,google / organic,99,56,0.5656565656565656,47.41414141414141,4.565656565656566,452,0,0,0
+Referral,aocr.org / referral,19,0,0,0,3.789473684210526,72,0,0,0
+Organic Search,bing / organic,16,9,0.5625,29.125,4.25,68,0,0,0
+Organic Search,duckduckgo / organic,4,3,0.75,69.5,9,36,0,0,0
+AI Assistant,chatgpt.com / ai-assistant,0,0,0,0,0,0,0,0,0
+Organic Search,yahoo / organic,1,1,1,16,4,4,0,0,0
+Referral,search.brave.com / referral,1,1,1,102,4,4,0,0,0
+Unassigned,(not set),1,0,0,10,1,1,0,0,0
+AI Assistant,perplexity.ai / ai-assistant,0,0,0,0,0,0,0,0,0
+Referral,chromewebstore.google.com / referral,3,1,0.3333333333333333,26,5,15,0,0,0
+Referral,gipkd.com / referral,0,0,0,0,0,0,0,0,0
+Referral,serpcraft.online / referral,0,0,0,0,0,0,0,0,0
+Referral,ya.ru / referral,0,0,0,0,0,0,0,0,0
+Unassigned,producthunt / (not set),0,0,0,0,0,0,0,0,0
+Organic Search,yandex.com.tr / referral,1,1,1,16,4,4,0,0,0
+Organic Search,yandex.ru / referral,1,1,1,75,4,4,0,0,0
+Organic Social,facebook.com / referral,4,0,0,0,3,12,0,0,0
+Organic Social,m.facebook.com / referral,6,0,0,0,3,18,0,0,0
+Referral,away.vk.ru / referral,2,1,0.5,13,3.5,7,0,0,0
+Referral,google-admin.corp.google.com / referral,1,1,1,15,7,7,0,0,0
+Unassigned,perplexity / (not set),1,0,0,2,4,4,0,0,0

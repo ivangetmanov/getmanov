@@ -1,0 +1,88 @@
+---
+import CategoryReferenceLayout from "../../../../../components/CategoryReferenceLayout.astro";
+import reference from "../../../../../data/session-saver-category-reference.de.json";
+
+export function getStaticPaths() {
+  return reference.profiles
+    .filter((profile) => profile.type === "product")
+    .map((profile) => ({ params: { slug: profile.slug }, props: { profile } }));
+}
+
+const { profile } = Astro.props;
+const sources = profile.sourceIds.map((id) => reference.sources.find((source) => source.id === id)).filter(Boolean);
+const canonical = "/de/tools/chatgpt-export-reference/products/" + profile.slug + "/";
+const pageUrl = "https://getmanov.com/de/tools/chatgpt-export-reference/products/" + profile.slug + "/";
+const structuredData = { "@context": "https://schema.org", "@type": "WebPage", name: profile.title + " · Produktreferenz", description: profile.overview, url: pageUrl, inLanguage: "de" };
+
+---
+
+<CategoryReferenceLayout structuredData={structuredData} breadcrumbs={{ tools: "Werkzeuge", category: "ChatGPT-Exportreferenz", ariaLabel: "ChatGPT-Exportreferenz", toolsHref: "/tools/", categoryHref: "/de/tools/chatgpt-export-reference/" }} title={profile.title + " Bezugsnummer | ChatGPT Export Knowledge Center (Deutsche Übersetzung)"} description={profile.overview} canonical={canonical}>
+  <article class="reference-content">
+    <header>
+      <p class="ref-eyebrow">Produktreferenz · geprüft 5 Dezember 2026</p>
+      <h1>{profile.title}</h1>
+      <p class="ref-lede">{profile.subtitle}</p>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/de/tools/chatgpt-export-reference/">Wissenszentrum</a>
+        <a class="ref-pill" href="/de/tools/chatgpt-export-reference/compare/">Vergleich der Methoden</a>
+        {profile.storeId && <span class="ref-pill">Chrome Web Store ID: {profile.storeId}</span>}
+      </div>
+    </header>
+
+    <aside class="ref-callout">
+      <h2>Identität und Nachweise</h2>
+      <p>{profile.identity}</p>
+      <p>{reference.disclosure}</p>
+    </aside>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Was es ist</p>
+      <h2>Anwendungsbereich und Verwendungszweck</h2>
+      <p>{profile.overview}</p>
+      <h3>Es lohnt sich zu untersuchen, wann</h3>
+      <ul class="ref-list">{profile.fit.map((item) => <li>{item}</li>)}</ul>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Quelle: Fakten</p>
+      <h2>Was die aktuellen Quellen sagen</h2>
+      <div class="ref-facts">
+        {profile.facts.map((fact) => (
+          <article class="ref-fact">
+            <span class="ref-evidence">{fact.evidence}</span>
+            <h3>{fact.label}</h3>
+            <p>{fact.value}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Bekannte Grenzen</p>
+      <h2>Was diese Beweise nicht belegen</h2>
+      <ul class="ref-list">{profile.limits.map((item) => <li>{item}</li>)}</ul>
+      <div class="ref-callout"><p>{profile.sourceNote}</p></div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Primärquellen</p>
+      <h2>Quellenregister</h2>
+      <ul class="ref-source-list">
+        {sources.map((source) => (
+          <li><a href={source.url} rel="noreferrer">{source.title}</a><span class="ref-meta"> · {source.kind} · checked {source.checkedAt}</span></li>
+        ))}
+      </ul>
+      <p class="ref-meta">Version, Preis, Berechtigung und Feature-Anweisungen können sich ändern.</p>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Referenzen der Kategorie</p>
+      <h2>Vergleichen Sie diese Option mit dem Rest der Kategorie</h2>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/de/tools/chatgpt-export-reference/compare/">Szenariovergleich</a>
+        <a class="ref-pill" href="/de/notes/chatgpt-data-export-vs-single-chat-export/">Account Export vs. ein Chat</a>
+        <a class="ref-pill" href="/de/notes/chatgpt-export-formats-txt-markdown-pdf-json/">Formatführer</a>
+      </div>
+    </section>
+  </article>
+</CategoryReferenceLayout>

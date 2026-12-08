@@ -1,0 +1,23 @@
+# ----------------------------------------
+# Events: Event name
+# Account: Chrome Web Store developer properties
+# Property: negkdfmbiophoipcalliiemalkghlidj
+# ----------------------------------------
+# 
+# All Users
+# Start date: 20261105
+# End date: 20261202
+Event name,Event count,Total users,Event count per active user,Total revenue
+page_view,111,86,1.3214285714285714,0
+session_start,96,86,1.1428571428571428,0
+first_visit,83,83,1,0
+install,38,37,1.027027027027027,0
+
+# All Users
+# Start date: 20261008
+# End date: 20261104
+Event name,Event count,Total users,Event count per active user,Total revenue
+page_view,102,65,1.5692307692307692,0
+session_start,90,65,1.3846153846153846,0
+first_visit,64,64,1,0
+install,18,18,1,0

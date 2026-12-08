@@ -1,0 +1,6 @@
+attempt_id,prompt_id,product,timestamp_local,login_state,block_type,visible_evidence,retry_policy,counted_as_response
+A-01,SS-C04-en,Perplexity,2026-12-04T19:54:00+01:00/2026-12-04T20:06:00+01:00,Signed out,auth_blocked_before_submit,"After typing exact prompt, a sign-in modal appeared; no answer was generated.",No retry or sign-in,false
+A-02,SS-C01-en (planned; not submitted),Microsoft Copilot,2026-12-04T19:54:00+01:00/2026-12-04T20:06:00+01:00,Signed out,authentication_gate,copilot.microsoft.com redirected to copilot.com/ru-ru/ and displayed Sign in to Copilot before prompt submission.,No sign-in; no retry,false
+A-03,SS-C01-en (planned; not submitted),Claude Search,2026-12-04T19:54:00+01:00/2026-12-04T20:06:00+01:00,Signed out,authentication_gate,claude.ai redirected to claude.ai/login; no prompt was submitted and no response was generated.,No sign-in; no retry,false
+A-04,SS-C01-en,Google AI Overviews,2026-12-04T19:54:00+01:00/2026-12-04T20:06:00+01:00,Signed out,no_overview_panel,Exact frozen C01 query in normal Google Search rendered standard results only; no AI Overview panel.,No repeat beyond paired C04 check,false
+A-05,SS-C04-en,Google AI Overviews,2026-12-04T19:54:00+01:00/2026-12-04T20:06:00+01:00,Signed out,no_overview_panel,Exact frozen C04 query in normal Google Search rendered standard results only; no AI Overview panel.,No retry,false

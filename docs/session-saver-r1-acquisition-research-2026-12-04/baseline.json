@@ -1,0 +1,626 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "domain": "getmanov.com",
+    "product": "ChatGPT Session Saver",
+    "product_url": "https://getmanov.com/tools/session-saver/",
+    "chrome_web_store_id": "negkdfmbiophoipcalliiemalkghlidj"
+  },
+  "research_date": "2026-12-04",
+  "latest_analytics_date": "2026-12-02",
+  "scope": "Continuation of the 2026-10-08 SEO audit and 2026-11-26 performance reassessment; research only; no production or analytics configuration changes.",
+  "historical_2026_11_26_baseline": {
+    "article_urls": 23,
+    "indexed_urls": 13,
+    "organic_clicks_latest_matched_28d": 116,
+    "google_generative_ai_impressions_approx": 4880,
+    "ai_window": {
+      "start": "2026-10-28",
+      "end": "2026-11-24"
+    },
+    "ten_excluded_urls_submitted_for_indexing": true,
+    "status": "Historical observation; do not treat as current."
+  },
+  "gsc_web": {
+    "property": "sc-domain:getmanov.com",
+    "latest_date": "2026-12-02",
+    "matched_windows": [
+      {
+        "days": 28,
+        "current": {
+          "start": "2026-11-05",
+          "end": "2026-12-02",
+          "clicks": 154,
+          "impressions_rounded": 19100,
+          "ctr_percent": 0.8,
+          "avg_position": 8.1
+        },
+        "previous": {
+          "start": "2026-10-08",
+          "end": "2026-11-04",
+          "clicks": 81,
+          "impressions_rounded": 14300,
+          "ctr_percent": 0.6,
+          "avg_position": 7.5
+        },
+        "change": {
+          "clicks_percent": 90,
+          "impressions_percent": 34,
+          "avg_position_points": 0.6
+        }
+      },
+      {
+        "days": 56,
+        "current": {
+          "start": "2026-10-08",
+          "end": "2026-12-02",
+          "clicks": 235,
+          "impressions_rounded": 33400,
+          "ctr_percent": 0.7,
+          "avg_position": 7.8
+        },
+        "previous": {
+          "start": "2026-08-13",
+          "end": "2026-10-07",
+          "clicks": 240,
+          "impressions_rounded": 33600,
+          "ctr_percent": 0.7,
+          "avg_position": 8.8
+        },
+        "change": {
+          "clicks_percent": -2,
+          "impressions_percent": -1,
+          "avg_position_points": -1.0
+        }
+      },
+      {
+        "days": 90,
+        "current": {
+          "start": "2026-09-04",
+          "end": "2026-12-02",
+          "clicks": 381,
+          "impressions_rounded": 52700,
+          "ctr_percent": 0.7,
+          "avg_position": 7.9
+        },
+        "previous": {
+          "start": "2026-06-06",
+          "end": "2026-09-03",
+          "clicks": 168,
+          "impressions_rounded": 31200,
+          "ctr_percent": 0.5,
+          "avg_position": 12.8
+        },
+        "change": {
+          "clicks_percent": 127,
+          "impressions_percent": 69,
+          "avg_position_points": -4.9
+        }
+      }
+    ],
+    "saver_url_row_sums": [
+      {
+        "days": 28,
+        "articles_current": {
+          "clicks": 139,
+          "impressions": 18625,
+          "coverage": "visible canonical article rows, approximately 22 of 23; filtered result may be partial"
+        },
+        "articles_previous": {
+          "clicks": 79,
+          "impressions": 14082
+        },
+        "product_current": {
+          "clicks": 1,
+          "impressions": 51
+        },
+        "product_previous": {
+          "clicks": 0,
+          "impressions": 63
+        }
+      },
+      {
+        "days": 56,
+        "articles_current": {
+          "clicks": 218,
+          "impressions": 32707
+        },
+        "articles_previous": {
+          "clicks": 207,
+          "impressions": 32615
+        },
+        "product_current": {
+          "clicks": 1,
+          "impressions": 114
+        },
+        "product_previous": {
+          "clicks": 3,
+          "impressions": 73
+        }
+      },
+      {
+        "days": 90,
+        "articles_current": {
+          "clicks": 347,
+          "impressions": 51716
+        },
+        "articles_previous": {
+          "clicks": 151,
+          "impressions": 28375
+        },
+        "product_current": {
+          "clicks": 4,
+          "impressions": 165
+        },
+        "product_previous": {
+          "clicks": 0,
+          "impressions": 178
+        }
+      }
+    ],
+    "query_snapshot": {
+      "start": "2026-09-03",
+      "end": "2026-12-02",
+      "scope": "Saver pages filtered Web query report; partial rows",
+      "report_totals": {
+        "clicks": 351,
+        "impressions": 62400,
+        "ctr_percent": 0.6,
+        "avg_position": 7.8
+      },
+      "examples": [
+        {
+          "query": "chatgpt export single chat",
+          "clicks": 4,
+          "impressions": 592
+        },
+        {
+          "query": "chatgpt export one chat",
+          "clicks": 3,
+          "impressions": 116
+        },
+        {
+          "query": "how to export a single chat from chatgpt",
+          "clicks": 1,
+          "impressions": 288
+        },
+        {
+          "query": "export single chatgpt conversation",
+          "clicks": 1,
+          "impressions": 78
+        },
+        {
+          "query": "how to save chatgpt conversation without login",
+          "clicks": 1,
+          "impressions": 52
+        }
+      ]
+    },
+    "country_device": {
+      "status": "inspected but incomplete/non-reconciling",
+      "interpretation": "No geographic or device conclusions made."
+    }
+  },
+  "gsc_google_ai": {
+    "current_28d": {
+      "start": "2026-11-05",
+      "end": "2026-12-02",
+      "clicks": 54,
+      "impressions": 4920,
+      "ctr_percent": 1.1,
+      "visible_notes_rows": {
+        "clicks": 50,
+        "impressions": 4838
+      },
+      "product_page": {
+        "clicks": 0,
+        "impressions": 1
+      },
+      "matched_prior_28d": "not captured"
+    },
+    "matched_windows": [
+      {
+        "days": 56,
+        "current": {
+          "clicks": 86,
+          "impressions": 9230,
+          "ctr_percent": 0.9,
+          "notes": {
+            "clicks": 81,
+            "impressions": 9158
+          },
+          "product": {
+            "clicks": 0,
+            "impressions": 3
+          }
+        },
+        "previous": {
+          "clicks": 80,
+          "impressions": 8760,
+          "ctr_percent": 0.9,
+          "notes": {
+            "clicks": 76,
+            "impressions": 8772
+          },
+          "product": {
+            "clicks": 1,
+            "impressions": 8
+          }
+        }
+      },
+      {
+        "days": 90,
+        "current": {
+          "clicks": 136,
+          "impressions": 13800,
+          "ctr_percent": 1.0,
+          "notes": {
+            "clicks": 128,
+            "impressions": 13766
+          },
+          "product": {
+            "clicks": 1,
+            "impressions": 8
+          }
+        },
+        "previous": {
+          "clicks": 52,
+          "impressions": 7540,
+          "ctr_percent": 0.7,
+          "notes": {
+            "clicks": 51,
+            "impressions": 7538
+          },
+          "product": {
+            "clicks": 0,
+            "impressions": 10
+          }
+        }
+      }
+    ],
+    "top_pages_28d": [
+      {
+        "page": "/notes/export-single-chatgpt-conversation/",
+        "clicks": 20,
+        "impressions": 1656
+      },
+      {
+        "page": "/notes/save-long-chatgpt-conversation-without-scrolling/",
+        "clicks": 14,
+        "impressions": 987
+      },
+      {
+        "page": "/notes/export-long-chatgpt-chats/",
+        "clicks": 6,
+        "impressions": 547
+      },
+      {
+        "page": "/notes/why-copy-paste-fails-long-chatgpt-conversations/",
+        "clicks": 5,
+        "impressions": 614
+      },
+      {
+        "page": "/notes/reuse-chatgpt-conversations/",
+        "clicks": 4,
+        "impressions": 484
+      },
+      {
+        "page": "/notes/save-export-chatgpt-temporary-chat/",
+        "clicks": 1,
+        "impressions": 350
+      }
+    ],
+    "query_dimension_available": false
+  },
+  "ga4_website": {
+    "property_id": "383304139",
+    "period": {
+      "start": "2026-11-05",
+      "end": "2026-12-02"
+    },
+    "comparison": {
+      "start": "2026-10-08",
+      "end": "2026-11-04"
+    },
+    "sessions": {
+      "current": 578,
+      "previous": 381
+    },
+    "channels": [
+      {
+        "channel": "Direct",
+        "current_sessions": 272,
+        "previous_sessions": 220
+      },
+      {
+        "channel": "Organic Search",
+        "current_sessions": 224,
+        "previous_sessions": 122
+      },
+      {
+        "channel": "Referral",
+        "current_sessions": 74,
+        "previous_sessions": 26
+      },
+      {
+        "channel": "AI Assistant",
+        "current_sessions": 5,
+        "previous_sessions": 0
+      },
+      {
+        "channel": "Unassigned",
+        "current_sessions": 3,
+        "previous_sessions": 2
+      }
+    ],
+    "ai_referrals": [
+      {
+        "source_medium": "chatgpt.com / ai-assistant",
+        "sessions": 4,
+        "engaged_sessions": 3,
+        "avg_engagement": "26s"
+      },
+      {
+        "source_medium": "perplexity.ai / ai-assistant",
+        "sessions": 1,
+        "engaged_sessions": 1,
+        "avg_engagement": "6m39s"
+      }
+    ],
+    "ai_landing_pages": [
+      {
+        "path": "/en/novi-sad/pet-sitting/home-visits",
+        "sessions": 2
+      },
+      {
+        "path": "/case-studies",
+        "sessions": 1
+      },
+      {
+        "path": "/ru/novi-sad/pet-sitting",
+        "sessions": 1
+      },
+      {
+        "path": "/ru/novi-sad/pet-sitting/prices",
+        "sessions": 1
+      }
+    ],
+    "session_saver_landing_all_channels": {
+      "sessions_current": 24,
+      "sessions_previous": 27,
+      "avg_engagement_current": "1m33s",
+      "avg_engagement_previous": "11s"
+    },
+    "events": [
+      {
+        "event": "chrome_store_click",
+        "current_count": 23,
+        "current_users": 21,
+        "previous_count": 18,
+        "previous_users": 15
+      },
+      {
+        "event": "session_saver_cta_click",
+        "current_count": 19,
+        "current_users": 17,
+        "previous_count": 16,
+        "previous_users": 16
+      },
+      {
+        "event": "session_start",
+        "current_count": 579,
+        "current_users": 517,
+        "previous_count": 379,
+        "previous_users": 354,
+        "note": "Events report event counts/users; Traffic acquisition sessions were 578 vs 381 and are a distinct metric."
+      }
+    ],
+    "limitations": [
+      "AI referrer sessions do not join to citation/query exposure.",
+      "Event source_page/cta_location parameters not visible in the available report.",
+      "Website identifier is not joined to extension install telemetry."
+    ],
+    "channel_row_reconciliation_note": "Current native source/medium rows sum to 578; previous native rows sum to 380 while the report total is 381. One session is unresolved and is not assigned to a channel.",
+    "sitewide_anomaly_insight": {
+      "date": "2026-12-02",
+      "page_view_events": 149,
+      "expected_value": 16,
+      "chrome_browser_page_views_weekly_change": {
+        "before": 10,
+        "after": 145
+      },
+      "serbia_page_views_change": {
+        "before": 0,
+        "after": 135
+      },
+      "source": "GA4 Analytics-generated anomaly insight visible during authenticated report review",
+      "cause_verified": false,
+      "product_or_ai_link_established": false
+    }
+  },
+  "ga4_chrome_web_store": {
+    "property_id": "556326219",
+    "period": {
+      "start": "2026-11-05",
+      "end": "2026-12-02"
+    },
+    "comparison": {
+      "start": "2026-10-08",
+      "end": "2026-11-04"
+    },
+    "filtering_warning": true,
+    "sessions": {
+      "current": 96,
+      "previous": 90
+    },
+    "active_users": {
+      "current": 84,
+      "previous": 65
+    },
+    "new_users": {
+      "current": 83,
+      "previous": 64
+    },
+    "engaged_sessions": {
+      "current": 31,
+      "previous": 20
+    },
+    "events": [
+      {
+        "event": "page_view",
+        "current_count": 111,
+        "current_users": 86,
+        "previous_count": 102,
+        "previous_users": 65
+      },
+      {
+        "event": "install",
+        "current_count": 38,
+        "current_users": 37,
+        "previous_count": 18,
+        "previous_users": 18
+      }
+    ],
+    "install_event_velocity_v267": {
+      "before": {
+        "start": "2026-09-16",
+        "end": "2026-10-13",
+        "event_count": 2,
+        "users": 2
+      },
+      "after": {
+        "start": "2026-10-14",
+        "end": "2026-11-10",
+        "event_count": 26,
+        "users": 26
+      },
+      "ratio": 13,
+      "causal": "not established",
+      "note": "The 28-day before window (2026-09-16 to 2026-10-13) contains the 15-day post-v2.65 window, so the comparisons are nested rather than independent."
+    },
+    "cws_developer_dashboard": {
+      "status": "inaccessible",
+      "visible_message": "Not allowed",
+      "metrics_unavailable": [
+        "listing impressions",
+        "official listing page views",
+        "installations/uninstalls",
+        "weekly users",
+        "acquisition source"
+      ]
+    },
+    "install_event_velocity_v265": {
+      "before": {
+        "start": "2026-09-14",
+        "end": "2026-09-28",
+        "event_count": 0,
+        "users": 0,
+        "days": 15,
+        "events_per_day": 0.0
+      },
+      "after": {
+        "start": "2026-09-29",
+        "end": "2026-10-13",
+        "event_count": 2,
+        "users": 2,
+        "days": 15,
+        "events_per_day": 0.1333
+      },
+      "causal": "not established; low base; Store GA4 filtering warning"
+    }
+  },
+  "public_release_record": {
+    "version": "2.67",
+    "published_or_updated": "2026-10-14",
+    "source": "Public CWS listing and package manifest",
+    "site_v265_note": "Dated September 2026 historical note; not current package version",
+    "faq_wording_change_commit": "049f4ec",
+    "commit_date": "2026-11-26"
+  },
+  "indexing_recheck": {
+    "submission_date": "2026-11-26",
+    "checked_date": "2026-12-04",
+    "submitted_urls": 10,
+    "indexed_on_recheck": 10,
+    "other_article_urls_rechecked": false,
+    "causality": "not established"
+  },
+  "core_updates": {
+    "november_2026": {
+      "start": "2026-11-10",
+      "end": "2026-11-24"
+    },
+    "december_2026": {
+      "start": "2026-11-24",
+      "status_as_of": "2026-12-03",
+      "status": "in progress"
+    },
+    "complete_post_update_window_available": false,
+    "causal_attribution": "not supported by timing alone"
+  },
+  "ai_crawler_access": {
+    "robots": "User-agent: *; no AI-specific block on Saver URLs; legacy Tilda action paths and escaped fragments disallowed",
+    "sitemap": "https://getmanov.com/sitemap-index.xml",
+    "verified_product_specific_crawler_visits": null,
+    "crawler_logs_accessible": false,
+    "permission_is_not_visit": true
+  },
+  "bing_webmaster_tools": {
+    "status": "not accessed",
+    "reason": "Sign-in would transmit Google identity name/email to bing.com after requesting openid/profile/email; not authorized in this research session",
+    "project_ai_performance_or_topics_data": null
+  },
+  "observability_matrix": [
+    {
+      "transition": "AI visibility",
+      "classification": "directly measurable, partial",
+      "evidence": "GSC AI page-level impressions/clicks; small consumer answer samples",
+      "gap": "No GSC AI queries; Bing reports inaccessible; sample not representative"
+    },
+    {
+      "transition": "AI visibility -> website visit",
+      "classification": "indirectly observable",
+      "evidence": "GSC AI click totals and GA4 AI referral sessions separately",
+      "gap": "No citation-to-session join"
+    },
+    {
+      "transition": "website visit -> Store visit",
+      "classification": "indirectly observable; aggregate outbound click proxy direct",
+      "evidence": "chrome_store_click plus separate Store sessions",
+      "gap": "No joined visitor path; outbound click may not load Store"
+    },
+    {
+      "transition": "Store visit -> installation",
+      "classification": "indirectly observable",
+      "evidence": "Store GA4 install event and sessions",
+      "gap": "No session/cohort join; CWS dashboard unavailable"
+    },
+    {
+      "transition": "installation -> activation",
+      "classification": "unobservable for installed base",
+      "evidence": "Optional opt-in extension_installed event for subset",
+      "gap": "Low participation and no full-base denominator or ID join"
+    },
+    {
+      "transition": "activation -> product usage",
+      "classification": "unobservable for installed base",
+      "evidence": "Optional opt-in events for consenting subset",
+      "gap": "Low participation; no representative usage series or Store join"
+    }
+  ],
+  "highest_value_opportunities": [
+    "Improve the existing article-to-Store handoff; measure source-page detail only from existing accessible reports when available.",
+    "Align existing high-impression one-chat guide result wording to observed one-chat queries; do not infer guaranteed ranking lift.",
+    "Use precise long-chat/local searchable TXT/Q&A capability language as an AI-readability hypothesis, not a measured share claim.",
+    "Obtain existing CWS Dashboard and Bing Webmaster reports when authorized/access is available; no new tracking system implied."
+  ],
+  "source_register": "source-register.md",
+  "exports_directory": "exports/",
+  "limitations": [
+    "GSC impressions rounded and filtered page rows partial.",
+    "GSC native export blocked by client on one attempt; not retried.",
+    "Store GA4 filtering warning.",
+    "No direct request logs or full-funnel identity join.",
+    "Adjacent AI answer research is small and not pooled."
+  ]
+}

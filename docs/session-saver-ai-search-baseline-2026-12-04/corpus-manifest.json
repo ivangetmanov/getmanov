@@ -1,0 +1,33 @@
+{
+  "benchmark": "R3 Session Saver Live AI Search Visibility Benchmark",
+  "registration_timestamp": "2026-12-04T19:53:13+01:00",
+  "registration_timezone": "Europe/Belgrade",
+  "corpus_status": "frozen_before_main_measurement_wave",
+  "frozen_files": {
+    "core-prompts.csv": {
+      "sha256": "323266a9d72ff26f5df9fff27ddf3c3f6cea52cce3ad43302e52300837325259",
+      "rows_excluding_header": 31
+    },
+    "holdout-prompts.csv": {
+      "sha256": "388767c4b9075b342a607297a893e70e6e7cdd4cda6e803f0e45d2547f078925",
+      "rows_excluding_header": 12
+    },
+    "branded-diagnostics.csv": {
+      "sha256": "a57c3a8d777c3d25d670f256c5d3fecdcbc3f846bfe61439b1e2b11dbf79750e",
+      "rows_excluding_header": 6
+    },
+    "source-register.csv": {
+      "sha256": "20125e45eec2f2dfdccca6ef36bbfb98fd57ae76d0e4a0e56b636a0e0bd35606",
+      "rows_excluding_header": 13
+    }
+  },
+  "prompt_counts": {
+    "core": 31,
+    "holdout": 12,
+    "branded_diagnostics": 6,
+    "total": 49
+  },
+  "holdout_policy": "Do not run during the initial baseline wave; reserve for a later unoptimized validation wave.",
+  "branded_policy": "Analyze separately. Exclude from every unbranded discovery denominator.",
+  "method_note": "Prompts are scenario instruments based on production search evidence, public forum posts, official product documentation, and current capability checks. Public forum posts are anecdotal and do not estimate demand prevalence."
+}

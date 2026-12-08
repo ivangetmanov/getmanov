@@ -1,0 +1,4 @@
+insight,date_or_period,metric,observed,expected_or_prior,source_note,cause_verified
+single_day_spike,2026-12-02,page_view_events,149,16,GA4 Analytics-generated anomaly insight,no
+browser_segment_spike,GA4 weekly insight period (exact bounds not shown),page_view events from Chrome browser,145,10,GA4 Analytics-generated anomaly insight,no
+geography_segment_spike,GA4 insight period (exact bounds not shown),page_view events from Serbia,135,0,GA4 Analytics-generated anomaly insight,no

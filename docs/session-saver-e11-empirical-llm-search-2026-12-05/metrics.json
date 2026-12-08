@@ -1,0 +1,38 @@
+{
+  "field_date": "2026-12-05",
+  "new_complete_responses": 10,
+  "new_responses_by_surface": {
+    "Google AI Mode": 8,
+    "Brave Search AI / Ask": 2
+  },
+  "new_unique_prompt_texts": 9,
+  "prompt_languages": [
+    "en",
+    "es",
+    "ru",
+    "pt-BR",
+    "de",
+    "ja"
+  ],
+  "non_english_google_runs": 5,
+  "answer_language_matches": {
+    "numerator": 5,
+    "denominator": 5
+  },
+  "raw_generated_queries_observed": {
+    "numerator": 0,
+    "denominator": 10
+  },
+  "direct_query_corpus_rows": 0,
+  "self_reported_query_rows": 0,
+  "inferred_concepts": 8,
+  "pages_opened_and_read_during_E11": 3,
+  "answer_capture_quality": "Normalized UI notes, not verbatim transcripts",
+  "interpretation": "Purposive experiment only; counts are not market query volume, stable AI ranking, or conversion estimates.",
+  "context_packages": [
+    "R2 2026-12-04",
+    "R3 2026-12-04",
+    "R4 2026-12-04",
+    "E1-E4"
+  ]
+}

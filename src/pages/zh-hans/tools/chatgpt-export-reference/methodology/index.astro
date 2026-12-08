@@ -1,0 +1,96 @@
+---
+import CategoryReferenceLayout from "../../../../../components/CategoryReferenceLayout.astro";
+import reference from "../../../../../data/session-saver-category-reference.zh-hans.json";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "ChatGPT 导出参考资料的整理方法",
+  description: "ChatGPT 导出知识中心所采用的来源政策、身份识别规则、证据标签和已知限制。",
+  inLanguage: "zh-Hans",
+  url: "https://getmanov.com/zh-hans/tools/chatgpt-export-reference/methodology/",
+};
+---
+
+<CategoryReferenceLayout
+  title="ChatGPT 导出参考资料的整理方法"
+  description="ChatGPT 导出知识中心所采用的来源政策、身份识别规则、证据标签和已知限制。"
+  canonical="/zh-hans/tools/chatgpt-export-reference/methodology/"
+  breadcrumbs={{ ariaLabel: "面包屑导航", tools: "工具", toolsHref: "/tools/", category: "ChatGPT 导出参考", categoryHref: "/zh-hans/tools/chatgpt-export-reference/" }}
+  structuredData={structuredData}
+>
+  <article class="reference-content">
+    <header>
+      <p class="ref-eyebrow">研究方法 · 更新日期：2026 年 12 月 5 日</p>
+      <h1>本类别参考资料如何编制</h1>
+      <p class="ref-lede">本页说明这些参考资料能够和不能够证明什么、如何确认产品身份，以及应如何补充新证据。</p>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/zh-hans/tools/chatgpt-export-reference/">知识中心</a>
+        <a class="ref-pill" href="/zh-hans/tools/chatgpt-export-reference/compare/">场景比较</a>
+      </div>
+    </header>
+
+    <aside class="ref-callout">
+      <h2>作者与范围</h2>
+      <p>{reference.disclosure}</p>
+      <p>{reference.evidenceBoundary}</p>
+    </aside>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">证据标签</p>
+      <h2>根据来源解读各项主张</h2>
+      <div class="ref-grid">
+        <article class="ref-card"><h3>官方文档</h3><p>OpenAI 帮助页面和当前 Chrome Web Store 商店页面支持对平台或商店页面所述内容的描述，但不能证明未提及的行为。</p></article>
+        <article class="ref-card"><h3>供应商自述</h3><p>产品页面、隐私政策或代码仓库 README 的内容会注明发布方，不会被表述为独立核实结果。</p></article>
+        <article class="ref-card"><h3>观察或测试</h3><p>实时 AI 搜索回答、受控的检索后测试、代码审查和测试夹具实验属于不同的证据类别，不能互相替代。</p></article>
+        <article class="ref-card"><h3>未知</h3><p>来源未说明某项功能或未执行相应测试时，页面会标记为“未知”或“尚未确定”，不会把文档缺口变成对产品的负面主张。</p></article>
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">身份识别</p>
+      <h2>依据产品身份识别，而不只看显示名称</h2>
+      <p>多个 Chrome Web Store 产品都叫 ChatGPT Exporter 或 AI Chat Exporter。每个档案都会记录发布者和准确的 Store ID。名称相似的搜索结果、镜像或来源卡片，若未能匹配身份，则保持未确认状态。</p>
+      <p>R3 小规模实时 AI 搜索样本中出现的名称属于发现观察。名称出现本身不能证明市场份额、可靠性、安全性或用户欢迎程度。</p>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">实验边界</p>
+      <h2>文档记载的适配情况不等于实时对比性能</h2>
+      <div class="ref-table-wrap">
+        <table>
+          <thead><tr><th>证据类别</th><th>可用于了解什么</th><th>不能据此确定什么</th></tr></thead>
+          <tbody>
+            <tr><td>R3 AI 搜索可见度基准</td><td>在小规模探索性提示词样本中出现了哪些产品和来源域名。</td><td>整个市场的发现或推荐率、受欢迎程度或稳定排名。</td></tr>
+            <tr><td>R5 受控的检索后测试</td><td>在受控检索实验中，明确的场景要求如何与有文档记录的产品事实相匹配。</td><td>当前实时扩展可靠性、对比输出完整度或安全性。</td></tr>
+            <tr><td>R6 产品基准记录</td><td>针对 Session Saver 记录的测试夹具观察结果和测试边界。</td><td>扩展之间的同场性能比较。2.67 的合成测试夹具结果不能保证真实用户场景；夹具计数也未解决此前对隐藏标签页的疑虑。</td></tr>
+            <tr><td>公开产品文档</td><td>当前公开声明的范围、格式、套餐信息、隐私披露和兼容性说明。</td><td>软件是否会在每个账户、浏览器或对话中都完全按说明运行。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">隐私解读</p>
+      <h2>数据处理类别不是网络追踪记录</h2>
+      <p>Chrome Web Store 数据披露和供应商隐私声明会分开记录。商店类别说明扩展可能处理哪些数据，但不能证明内容会离开浏览器。供应商声称本地处理，不等于经过独立的源代码或网络审计。如果同一商店页面说明某种格式需要经过服务器处理，比较资料会单独指出这项操作。</p>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">时效性</p>
+      <h2>依赖版本或价格前，请确认当前条件</h2>
+      <p>商店版本、浏览器兼容性、价格、免费额度、支持的平台和隐私披露都可能变化。每条来源记录都有最近核查日期。每个实体页面都链接了主要来源，读者可以自行确认当前详情。</p>
+      <p>新的受控测试应记录准确的工具版本、浏览器、操作系统、样本对话、预期标记、输出文件和失败案例。创作者自行进行的结果应明确区别于独立评估和供应商陈述。</p>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">来源</p>
+      <h2>精选主要参考资料</h2>
+      <ul class="ref-source-list">
+        {reference.sources.filter((source) => source.kind.includes("OpenAI") || source.kind.includes("官方商店页面")).map((source) => (
+          <li><a href={source.url} rel="noreferrer">{source.title}</a><span class="ref-meta"> · 核查日期：{source.checkedAt}</span></li>
+        ))}
+      </ul>
+    </section>
+  </article>
+</CategoryReferenceLayout>

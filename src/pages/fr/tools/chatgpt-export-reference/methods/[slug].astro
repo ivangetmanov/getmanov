@@ -1,0 +1,88 @@
+---
+import CategoryReferenceLayout from "../../../../../components/CategoryReferenceLayout.astro";
+import reference from "../../../../../data/session-saver-category-reference.fr.json";
+
+export function getStaticPaths() {
+  return reference.profiles
+    .filter((profile) => profile.type === "method")
+    .map((profile) => ({ params: { slug: profile.slug }, props: { profile } }));
+}
+
+const { profile } = Astro.props;
+const sources = profile.sourceIds.map((id) => reference.sources.find((source) => source.id === id)).filter(Boolean);
+const canonical = "/fr/tools/chatgpt-export-reference/methods/" + profile.slug + "/";
+const pageUrl = "https://getmanov.com/fr/tools/chatgpt-export-reference/methods/" + profile.slug + "/";
+const structuredData = { "@context": "https://schema.org", "@type": "WebPage", name: profile.title + " · Fiche méthode", description: profile.overview, url: pageUrl, inLanguage: "fr" };
+
+---
+
+<CategoryReferenceLayout structuredData={structuredData} breadcrumbs={{ tools: "Outils", category: "Référence sur l’exportation ChatGPT", ariaLabel: "Référence sur l’exportation ChatGPT", toolsHref: "/tools/", categoryHref: "/fr/tools/chatgpt-export-reference/" }} title={profile.title + " Référence | ChatGPT Centre de connaissances sur l'exportation"} description={profile.overview} canonical={canonical}>
+  <article class="reference-content">
+    <header>
+      <p class="ref-eyebrow">Référence de la méthode · vérifié 5 Décembre 2026</p>
+      <h1>{profile.title}</h1>
+      <p class="ref-lede">{profile.subtitle}</p>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/fr/tools/chatgpt-export-reference/">Centre de connaissances</a>
+        <a class="ref-pill" href="/fr/tools/chatgpt-export-reference/compare/">Comparer les méthodes</a>
+        <span class="ref-pill">Propriétaire de la méthode:{profile.publisher}</span>
+      </div>
+    </header>
+
+    <aside class="ref-callout">
+      <h2>Identité et éléments de preuve</h2>
+      <p>{profile.identity}</p>
+      <p>{reference.disclosure}</p>
+    </aside>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Qu'est-ce que c'est</p>
+      <h2>Portée et utilisation prévue</h2>
+      <p>{profile.overview}</p>
+      <h3>Il vaut la peine d'enquêter sur les</h3>
+      <ul class="ref-list">{profile.fit.map((item) => <li>{item}</li>)}</ul>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Faits établis</p>
+      <h2>Ce que disent les sources actuelles</h2>
+      <div class="ref-facts">
+        {profile.facts.map((fact) => (
+          <article class="ref-fact">
+            <span class="ref-evidence">{fact.evidence}</span>
+            <h3>{fact.label}</h3>
+            <p>{fact.value}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Limites connues</p>
+      <h2>Ce que cette preuve ne permet pas d'établir</h2>
+      <ul class="ref-list">{profile.limits.map((item) => <li>{item}</li>)}</ul>
+      <div class="ref-callout"><p>{profile.sourceNote}</p></div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Sources primaires</p>
+      <h2>Registre des sources</h2>
+      <ul class="ref-source-list">
+        {sources.map((source) => (
+          <li><a href={source.url} rel="noreferrer">{source.title}</a><span class="ref-meta"> · {source.kind} · checked {source.checkedAt}</span></li>
+        ))}
+      </ul>
+      <p class="ref-meta">Les détails sur l'admissibilité et le déroulement du travail peuvent changer.</p>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Références de catégorie connexe</p>
+      <h2>Comparer cette méthode avec les options de chat actuel</h2>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/fr/tools/chatgpt-export-reference/compare/">Comparaison des scénarios</a>
+        <a class="ref-pill" href="/fr/notes/chatgpt-data-export-vs-single-chat-export/">Exporter un compte vs un chat</a>
+        <a class="ref-pill" href="/fr/notes/chatgpt-export-formats-txt-markdown-pdf-json/">Guide de présentation</a>
+      </div>
+    </section>
+  </article>
+</CategoryReferenceLayout>

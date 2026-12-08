@@ -5,7 +5,7 @@ description: "Compare TXT, Markdown, PDF, and JSON for ChatGPT export. Learn whi
 canonical: "/notes/chatgpt-export-formats-txt-markdown-pdf-json/"
 heroImage: "/images/notes/chatgpt-export-formats-txt-markdown-pdf-json/chatgpt-export-formats-txt-markdown-pdf-json.webp"
 datePublished: "2026-06-13"
-dateModified: "2026-06-13"
+dateModified: "2026-12-05"
 faq:
   - question: "What is the best format for exporting ChatGPT conversations?"
     answer: "The best format depends on what you want to do after export. TXT is best for simple reusable notes, Markdown is best for structured notes and documentation, PDF is best for reading and sharing, and JSON is best for automation."
@@ -16,7 +16,7 @@ faq:
   - question: "Is PDF good for saving ChatGPT conversations?"
     answer: "PDF is good for reading, sharing, printing, and preserving layout. It is less useful when you want to edit, search deeply, restructure, or reuse the conversation later."
   - question: "Is JSON useful for ChatGPT export?"
-    answer: "JSON is useful for developers, automation, structured data, and migration workflows. It is not ideal for normal reading or manual note-taking."
+    answer: "JSON is useful for developers, automation, and structured data. OpenAI's account-transfer workflow can use exported JSON as a reference in a new personal account, but it does not fully migrate the original chats. JSON is not ideal for normal reading or manual note-taking."
   - question: "Which format is best for Q&A notes?"
     answer: "TXT and Markdown are usually best for Q&A notes because they keep prompts and answers readable, searchable, editable, and easy to move into a notes app or knowledge base."
   - question: "Can ChatGPT Session Saver export PDF or JSON?"
@@ -368,6 +368,8 @@ If you want to read and reuse a ChatGPT conversation manually, TXT or Markdown i
 
 If you want to process the conversation programmatically, JSON is better.
 
+JSON can also be used in OpenAI's documented account-transfer workflow, but the result is a reference in a new chat rather than a restoration of the original conversation list, sidebar, settings, memory, files, subscriptions, or workspace. See the [account-export comparison](/notes/chatgpt-data-export-vs-single-chat-export/) for the full transfer limits and current official instructions.
+
 <figure class="article-visual">
   <img src="/images/notes/chatgpt-export-formats-txt-markdown-pdf-json/pdf-vs-json-chatgpt-export.webp" alt="Comparison of PDF and JSON for ChatGPT export, showing PDF for reading and JSON for automation" width="1600" height="900" loading="lazy" />
   <figcaption>PDF is best for reading and sharing. JSON is best for automation and structured data workflows.</figcaption>
@@ -674,7 +676,7 @@ PDF is good for reading, sharing, printing, and preserving layout. It is less us
 
 ### Is JSON useful for ChatGPT export?
 
-JSON is useful for developers, automation, structured data, and migration workflows. It is not ideal for normal reading or manual note-taking.
+JSON is useful for developers, automation, and structured data. OpenAI's account-transfer workflow can use exported JSON as a reference in a new personal account, but it does not fully migrate the original chats. JSON is not ideal for normal reading or manual note-taking.
 
 ### Which format is best for Q&A notes?
 

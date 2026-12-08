@@ -1,0 +1,7 @@
+channel,current_sessions,previous_sessions,period_start,period_end,comparison_start,comparison_end,source_note
+Direct,61,47,2026-11-05,2026-12-02,2026-10-08,2026-11-04,Store-specific GA4; filtering warning present
+Organic Search,26,34,2026-11-05,2026-12-02,2026-10-08,2026-11-04,Store-specific GA4; filtering warning present
+Unassigned,6,8,2026-11-05,2026-12-02,2026-10-08,2026-11-04,Store-specific GA4; filtering warning present
+AI Assistant,2,0,2026-11-05,2026-12-02,2026-10-08,2026-11-04,Both current sessions attributed to chatgpt.com
+Organic Social,1,0,2026-11-05,2026-12-02,2026-10-08,2026-11-04,Store-specific GA4; filtering warning present
+Referral,0,1,2026-11-05,2026-12-02,2026-10-08,2026-11-04,Store-specific GA4; filtering warning present

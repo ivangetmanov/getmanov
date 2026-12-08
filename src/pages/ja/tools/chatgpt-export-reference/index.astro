@@ -1,0 +1,200 @@
+---
+import CategoryReferenceLayout from "../../../../components/CategoryReferenceLayout.astro";
+import reference from "../../../../data/session-saver-category-reference.ja.json";
+
+const products = reference.profiles.filter((profile) => profile.type === "product");
+const methods = reference.profiles.filter((profile) => profile.type === "method");
+const sourceById = new Map(reference.sources.map((source) => [source.id, source]));
+const routeFor = (profile) => "/ja/tools/chatgpt-export-reference/" + (profile.type === "product" ? "products/" : "methods/") + profile.slug + "/";
+const pageTitle = "ChatGPTエクスポートの参考資料: ツール、標準機能、選び方";
+const pageDescription = "ChatGPTのエクスポート方法について、出典に基づき、対象範囲、形式、プライバシーの説明、既知の制限をまとめます。";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: pageTitle,
+  description: pageDescription,
+  inLanguage: "ja",
+  url: "https://getmanov.com/ja/tools/chatgpt-export-reference/",
+};
+---
+
+<CategoryReferenceLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonical="/ja/tools/chatgpt-export-reference/"
+  breadcrumbs={{ ariaLabel: "パンくずリスト", tools: "ツール", toolsHref: "/tools/", category: "ChatGPTエクスポートの参考資料", categoryHref: "/ja/tools/chatgpt-export-reference/" }}
+  structuredData={structuredData}
+>
+  <div class="reference-content">
+    <header>
+      <p class="ref-eyebrow">ChatGPTエクスポート方法のガイド · 2026年12月5日確認</p>
+      <h1>目的に合ったChatGPTエクスポート方法を選ぶ</h1>
+      <p class="ref-lede">
+        ChatGPT標準のエクスポート、ブラウザーツール、自動アーカイブ、リポジトリを使う方法を整理した参考資料です。ワークフローを選ぶ前に、対象範囲と記載された制限を比べてください。
+      </p>
+      <div class="ref-pills">
+        <a class="ref-pill" href="#choose">用途から選ぶ</a>
+        <a class="ref-pill" href="#products">製品リファレンス</a>
+        <a class="ref-pill" href="#methods">標準機能と技術的な方法</a>
+        <a class="ref-pill" href="/ja/tools/chatgpt-export-reference/compare/">比較表</a>
+        <a class="ref-pill" href="/ja/tools/chatgpt-export-reference/methodology/">調査方法</a>
+      </div>
+    </header>
+
+    <aside class="ref-callout">
+      <h2>この資料の読み方</h2>
+      <p>{reference.disclosure}</p>
+      <p>{reference.evidenceBoundary}</p>
+      <p class="ref-meta">調査範囲: 機能の説明は以下のリンク先情報に基づきます。比較上の信頼性、安全性、完全性を証明するものではありません。</p>
+    </aside>
+
+    <section class="ref-section" id="choose">
+      <p class="ref-eyebrow">用途から選ぶ</p>
+      <h2>何を保存したいですか？</h2>
+      <div class="ref-grid">
+        <article class="ref-card">
+          <h3>現在開いている会話1つ</h3>
+          <p>出力形式、メッセージ選択、古い内容を取得する方法の説明をもとに、現在のチャット向けエクスポーターを比べてください。</p>
+          <a href="/ja/tools/chatgpt-export-reference/compare/">単一チャットの選択肢を比較</a>
+          <p class="ref-meta"><a href="/ja/notes/export-single-chatgpt-conversation/">会話1つをエクスポートする手順</a></p>
+        </article>
+        <article class="ref-card">
+          <h3>エクスポート対象となるアカウントデータ全体</h3>
+          <p>OpenAI標準のエクスポートでは、アカウント単位のZIPを取得できます。非同期処理であり、会話1つの選択や削除済みチャットの復元に使うツールではありません。</p>
+          <a href="/ja/tools/chatgpt-export-reference/methods/openai-account-data-export/">OpenAIアカウントエクスポートのリファレンス</a>
+        </article>
+        <article class="ref-card">
+          <h3>選択したメッセージだけ</h3>
+          <p>一部の掲載情報では、メッセージや範囲を選ぶ機能が説明されています。製品名が重複するため、正確な発行元とStore IDを確認してください。</p>
+          <a href="/ja/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/">MicroToolsHQのリファレンス</a>
+        </article>
+        <article class="ref-card">
+          <h3>複数のAIサービスを継続的にアーカイブ</h3>
+          <p>Carryは複数のサービスをMarkdownで自動アーカイブすると説明しています。記載されたワークフローは一度限りのエクスポートとは異なります。</p>
+          <a href="/ja/tools/chatgpt-export-reference/products/carry/">Carryのリファレンス</a>
+        </article>
+        <article class="ref-card">
+          <h3>ChatGPT Projectsやアカウント全体に及ぶデータ</h3>
+          <p>Tailsgateの掲載情報は、チャット、Project、アカウントの各ワークフローを説明しています。ベンダーが示す機能であり、完全性テストの結果ではありません。</p>
+          <a href="/ja/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/">Tailsgateのリファレンス</a>
+        </article>
+        <article class="ref-card">
+          <h3>オープンソースの一括エクスポート</h3>
+          <p>リポジトリを使う方法では実装を詳しく確認できますが、変更される可能性があるWebエンドポイントやログイン済みセッションに依存することがあります。</p>
+          <a href="/ja/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/">一括エクスポートのリファレンス</a>
+        </article>
+        <article class="ref-card">
+          <h3>Temporary Chat（一時チャット）を保存する</h3>
+          <p>セッションを終える前に、現在のワークフローを確認してください。このカテゴリ資料は、Temporary Chatや消えた会話を後から復元できるとは想定していません。</p>
+          <a href="/ja/notes/save-export-chatgpt-temporary-chat/">Temporary Chatの手順</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="ref-section" id="products">
+      <p class="ref-eyebrow">製品別の参考情報</p>
+      <h2>個別ページを作成できるだけの出典情報がある製品</h2>
+      <p>各ページでは、まず製品の識別情報を確認し、ベンダーが説明する対象範囲、選択機能、形式、プライバシー表記、未解決の点を扱います。</p>
+      <div class="ref-grid">
+        {products.map((profile) => (
+          <article class="ref-card">
+            <p class="ref-meta">{profile.publisher} · Store ID {profile.storeId}</p>
+            <h3><a href={routeFor(profile)}>{profile.title}</a></h3>
+            <p>{profile.subtitle}</p>
+            <p>{profile.overview}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="ref-section" id="methods">
+      <p class="ref-eyebrow">標準機能と技術的な方法</p>
+      <h2>標準エクスポートとリポジトリベースの選択肢</h2>
+      <div class="ref-grid">
+        {methods.map((profile) => (
+          <article class="ref-card">
+            <p class="ref-meta">{profile.publisher} · 方法リファレンス</p>
+            <h3><a href={routeFor(profile)}>{profile.title}</a></h3>
+            <p>{profile.subtitle}</p>
+            <p>{profile.overview}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">標準機能とブラウザーワークフロー</p>
+      <h2>個別の製品ページがなくても使える方法</h2>
+      <div class="ref-grid">
+        <article class="ref-card">
+          <h3>会話の共有リンク</h3>
+          <p>OpenAIの共有機能では閲覧用リンクを作成できます。個人アカウントのリンクは、リンクを持つ人なら誰でも閲覧できる場合があります。ワークスペースのリンクには別のアクセス規則が適用されます。ローカルファイルのエクスポートではありません。</p>
+          <p><a href="/ja/notes/chatgpt-shared-links-vs-local-export/">共有リンクの説明を読む</a></p>
+          <p class="ref-meta"><a href="https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt" rel="noreferrer">OpenAIの共有に関する説明</a></p>
+        </article>
+        <article class="ref-card">
+          <h3>ブラウザー印刷と手動コピー</h3>
+          <p>短い抜粋や印刷用ページには適しています。長い会話や動的に表示されるチャットでは、内容がすべて含まれるか個別に確認してください。</p>
+          <p><a href="/ja/notes/save-chatgpt-conversation-as-pdf/">PDFとして印刷する手順</a> · <a href="/ja/notes/why-copy-paste-fails-long-chatgpt-conversations/">コピーとクリップボードの問題を解決する</a></p>
+        </article>
+        <article class="ref-card">
+          <h3>アーカイブと削除は別の操作</h3>
+          <p>OpenAIの説明によると、アーカイブしたチャットは保存され、検索できます。削除は取り消せない操作で、ChatGPTやサポートを通じても復元できません。</p>
+          <p class="ref-meta"><a href="https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt" rel="noreferrer">OpenAIの削除とアーカイブの説明</a></p>
+        </article>
+        <article class="ref-card">
+          <h3>参考資料として別アカウントへ移す</h3>
+          <p>OpenAIは、conversations.jsonを別の個人アカウントの新しい会話にアップロードする方法を説明しています。既存のサイドバーを再構成したり、アカウントを統合したり、サブスクリプションや設定を移したりするものではありません。</p>
+          <p class="ref-meta"><a href="https://help.openai.com/en/articles/9106926-transfer-exported-conversations-between-chatgpt-accounts" rel="noreferrer">OpenAIのアカウント移行手順</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">その他の確認済みツール</p>
+      <h2>名前が確認できたその他のツールと隣接する選択肢</h2>
+      <p>有用な識別情報や発見メモはありますが、確認した証拠だけでは独立した詳細プロフィールを作るのに十分ではありません。</p>
+      <div class="ref-grid">
+        {reference.directory.map((item) => (
+          <article class="ref-card">
+            <h3>{item.href ? <a href={item.href} rel="noreferrer">{item.name}</a> : item.name}</h3>
+            <p>{item.summary}</p>
+            <p class="ref-meta">{item.identity}</p>
+            {item.sourceIds.length > 0 && (
+              <p class="ref-meta">出典: {item.sourceIds.map((id) => sourceById.get(id)?.title).filter(Boolean).join(" · ")}</p>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">実用ガイド</p>
+      <h2>次の段階に必要な手順を読む</h2>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/ja/notes/chatgpt-data-export-vs-single-chat-export/">アカウントと会話1つのエクスポートを比較</a>
+        <a class="ref-pill" href="/ja/notes/chatgpt-export-formats-txt-markdown-pdf-json/">TXT、Markdown、PDF、JSONの形式</a>
+        <a class="ref-pill" href="/ja/notes/chatgpt-shared-links-vs-local-export/">共有リンクとローカルエクスポートを比較</a>
+        <a class="ref-pill" href="/ja/notes/is-chatgpt-export-extension-safe/">拡張機能のプライバシーと安全性</a>
+        <a class="ref-pill" href="/ja/notes/export-long-chatgpt-chats/">長いチャットのエクスポート</a>
+        <a class="ref-pill" href="/ja/tools/session-saver/">ChatGPT Session Saver 製品情報</a>
+      </div>
+      <p class="ref-meta">既存の記事では実用的な手順を説明します。このディレクトリでは、エンティティ別の参考資料、情報源の履歴、証拠の限界を追加しています。</p>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">更新と情報源の記録</p>
+      <h2>情報源とメンテナンス</h2>
+      <p>ストア掲載とベンダーページは{reference.checkedAt}前後に確認しました。バージョン、価格、利用条件は変わる可能性があるため、現在の制限を前提にする前にリンク先の一次情報を確認してください。</p>
+      <ul class="ref-source-list">
+        {reference.sources.map((source) => (
+          <li>
+            <a href={source.url} rel="noreferrer">{source.title}</a>
+            <span class="ref-meta"> · {source.kind} · 確認日 {source.checkedAt}</span>
+          </li>
+        ))}
+      </ul>
+      <p><a href="/ja/tools/chatgpt-export-reference/methodology/">情報源と証拠の方法を読む</a></p>
+    </section>
+  </div>
+</CategoryReferenceLayout>

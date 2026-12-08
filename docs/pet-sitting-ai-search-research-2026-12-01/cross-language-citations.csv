@@ -1,0 +1,7 @@
+﻿query_language,n_runs,runs_with_site_citation,cross_language_site_citations,cross_language_citation_incidence,page_language_and_notes
+en,3,3,0,0/3,English cats and home-visits pages cited; same-language route
+ru,4,0,0,0/4,No GetManov source observed in cat-boarding or home-visit prompts
+sr,3,2,0,0/3,SR cats page cited in both cat-boarding runs; no citation in dog home-visit run
+hu,3,0,0,0/3,No GetManov source observed; HU production route currently HTTP 404
+uk,2,2,2,2/2,RU main page cited for UK prompt; UK route currently HTTP 404
+de,2,1,1,1/2,EN cats page cited in one DE run; DE route currently HTTP 404

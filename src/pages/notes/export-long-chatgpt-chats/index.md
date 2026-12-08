@@ -5,7 +5,7 @@ description: "Save a long or full ChatGPT conversation with local TXT export, PD
 canonical: "/notes/export-long-chatgpt-chats/"
 heroImage: "/images/notes/export-long-chatgpt-chats/hero-chat-to-qa-txt.webp"
 datePublished: "2026-06-10"
-dateModified: "2026-08-28"
+dateModified: "2026-12-05"
 faq:
   - question: "Can I export a single ChatGPT conversation?"
     answer: "Yes. You can save a single conversation manually, share it as a link, print it as PDF, or use a browser-based exporter to save the active chat as a file."
@@ -57,7 +57,11 @@ If you have a long ChatGPT conversation open right now, save it before you lose 
 1. Keep the active chat open until the copy is complete.
 2. Choose local TXT for searching and reuse, PDF for layout, Shared Link for viewing, or Data Export for your account archive.
 3. Use [ChatGPT Session Saver](/tools/session-saver/) to save one active long conversation as structured local TXT/Q&A notes.
-4. Confirm that the earliest prompt and latest answer are present before closing the chat.
+4. Confirm recognizable question-answer pairs near the beginning, middle, and end before closing the chat.
+
+For a long thread, check more than the total pair count. Search the exported file for one distinctive exchange from each of those three points, then verify the exchanges remain in source order and each question stays with its answer. A count can look plausible even when a middle segment is missing.
+
+One historical Session Saver v2.66 background-tab QA run returned 20 pairs even though a comparison with the source conversation found four intervening pairs missing. The v2.67 source-fixture suite included background-tab timing cases, but the December research found no new live long-chat run to show that background capture is complete in the current ChatGPT interface. This is one historical test result, not evidence that every export has the same cause or that the issue persists in every current run.
 
 <blockquote>
   <p><strong>Save the current conversation as local notes:</strong></p>

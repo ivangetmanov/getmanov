@@ -1,0 +1,133 @@
+locale,english_url,localized_url,resource_type
+de,/notes/chatgpt-data-export-vs-single-chat-export/,/de/notes/chatgpt-data-export-vs-single-chat-export/,article
+de,/notes/chatgpt-export-formats-txt-markdown-pdf-json/,/de/notes/chatgpt-export-formats-txt-markdown-pdf-json/,article
+de,/notes/chatgpt-export-glossary/,/de/notes/chatgpt-export-glossary/,article
+de,/notes/chatgpt-shared-links-vs-local-export/,/de/notes/chatgpt-shared-links-vs-local-export/,article
+de,/notes/chatgpt-thread-to-qa-notes/,/de/notes/chatgpt-thread-to-qa-notes/,article
+de,/notes/copy-entire-chatgpt-conversation/,/de/notes/copy-entire-chatgpt-conversation/,article
+de,/notes/developers-save-chatgpt-debugging-conversations/,/de/notes/developers-save-chatgpt-debugging-conversations/,article
+de,/notes/download-full-chatgpt-conversation/,/de/notes/download-full-chatgpt-conversation/,article
+de,/notes/export-chatgpt-chats-as-txt/,/de/notes/export-chatgpt-chats-as-txt/,article
+de,/notes/export-chatgpt-question-answer-pairs/,/de/notes/export-chatgpt-question-answer-pairs/,article
+de,/notes/export-long-chatgpt-chats/,/de/notes/export-long-chatgpt-chats/,article
+de,/notes/export-single-chatgpt-conversation/,/de/notes/export-single-chatgpt-conversation/,article
+de,/notes/find-chatgpt-conversation-in-data-export/,/de/notes/find-chatgpt-conversation-in-data-export/,article
+de,/notes/find-missing-chatgpt-conversation/,/de/notes/find-missing-chatgpt-conversation/,article
+de,/notes/how-browser-extensions-read-active-chatgpt-page/,/de/notes/how-browser-extensions-read-active-chatgpt-page/,article
+de,/notes/is-chatgpt-export-extension-safe/,/de/notes/is-chatgpt-export-extension-safe/,article
+de,/notes/researchers-save-chatgpt-conversations-structured-notes/,/de/notes/researchers-save-chatgpt-conversations-structured-notes/,article
+de,/notes/save-chatgpt-conversation-as-pdf/,/de/notes/save-chatgpt-conversation-as-pdf/,article
+de,/notes/save-export-chatgpt-temporary-chat/,/de/notes/save-export-chatgpt-temporary-chat/,article
+de,/notes/save-long-chatgpt-conversation-without-scrolling/,/de/notes/save-long-chatgpt-conversation-without-scrolling/,article
+de,/notes/students-turn-chatgpt-chats-into-study-notes/,/de/notes/students-turn-chatgpt-chats-into-study-notes/,article
+de,/notes/why-chatgpt-export-extensions-break-interface-updates/,/de/notes/why-chatgpt-export-extensions-break-interface-updates/,article
+de,/notes/why-copy-paste-fails-long-chatgpt-conversations/,/de/notes/why-copy-paste-fails-long-chatgpt-conversations/,article
+de,/notes/why-long-chatgpt-chats-are-hard-to-reuse-later/,/de/notes/why-long-chatgpt-chats-are-hard-to-reuse-later/,article
+de,/notes/writers-archive-chatgpt-brainstorming-sessions/,/de/notes/writers-archive-chatgpt-brainstorming-sessions/,article
+de,/tools/session-saver/,/de/tools/session-saver/,product landing
+de,/tools/chatgpt-export-reference/,/de/tools/chatgpt-export-reference/,overview
+de,/tools/chatgpt-export-reference/compare/,/de/tools/chatgpt-export-reference/compare/,comparison
+de,/tools/chatgpt-export-reference/methodology/,/de/tools/chatgpt-export-reference/methodology/,methodology
+de,/tools/chatgpt-export-reference/products/ai-toolbox/,/de/tools/chatgpt-export-reference/products/ai-toolbox/,product profile
+de,/tools/chatgpt-export-reference/products/carry/,/de/tools/chatgpt-export-reference/products/carry/,product profile
+de,/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/,/de/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/,product profile
+de,/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/,/de/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/,product profile
+de,/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-extensions/,/de/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-extensions/,product profile
+de,/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-exporter-com/,/de/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-exporter-com/,product profile
+de,/tools/chatgpt-export-reference/products/exportgpt/,/de/tools/chatgpt-export-reference/products/exportgpt/,product profile
+de,/tools/chatgpt-export-reference/products/chatgpt-exporter-full-history-projects/,/de/tools/chatgpt-export-reference/products/chatgpt-exporter-full-history-projects/,product profile
+de,/tools/chatgpt-export-reference/products/ai-chat-exporter-neo-cortex/,/de/tools/chatgpt-export-reference/products/ai-chat-exporter-neo-cortex/,product profile
+de,/tools/chatgpt-export-reference/products/ai-chat-exporter-ai-exporter-github/,/de/tools/chatgpt-export-reference/products/ai-chat-exporter-ai-exporter-github/,product profile
+de,/tools/chatgpt-export-reference/products/ai-exporter-saveai/,/de/tools/chatgpt-export-reference/products/ai-exporter-saveai/,product profile
+de,/tools/chatgpt-export-reference/products/chatexports-local-converter/,/de/tools/chatgpt-export-reference/products/chatexports-local-converter/,product profile
+de,/tools/chatgpt-export-reference/products/chatgpt-exporter-pionxzh/,/de/tools/chatgpt-export-reference/products/chatgpt-exporter-pionxzh/,product profile
+de,/tools/chatgpt-export-reference/methods/openai-account-data-export/,/de/tools/chatgpt-export-reference/methods/openai-account-data-export/,method profile
+de,/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/,/de/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/,method profile
+fr,/notes/chatgpt-data-export-vs-single-chat-export/,/fr/notes/chatgpt-data-export-vs-single-chat-export/,article
+fr,/notes/chatgpt-export-formats-txt-markdown-pdf-json/,/fr/notes/chatgpt-export-formats-txt-markdown-pdf-json/,article
+fr,/notes/chatgpt-export-glossary/,/fr/notes/chatgpt-export-glossary/,article
+fr,/notes/chatgpt-shared-links-vs-local-export/,/fr/notes/chatgpt-shared-links-vs-local-export/,article
+fr,/notes/chatgpt-thread-to-qa-notes/,/fr/notes/chatgpt-thread-to-qa-notes/,article
+fr,/notes/copy-entire-chatgpt-conversation/,/fr/notes/copy-entire-chatgpt-conversation/,article
+fr,/notes/developers-save-chatgpt-debugging-conversations/,/fr/notes/developers-save-chatgpt-debugging-conversations/,article
+fr,/notes/download-full-chatgpt-conversation/,/fr/notes/download-full-chatgpt-conversation/,article
+fr,/notes/export-chatgpt-chats-as-txt/,/fr/notes/export-chatgpt-chats-as-txt/,article
+fr,/notes/export-chatgpt-question-answer-pairs/,/fr/notes/export-chatgpt-question-answer-pairs/,article
+fr,/notes/export-long-chatgpt-chats/,/fr/notes/export-long-chatgpt-chats/,article
+fr,/notes/export-single-chatgpt-conversation/,/fr/notes/export-single-chatgpt-conversation/,article
+fr,/notes/find-chatgpt-conversation-in-data-export/,/fr/notes/find-chatgpt-conversation-in-data-export/,article
+fr,/notes/find-missing-chatgpt-conversation/,/fr/notes/find-missing-chatgpt-conversation/,article
+fr,/notes/how-browser-extensions-read-active-chatgpt-page/,/fr/notes/how-browser-extensions-read-active-chatgpt-page/,article
+fr,/notes/is-chatgpt-export-extension-safe/,/fr/notes/is-chatgpt-export-extension-safe/,article
+fr,/notes/researchers-save-chatgpt-conversations-structured-notes/,/fr/notes/researchers-save-chatgpt-conversations-structured-notes/,article
+fr,/notes/save-chatgpt-conversation-as-pdf/,/fr/notes/save-chatgpt-conversation-as-pdf/,article
+fr,/notes/save-export-chatgpt-temporary-chat/,/fr/notes/save-export-chatgpt-temporary-chat/,article
+fr,/notes/save-long-chatgpt-conversation-without-scrolling/,/fr/notes/save-long-chatgpt-conversation-without-scrolling/,article
+fr,/notes/students-turn-chatgpt-chats-into-study-notes/,/fr/notes/students-turn-chatgpt-chats-into-study-notes/,article
+fr,/notes/why-chatgpt-export-extensions-break-interface-updates/,/fr/notes/why-chatgpt-export-extensions-break-interface-updates/,article
+fr,/notes/why-copy-paste-fails-long-chatgpt-conversations/,/fr/notes/why-copy-paste-fails-long-chatgpt-conversations/,article
+fr,/notes/why-long-chatgpt-chats-are-hard-to-reuse-later/,/fr/notes/why-long-chatgpt-chats-are-hard-to-reuse-later/,article
+fr,/notes/writers-archive-chatgpt-brainstorming-sessions/,/fr/notes/writers-archive-chatgpt-brainstorming-sessions/,article
+fr,/tools/session-saver/,/fr/tools/session-saver/,product landing
+fr,/tools/chatgpt-export-reference/,/fr/tools/chatgpt-export-reference/,overview
+fr,/tools/chatgpt-export-reference/compare/,/fr/tools/chatgpt-export-reference/compare/,comparison
+fr,/tools/chatgpt-export-reference/methodology/,/fr/tools/chatgpt-export-reference/methodology/,methodology
+fr,/tools/chatgpt-export-reference/products/ai-toolbox/,/fr/tools/chatgpt-export-reference/products/ai-toolbox/,product profile
+fr,/tools/chatgpt-export-reference/products/carry/,/fr/tools/chatgpt-export-reference/products/carry/,product profile
+fr,/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/,/fr/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/,product profile
+fr,/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/,/fr/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/,product profile
+fr,/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-extensions/,/fr/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-extensions/,product profile
+fr,/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-exporter-com/,/fr/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-exporter-com/,product profile
+fr,/tools/chatgpt-export-reference/products/exportgpt/,/fr/tools/chatgpt-export-reference/products/exportgpt/,product profile
+fr,/tools/chatgpt-export-reference/products/chatgpt-exporter-full-history-projects/,/fr/tools/chatgpt-export-reference/products/chatgpt-exporter-full-history-projects/,product profile
+fr,/tools/chatgpt-export-reference/products/ai-chat-exporter-neo-cortex/,/fr/tools/chatgpt-export-reference/products/ai-chat-exporter-neo-cortex/,product profile
+fr,/tools/chatgpt-export-reference/products/ai-chat-exporter-ai-exporter-github/,/fr/tools/chatgpt-export-reference/products/ai-chat-exporter-ai-exporter-github/,product profile
+fr,/tools/chatgpt-export-reference/products/ai-exporter-saveai/,/fr/tools/chatgpt-export-reference/products/ai-exporter-saveai/,product profile
+fr,/tools/chatgpt-export-reference/products/chatexports-local-converter/,/fr/tools/chatgpt-export-reference/products/chatexports-local-converter/,product profile
+fr,/tools/chatgpt-export-reference/products/chatgpt-exporter-pionxzh/,/fr/tools/chatgpt-export-reference/products/chatgpt-exporter-pionxzh/,product profile
+fr,/tools/chatgpt-export-reference/methods/openai-account-data-export/,/fr/tools/chatgpt-export-reference/methods/openai-account-data-export/,method profile
+fr,/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/,/fr/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/,method profile
+it,/notes/chatgpt-data-export-vs-single-chat-export/,/it/notes/chatgpt-data-export-vs-single-chat-export/,article
+it,/notes/chatgpt-export-formats-txt-markdown-pdf-json/,/it/notes/chatgpt-export-formats-txt-markdown-pdf-json/,article
+it,/notes/chatgpt-export-glossary/,/it/notes/chatgpt-export-glossary/,article
+it,/notes/chatgpt-shared-links-vs-local-export/,/it/notes/chatgpt-shared-links-vs-local-export/,article
+it,/notes/chatgpt-thread-to-qa-notes/,/it/notes/chatgpt-thread-to-qa-notes/,article
+it,/notes/copy-entire-chatgpt-conversation/,/it/notes/copy-entire-chatgpt-conversation/,article
+it,/notes/developers-save-chatgpt-debugging-conversations/,/it/notes/developers-save-chatgpt-debugging-conversations/,article
+it,/notes/download-full-chatgpt-conversation/,/it/notes/download-full-chatgpt-conversation/,article
+it,/notes/export-chatgpt-chats-as-txt/,/it/notes/export-chatgpt-chats-as-txt/,article
+it,/notes/export-chatgpt-question-answer-pairs/,/it/notes/export-chatgpt-question-answer-pairs/,article
+it,/notes/export-long-chatgpt-chats/,/it/notes/export-long-chatgpt-chats/,article
+it,/notes/export-single-chatgpt-conversation/,/it/notes/export-single-chatgpt-conversation/,article
+it,/notes/find-chatgpt-conversation-in-data-export/,/it/notes/find-chatgpt-conversation-in-data-export/,article
+it,/notes/find-missing-chatgpt-conversation/,/it/notes/find-missing-chatgpt-conversation/,article
+it,/notes/how-browser-extensions-read-active-chatgpt-page/,/it/notes/how-browser-extensions-read-active-chatgpt-page/,article
+it,/notes/is-chatgpt-export-extension-safe/,/it/notes/is-chatgpt-export-extension-safe/,article
+it,/notes/researchers-save-chatgpt-conversations-structured-notes/,/it/notes/researchers-save-chatgpt-conversations-structured-notes/,article
+it,/notes/save-chatgpt-conversation-as-pdf/,/it/notes/save-chatgpt-conversation-as-pdf/,article
+it,/notes/save-export-chatgpt-temporary-chat/,/it/notes/save-export-chatgpt-temporary-chat/,article
+it,/notes/save-long-chatgpt-conversation-without-scrolling/,/it/notes/save-long-chatgpt-conversation-without-scrolling/,article
+it,/notes/students-turn-chatgpt-chats-into-study-notes/,/it/notes/students-turn-chatgpt-chats-into-study-notes/,article
+it,/notes/why-chatgpt-export-extensions-break-interface-updates/,/it/notes/why-chatgpt-export-extensions-break-interface-updates/,article
+it,/notes/why-copy-paste-fails-long-chatgpt-conversations/,/it/notes/why-copy-paste-fails-long-chatgpt-conversations/,article
+it,/notes/why-long-chatgpt-chats-are-hard-to-reuse-later/,/it/notes/why-long-chatgpt-chats-are-hard-to-reuse-later/,article
+it,/notes/writers-archive-chatgpt-brainstorming-sessions/,/it/notes/writers-archive-chatgpt-brainstorming-sessions/,article
+it,/tools/session-saver/,/it/tools/session-saver/,product landing
+it,/tools/chatgpt-export-reference/,/it/tools/chatgpt-export-reference/,overview
+it,/tools/chatgpt-export-reference/compare/,/it/tools/chatgpt-export-reference/compare/,comparison
+it,/tools/chatgpt-export-reference/methodology/,/it/tools/chatgpt-export-reference/methodology/,methodology
+it,/tools/chatgpt-export-reference/products/ai-toolbox/,/it/tools/chatgpt-export-reference/products/ai-toolbox/,product profile
+it,/tools/chatgpt-export-reference/products/carry/,/it/tools/chatgpt-export-reference/products/carry/,product profile
+it,/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/,/it/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/,product profile
+it,/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/,/it/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/,product profile
+it,/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-extensions/,/it/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-extensions/,product profile
+it,/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-exporter-com/,/it/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-exporter-com/,product profile
+it,/tools/chatgpt-export-reference/products/exportgpt/,/it/tools/chatgpt-export-reference/products/exportgpt/,product profile
+it,/tools/chatgpt-export-reference/products/chatgpt-exporter-full-history-projects/,/it/tools/chatgpt-export-reference/products/chatgpt-exporter-full-history-projects/,product profile
+it,/tools/chatgpt-export-reference/products/ai-chat-exporter-neo-cortex/,/it/tools/chatgpt-export-reference/products/ai-chat-exporter-neo-cortex/,product profile
+it,/tools/chatgpt-export-reference/products/ai-chat-exporter-ai-exporter-github/,/it/tools/chatgpt-export-reference/products/ai-chat-exporter-ai-exporter-github/,product profile
+it,/tools/chatgpt-export-reference/products/ai-exporter-saveai/,/it/tools/chatgpt-export-reference/products/ai-exporter-saveai/,product profile
+it,/tools/chatgpt-export-reference/products/chatexports-local-converter/,/it/tools/chatgpt-export-reference/products/chatexports-local-converter/,product profile
+it,/tools/chatgpt-export-reference/products/chatgpt-exporter-pionxzh/,/it/tools/chatgpt-export-reference/products/chatgpt-exporter-pionxzh/,product profile
+it,/tools/chatgpt-export-reference/methods/openai-account-data-export/,/it/tools/chatgpt-export-reference/methods/openai-account-data-export/,method profile
+it,/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/,/it/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/,method profile

@@ -1,0 +1,7 @@
+﻿locale,language,route,production_status,evidence_date
+ru,RU,/ru/novi-sad/pet-sitting/,production: sitemap listed; HTTP 200,2026-12-01
+en,EN,/en/novi-sad/pet-sitting/,production: sitemap listed; HTTP 200,2026-12-01
+sr,SR,/sr/novi-sad/pet-sitting/,production: sitemap listed; HTTP 200,2026-12-01
+hu,HU,/hu/novi-sad/pet-sitting/,production: not in sitemap; direct HTTP 404,2026-12-01
+uk,UK,/uk/novi-sad/pet-sitting/,production: not in sitemap; direct HTTP 404,2026-12-01
+de,DE,/de/novi-sad/pet-sitting/,production: not in sitemap; direct HTTP 404,2026-12-01

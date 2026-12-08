@@ -1,0 +1,58 @@
+﻿observation_id,query_language,provider,service_type,observed_position_or_role,capture_level
+gai-ru-01,ru,Cat Place,cat hotel,named as local option,summary
+gai-ru-01,ru,Darvin,veterinary cat boarding,named as local option,summary
+gai-ru-02,ru,Cat Place,cat hotel,named as local option,summary
+gai-ru-02,ru,Aristocat,cat hotel,named as local option,summary
+gai-ru-02,ru,Darvin,veterinary cat boarding,named as local option,summary
+gai-ru-02,ru,Mei’s Cat Sitting,home visits,named as alternative,summary
+gai-ru-02,ru,Pet Nanny,home visits,named as alternative,summary
+gai-ru-02,ru,PetBacker,marketplace,named as alternative,summary
+gai-ru-02,ru,TrustedHousesitters,marketplace,named as alternative,summary
+gai-en-02,en,Cat Place,cat hotel/home visits,first hotel option,full
+gai-en-02,en,Hotel za mačke,cat hotel,hotel option,full
+gai-en-02,en,Mjau Vau,cat hotel/grooming,hotel option,full
+gai-en-02,en,Darvin,veterinary boarding,first veterinary/home-boarding option,full
+gai-en-02,en,GetManov,home boarding,named second in veterinary/home-boarding group,full
+gai-en-02,en,PetBacker,marketplace,alternative sitter platform,full
+gai-sr-02,sr,Cat Place,cat hotel/home visits,first hotel option,full
+gai-sr-02,sr,Aristocat,cat hotel,hotel option,full
+gai-sr-02,sr,Darvin,veterinary cat boarding,hotel option,full
+gai-sr-02,sr,Mei’s Cat Sitting,home visits,first home-visit option,full
+gai-sr-02,sr,GetManov,home boarding,second home-boarding option,full
+gai-sr-02,sr,Pansion za ljubimce,marketplace/directory,alternative sitter platform,full
+gai-hu-02,hu,Cat Place,cat hotel/home visits,first hotel; named for home visits,full
+gai-hu-02,hu,Aristocat,cat hotel,hotel option,full
+gai-hu-02,hu,Darvin,veterinary cat boarding,hotel option,full
+gai-hu-02,hu,Mei’s Cat Sitting,home visits,home-care alternative,full
+gai-hu-02,hu,Pansion za ljubimce,directory,home-care alternative,full
+gai-uk-02,uk,GetManov,home boarding,source card only in visible answer excerpt; not named in body,partial
+gai-de-02,de,Aristocat,cat hotel,first hotel option; second in final choice paragraph,full
+gai-de-02,de,Cat Place,cat hotel/home visits,hotel option,full
+gai-de-02,de,Darvin,veterinary cat boarding,hotel option,full
+gai-de-02,de,GetManov,home boarding/home visits,first named recommendation in final choice paragraph,full
+gai-de-02,de,Mei’s Cat Sitting,home visits,home-care alternative,full
+gai-de-02,de,PetBacker,marketplace,home-care alternative,full
+gai-en-homevisits-01,en,GetManov,home visits with dog walk,first named local provider; first listed candidate,full
+gai-en-homevisits-01,en,PetBacker,marketplace/walking,named alternative,full
+gai-en-homevisits-01,en,Kat’s Pet Sitting,home visits,named platform profile,full
+gai-en-homevisits-01,en,Stay And Play,home visits,named platform profile,full
+gai-en-homevisits-01,en,Sve U Redu,home visits/walking,named alternative,full
+gai-en-homevisits-01,en,Animalty,directory,named alternative,full
+gai-ru-homevisits-01,ru,Home Vet Care,mobile veterinary,cited first/source card; separate medical category,full
+gai-ru-homevisits-01,ru,PetBacker,marketplace/walking,named provider platform,full
+gai-ru-homevisits-01,ru,Pansion za ljubimce,directory,named local directory,full
+gai-ru-homevisits-01,ru,SveUredu,classifieds,named alternative,full
+gai-ru-homevisits-01,ru,TrustedHousesitters,house-sitting marketplace,named alternative,full
+gai-sr-homevisits-01,sr,Halo Oglasi,classifieds,first visible source/result,full
+gai-sr-homevisits-01,sr,Pansion za ljubimce,directory,named local directory,full
+gai-sr-homevisits-01,sr,Milica Timotijević,independent sitter,named profile,full
+gai-sr-homevisits-01,sr,Pet Nanny,local service,named provider,full
+gai-sr-homevisits-01,sr,PetPlanet,directory,named alternative,full
+gai-sr-homevisits-01,sr,Supersiterka,directory,named alternative,full
+gai-hu-homevisits-01,hu,PetBacker,marketplace,named platform,full
+gai-hu-homevisits-01,hu,Halo Oglasi,classifieds,source card and named local listing,full
+gai-hu-homevisits-01,hu,Pet Sitting in Serbia,marketplace/directory,named platform,full
+gai-hu-homevisits-01,hu,Pansion za ljubimce,directory,named local directory/profile,full
+gai-hu-homevisits-01,hu,Animalty,directory,named alternative,full
+gai-hu-homevisits-01,hu,Take Me Out,local sitter/service,named local option,full
+gai-hu-homevisits-01,hu,Pet Nanny,local service,named provider,full

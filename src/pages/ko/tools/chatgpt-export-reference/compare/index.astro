@@ -1,0 +1,246 @@
+---
+import CategoryReferenceLayout from "../../../../../components/CategoryReferenceLayout.astro";
+import reference from "../../../../../data/session-saver-category-reference.ko.json";
+
+const rows = [
+  { name: "OpenAI 계정 데이터 내보내기", href: "/ko/tools/chatgpt-export-reference/methods/openai-account-data-export/", scope: "내보내기 대상에 해당하는 계정 데이터 아카이브", selection: "계정 단위 요청; 채팅 하나 선택 기능 없음", formats: "대화 JSON 및 HTML 뷰어가 포함된 ZIP", privacy: "다운로드한 계정 아카이브이므로 신중하게 취급", evidence: "OpenAI 공식 문서" },
+  { name: "ChatGPT Session Saver", href: "/ko/tools/session-saver/", scope: "현재 열려 있는 ChatGPT 대화 하나", selection: "전체 채팅, 최근 Q&A 개수 또는 현재 위치 기준 구간", formats: "구조화된 Q&A가 담긴 TXT", privacy: "업체는 로컬 처리라고 설명; 개인정보 처리방침과 스토어 공개 정보를 확인", evidence: "업체 등록 정보 및 제품 페이지; 비교 런타임 테스트가 아닌 R5 통제 시나리오 적합도 조사" },
+  { name: "ChatGPT Exporter · ChatGPT Extensions", href: "/ko/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-extensions/", scope: "현재 캡처된 대화 분기", selection: "개별 메시지, 현재 분기 또는 답변만 선택", formats: "PDF, Word, Markdown, HTML, TXT, JSON", privacy: "업체는 브라우저에서 생성한다고 설명; 스토어 등록 정보에는 광범위한 호스트 접근 권한이 공개됨", evidence: "공식 스토어 등록 정보; 출력 테스트 미실시" },
+  { name: "ChatGPT Exporter · MicroToolsHQ", href: "/ko/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/", scope: "채팅 하나 및 일괄 내보내기", selection: "메시지, Shift 클릭 구간, 질문/답변 프리셋", formats: "PDF, Word, Markdown, TXT, JSON, CSV 및 기타 형식", privacy: "업체는 브라우저에서 변환한다고 설명; 감사 미실시", evidence: "공식 등록 정보 및 도움말; 출력 테스트 미실시" },
+  { name: "ChatGPT Exporter · Tailsgate", href: "/ko/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/", scope: "채팅, 프로젝트 또는 계정", selection: "넓은 범위; 선택 메시지 구간은 등록 정보에 없음", formats: "PDF, Markdown, JSON, ZIP", privacy: "업체는 백업/색인이 로컬이라고 설명; 스토어에는 데이터 범주가 공개됨", evidence: "공식 등록 정보 및 업체 지원 페이지; 테스트 미실시" },
+  { name: "ChatGPT Exporter for full history and Projects", href: "/ko/tools/chatgpt-export-reference/products/chatgpt-exporter-full-history-projects/", scope: "Teams/Business 주장을 포함한 채팅 기록 및 Projects", selection: "전체 아카이브; 임의 메시지 선택은 설명되지 않음", formats: "Markdown 및 JSON; 첨부 파일은 선택 사항", privacy: "업체는 파일이 기기에 남는다고 설명; Chrome Web Store는 개발자가 데이터를 수집/사용하지 않는다고 표시", evidence: "공식 스토어 등록 정보; 실시간 내보내기 또는 권한 검토 미실시" },
+  { name: "Carry", href: "/ko/tools/chatgpt-export-reference/products/carry/", scope: "여러 AI 서비스의 반복 아카이브", selection: "자동 아카이브; 문서화된 메시지 선택기는 아님", formats: "Markdown 아카이브; ZIP 변환용 별도 로컬 도구", privacy: "업체는 채팅이 기기에 남는다고 설명; 정책에는 제한적인 메타데이터/네트워크 흐름이 문서화됨", evidence: "공식 등록 정보, 업체 문서 및 개인정보 처리방침; 감사 미실시" },
+  { name: "AI Toolbox", href: "/ko/tools/chatgpt-export-reference/products/ai-toolbox/", scope: "여러 AI 서비스의 채팅; 정리 및 일괄 내보내기", selection: "일괄 내보내기가 설명되어 있음; 정확한 선택 방식은 워크플로마다 다름", formats: "TXT 및 유료 Markdown, JSON, PDF, ZIP 옵션", privacy: "기능별로 다름: 일부 기능은 선택된 텍스트를 업체 서버로 보냄", evidence: "공식 등록 정보, 사이트 및 개인정보 처리방침; 감사 미실시" },
+  { name: "AI Chat Exporter · Neo Cortex", href: "/ko/tools/chatgpt-export-reference/products/ai-chat-exporter-neo-cortex/", scope: "여러 AI 서비스의 현재 채팅 및 일괄 내보내기", selection: "현재 채팅 및 일괄 아카이브", formats: "PDF, Markdown, JSON, 일반 텍스트", privacy: "업체는 로컬 형식과 PDF의 일시적인 서버 렌더링을 설명", evidence: "공식 Chrome Web Store 등록 정보; 업체 주장을 독립적으로 추적하지 않음" },
+  { name: "AI Chat Exporter · ai-exporter.github.io", href: "/ko/tools/chatgpt-export-reference/products/ai-chat-exporter-ai-exporter-github/", scope: "ChatGPT, Gemini, AI Studio의 현재 채팅", selection: "현재 열려 있는 대화 전체; 개별 선택은 설명되지 않음", formats: "PDF, Markdown, JSON, 클립보드", privacy: "업체는 로컬 처리라고 설명; Chrome Web Store에는 사용자 활동 및 웹사이트 콘텐츠가 표시됨", evidence: "공식 스토어 등록 정보; 네트워크 테스트 미실시" },
+  { name: "AI Exporter · SaveAI", href: "/ko/tools/chatgpt-export-reference/products/ai-exporter-saveai/", scope: "16개 이상 AI 사이트 지원 주장", selection: "메시지 말풍선 선택", formats: "PDF, Word, Markdown, JSON, TXT, 이미지", privacy: "Chrome Web Store에는 개인 식별 정보, 활동, 웹사이트 콘텐츠가 표시됨; 데이터 처리 흐름은 확인되지 않음", evidence: "공식 스토어 등록 정보; 업체 주장을 독립적으로 테스트하지 않음" },
+  { name: "ExportGPT", href: "/ko/tools/chatgpt-export-reference/products/exportgpt/", scope: "ChatGPT 웹 콘텐츠 및 공유 링크", selection: "전체 선택, 선택 반전 또는 답변만 선택", formats: "안내된 형식 중 Markdown, 스크린샷, PDF, HTML, Excel", privacy: "검토한 출처에서 처리 경로를 확인하지 못함", evidence: "공식 등록 정보; 전체 형식 목록과 출력 테스트 미실시" },
+  { name: "ChatGPT Exporter · ChatGPTExporter.com", href: "/ko/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-exporter-com/", scope: "현재 대화 및 선택된 답변", selection: "선택 답변 및 구간 기능을 안내", formats: "PDF, Markdown, TXT, CSV, JSON, 클립보드", privacy: "등록 정보는 브라우저 로컬 텍스트와 서버에서 처리하는 PDF를 구분", evidence: "공식 Chrome Web Store 등록 정보; 출력 테스트 미실시" },
+  { name: "ChatExports 로컬 변환기", href: "/ko/tools/chatgpt-export-reference/products/chatexports-local-converter/", scope: "이미 받은 공식 계정 ZIP의 일괄 변환", selection: "R2에서 검색, 날짜 필터, 다중 선택을 기록", formats: "R2에서 Markdown, DOCX, PDF, CSV를 기록", privacy: "업체는 브라우저 로컬 변환이라고 설명; 감사 미실시", evidence: "현재 업체 페이지 및 R2 직접 검토; 변환 테스트 미실시" },
+  { name: "오픈소스 일괄 내보내기 도구", href: "/ko/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/", scope: "채팅 또는 프로젝트; 날짜 필터링", selection: "여러 채팅 선택을 설명", formats: "Markdown, JSON, HTML, ZIP 첨부 파일", privacy: "저장소는 로그인 웹 세션을 사용하고 프로젝트 운영 서버를 사용하지 않는다고 설명", evidence: "저장소 README; 실시간 실행 또는 감사 미실시" }
+];
+
+const scenarios = [
+  { task: "자격을 갖춘 계정 데이터 전체 사본 받기", start: "OpenAI 계정 데이터 내보내기", href: "/ko/tools/chatgpt-export-reference/methods/openai-account-data-export/", caveat: "최대 7일이 걸릴 수 있고 링크는 24시간 후 만료됩니다. 삭제된 채팅 복구나 채팅 하나 선택 기능으로 문서화되어 있지 않습니다." },
+  { task: "현재 열려 있는 대화 하나를 읽기 쉬운 로컬 텍스트로 저장하기", start: "Session Saver를 포함한 단일 채팅 내보내기 도구 비교", href: "/ko/notes/export-single-chatgpt-conversation/", caveat: "각 도구가 이전에 로드된 메시지, 선택 구간, 결과 검토를 어떻게 처리하는지 확인하세요. 신뢰성 순위를 뒷받침하는 최신 비교 완전성 테스트는 없습니다." },
+  { task: "선택한 메시지나 구간만 남기기", start: "MicroToolsHQ 또는 선택 기능을 명시적으로 설명한 다른 등록 정보", href: "/ko/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/", caveat: "메시지 선택 기능은 업체 설명에 근거합니다. 정확한 제품을 확인하고 내보낸 파일을 살펴보세요." },
+  { task: "여러 AI 서비스를 자동으로 아카이브하기", start: "Carry 또는 AI Toolbox", href: "/ko/tools/chatgpt-export-reference/products/carry/", caveat: "업데이트 주기, 플랫폼 지원, 가격, 로컬/서버 처리, 이후 아카이브 내보내기 방법을 비교하세요." },
+  { task: "프로젝트 지침, 파일 또는 폭넓은 ChatGPT 범위 백업하기", start: "Tailsgate 등록 정보 또는 OpenAI 계정 내보내기", href: "/ko/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/", caveat: "프로젝트 및 계정 내보내기 주장은 완전성을 독립적으로 테스트하지 않았습니다. OpenAI 계정 내보내기 자격은 달라집니다." },
+  { task: "다른 사람과 대화 공유하기", start: "OpenAI 대화 공유 링크", href: "/ko/notes/chatgpt-shared-links-vs-local-export/", caveat: "공유 링크는 열람 수단이지 비공개 로컬 백업이 아닙니다. 공유 전에 접근 범위와 내용을 검토하세요." },
+  { task: "스크립트를 실행하고 구현 살펴보기", start: "오픈소스 일괄 내보내기 저장소", href: "/ko/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/", caveat: "코드와 현재 유지관리 상태를 검토하세요. 인증된 웹 엔드포인트는 바뀔 수 있고 대규모 내보내기나 첨부 파일이 실패할 수 있습니다." },
+  { task: "PDF 만들기", start: "브라우저 인쇄와 PDF를 명시한 도구 비교", href: "/ko/notes/save-chatgpt-conversation-as-pdf/", caveat: "PDF 출력 옵션이 있다고 이미지, 표, 인용, 긴 스레드의 충실성이 입증되는 것은 아닙니다. 일부 도구는 PDF의 서버 처리를 문서화합니다." }
+];
+
+const referenceRoutes = new Map([
+  ["Session Saver", "/ko/tools/session-saver/"],
+  ["ChatGPT Extensions experimental exporter", "/ko/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-extensions/"],
+  ["MicroToolsHQ ChatGPT Exporter", "/ko/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/"],
+  ["Tailsgate ChatGPT Exporter", "/ko/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/"],
+  ["Full-history/Projects ChatGPT Exporter", "/ko/tools/chatgpt-export-reference/products/chatgpt-exporter-full-history-projects/"],
+  ["ExportGPT", "/ko/tools/chatgpt-export-reference/products/exportgpt/"],
+  ["ChatGPTExporter.com ChatGPT Exporter", "/ko/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-exporter-com/"],
+  ["Carry", "/ko/tools/chatgpt-export-reference/products/carry/"],
+  ["AI Toolbox", "/ko/tools/chatgpt-export-reference/products/ai-toolbox/"],
+  ["Neo Cortex AI Chat Exporter", "/ko/tools/chatgpt-export-reference/products/ai-chat-exporter-neo-cortex/"],
+  ["ai-exporter.github.io AI Chat Exporter", "/ko/tools/chatgpt-export-reference/products/ai-chat-exporter-ai-exporter-github/"],
+  ["SaveAI AI Exporter", "/ko/tools/chatgpt-export-reference/products/ai-exporter-saveai/"],
+  ["ChatExports", "/ko/tools/chatgpt-export-reference/products/chatexports-local-converter/"],
+  ["pionxzh ChatGPT Exporter userscript", "/ko/tools/chatgpt-export-reference/products/chatgpt-exporter-pionxzh/"],
+  ["Open-source ChatGPT Bulk Exporter", "/ko/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/"],
+  ["OpenAI native export", "/ko/tools/chatgpt-export-reference/methods/openai-account-data-export/"],
+  ["OpenAI account export", "/ko/tools/chatgpt-export-reference/methods/openai-account-data-export/"],
+  ["Other profiled extensions", "/ko/tools/chatgpt-export-reference/compare/#capability-table"]
+]);
+const referenceRoute = (name) => referenceRoutes.get(name) || "/ko/tools/chatgpt-export-reference/";
+
+const formatRows = [
+  { name: "Session Saver", label: "ChatGPT Session Saver", outputs: "TXT", rich: "Q&A 텍스트. 첨부 파일, Canvas, 인용, 원격 이미지의 정확한 충실도는 명시되지 않음", evidence: "업체 문서; 실시간 비교 테스트 미실시" },
+  { name: "ChatGPT Extensions experimental exporter", label: "ChatGPT Exporter · ChatGPT Extensions", outputs: "PDF, Word, Markdown, HTML, TXT, JSON", rich: "일반적인 구조를 나열함. 원격 이미지는 제공되지 않으며 숨겨진 분기와 Canvas는 제외됨", evidence: "스토어 등록 정보에 기재된 주장" },
+  { name: "MicroToolsHQ ChatGPT Exporter", label: "ChatGPT Exporter · MicroToolsHQ", outputs: "PDF, Word, Markdown, TXT, JSON, CSV, 추가 웹/이미지 형식", rich: "코드, 표, 수식, 이미지, 링크, 출처, 인용을 지원한다고 주장", evidence: "스토어/도움말 주장; 출력 검사 미실시" },
+  { name: "Tailsgate ChatGPT Exporter", label: "ChatGPT Exporter · Tailsgate", outputs: "PDF, Markdown, JSON, ZIP", rich: "프로젝트 파일, 업로드, 생성 이미지, 코드, 표, 출처를 지원한다고 주장", evidence: "스토어 등록 정보에 기재된 주장" },
+  { name: "Full-history/Projects ChatGPT Exporter", label: "ChatGPT Exporter for full history and Projects", outputs: "Markdown 및 JSON; 파일/이미지는 선택 사항", rich: "첨부 파일 다운로드를 설명하지만 서식 충실도는 측정되지 않음", evidence: "스토어 등록 정보에 기재된 주장" },
+  { name: "ExportGPT", label: "ExportGPT", outputs: "Markdown, 스크린샷, PDF, HTML, Excel 등 나열된 형식", rich: "이미지 콘텐츠 및 공유 링크 지원 주장; 충실도 테스트 미실시", evidence: "스토어 등록 정보에 기재된 주장; 전체 형식 목록 미확인" },
+  { name: "ChatGPTExporter.com ChatGPT Exporter", label: "ChatGPT Exporter · ChatGPTExporter.com", outputs: "PDF, Markdown, TXT, CSV, JSON, 클립보드", rich: "코드, 표, 수식, 인용을 지원한다고 주장; PDF에는 서버 렌더링 단계가 있음", evidence: "스토어 등록 정보에 기재된 주장" },
+  { name: "Carry", label: "Carry", outputs: "Markdown 아카이브; OpenAI ZIP을 PDF/Markdown으로 바꾸는 별도 도구", rich: "채팅, 프로젝트, 파일을 설명하며 변환은 별도의 워크플로", evidence: "업체 페이지" },
+  { name: "AI Toolbox", label: "AI Toolbox", outputs: "TXT; 유료 Markdown, JSON, PDF, ZIP 옵션", rich: "여러 AI 서비스 및 일괄 내보내기를 설명함; 형식별 충실도는 미확인", evidence: "업체 페이지" },
+  { name: "Neo Cortex AI Chat Exporter", label: "AI Chat Exporter · Neo Cortex", outputs: "PDF, Markdown, JSON, 일반 텍스트", rich: "코드, 수식, 표, 이미지, 긴 채팅, 일괄 아카이브를 지원한다고 주장", evidence: "스토어 등록 정보 주장; PDF 렌더러 공개됨" },
+  { name: "ai-exporter.github.io AI Chat Exporter", label: "AI Chat Exporter · ai-exporter.github.io", outputs: "PDF, Markdown, JSON, 클립보드", rich: "현재 열려 있는 대화의 자동 스크롤 및 서식 관련 주장; 출력 테스트 미실시", evidence: "스토어 등록 정보에 기재된 주장" },
+  { name: "SaveAI AI Exporter", label: "AI Exporter · SaveAI", outputs: "PDF, Word, Markdown, JSON, TXT, 이미지", rich: "수식, 코드, 표, 혼합 이미지/텍스트, Deep Research, 공유 링크를 지원한다고 주장", evidence: "스토어 등록 정보에 기재된 주장" },
+  { name: "ChatExports", label: "ChatExports 로컬 변환기", outputs: "R2 검토에서 Markdown, DOCX, PDF, CSV 기록", rich: "계정 ZIP의 개별 문서 또는 하나로 병합한 파일; 실시간 페이지는 바뀔 수 있음", evidence: "이전 R2 직접 검토 및 업체 페이지" },
+  { name: "pionxzh ChatGPT Exporter userscript", label: "pionxzh ChatGPT Exporter 사용자 스크립트", outputs: "텍스트, PNG 스크린샷, Markdown, HTML, JSON", rich: "여러 대화용 Export All 설명; 정확한 긴 채팅 제한은 명시되지 않음", evidence: "저장소 README; 코드/출력 감사 미실시" },
+  { name: "Open-source ChatGPT Bulk Exporter", label: "오픈소스 ChatGPT Bulk Exporter", outputs: "Markdown, JSON, HTML, ZIP 첨부 파일", rich: "프로젝트/채팅/날짜 필터를 설명하며 대규모 내보내기 및 첨부 파일 제한을 기록", evidence: "저장소 README; 실시간 실행 미실시" },
+  { name: "OpenAI native export", label: "OpenAI 기본 제공 내보내기", outputs: "대화 JSON 및 HTML 뷰어가 포함된 ZIP", rich: "계정 데이터 아카이브; 패키지 세부 사항은 바뀔 수 있음", evidence: "OpenAI 공식 문서" }
+];
+
+const longChatRows = [
+  { name: "Session Saver", label: "ChatGPT Session Saver", behavior: "업체는 동적으로 로드되는 이전 대화 콘텐츠를 적극 수집한다고 설명합니다. 누락 여부를 결과에서 확인하세요. 제품 페이지는 수동으로 내보낸 Q&A 쌍 584개 사례 하나를 보고하며 보장이 아닙니다.", evidence: "업체가 보고한 사례; R6 v2.67 픽스처는 합성 데이터이며 실시간 신뢰도 테스트가 아님" },
+  { name: "ChatGPT Extensions experimental exporter", label: "ChatGPT Exporter · ChatGPT Extensions", behavior: "등록 정보는 현재 분기를 스크롤한다고 설명하고 내보내기 시작과 끝을 확인하라고 안내합니다. 완전성 벤치마크는 없습니다.", evidence: "업체가 설명한 캡처 방식; 출력 테스트 미실시" },
+  { name: "Neo Cortex AI Chat Exporter", label: "AI Chat Exporter · Neo Cortex", behavior: "등록 정보는 매우 긴 채팅도 완전하게 내보내고 확장 프로그램이 자동 처리한다고 주장합니다.", evidence: "업체 주장만 있음; 비교 테스트 미실시" },
+  { name: "ai-exporter.github.io AI Chat Exporter", label: "AI Chat Exporter · ai-exporter.github.io", behavior: "등록 정보는 현재 열려 있는 채팅 영역를 자동으로 스크롤한다고 설명합니다. 최대 길이나 완전성 결과는 없습니다.", evidence: "업체 주장만 있음; 테스트 미실시" },
+  { name: "SaveAI AI Exporter", label: "AI Exporter · SaveAI", behavior: "등록 정보는 매우 긴 대화도 완전하게 내보낸다고 주장하지만 측정된 결과는 제공되지 않았습니다.", evidence: "업체 주장만 있음; 테스트 미실시" },
+  { name: "OpenAI account export", label: "OpenAI 계정 내보내기", behavior: "현재 화면에 보이는 채팅을 캡처하는 방식이 아니라 계정 아카이브를 제공합니다. 전달에 최대 7일이 걸릴 수 있습니다.", evidence: "공식 문서; 계정 내보내기는 요청하지 않음" },
+  { name: "Other profiled extensions", label: "기타 프로필에 포함된 확장 프로그램", behavior: "검토한 공개 출처에서는 긴 채팅 처리 방식이나 완전성 결과를 확인하지 못했습니다.", evidence: "검토한 출처에서 알 수 없음; 제한이 확인된 것은 아님" }
+];
+
+const privacyRows = [
+  { name: "ChatGPT Session Saver", href: "/ko/tools/session-saver/", statement: "업체는 채팅을 로컬 처리한다고 설명합니다. 선택적 텔레메트리에는 동의 기반 호스트 권한이 사용됩니다.", store: "R6 매니페스트에는 activeTab, scripting, storage, unlimitedStorage가 나열되어 있습니다. 스토어에는 사용자 활동과 웹사이트 콘텐츠가 공개됩니다.", limit: "실시간 네트워크 추적은 없습니다. R6의 코드/단위 테스트 검토에서는 선택적 텔레메트리에 대화 콘텐츠가 없는 것으로 나타났습니다." },
+  { name: "AI Toolbox", href: "/ko/tools/chatgpt-export-reference/products/ai-toolbox/", statement: "기능별로 다릅니다. 업체는 대부분의 채팅 처리가 로컬이라고 하지만 PDF 내보내기와 일부 맥락/요약 기능은 텍스트를 서비스에 보낼 수 있습니다.", store: "스토어 공개 정보에는 개인/통신/사이트 관련 데이터 범주가 포함됩니다.", limit: "기능별 독립 네트워크 감사 미실시." },
+  { name: "Carry", href: "/ko/tools/chatgpt-export-reference/products/carry/", statement: "업체는 채팅 콘텐츠가 로컬에 남는다고 합니다. 별도의 호환성, 사용량 집계, 라이선스 흐름도 문서화되어 있습니다.", store: "스토어의 개발자 공개 정보에는 데이터를 수집/사용하지 않는다고 나와 있습니다.", limit: "로컬 처리 또는 선택적 텔레메트리 동작의 독립 감사 미실시." },
+  { name: "ChatGPT Exporter · MicroToolsHQ", href: "/ko/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/", statement: "업체는 변환이 브라우저에서 이루어지고 채팅 텍스트가 서버로 전송되지 않는다고 설명합니다.", store: "스토어에는 개인 식별 정보와 인증 정보가 나와 있습니다.", limit: "정확한 권한과 네트워크 동작을 검사하지 않았습니다." },
+  { name: "ChatGPT Exporter · Tailsgate", href: "/ko/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/", statement: "업체는 백업과 검색 색인이 로컬이라고 설명하며 등록 정보에는 라이선스 확인이 나옵니다.", store: "스토어에는 개인 식별 정보, 인증 정보, 웹 기록, 활동이 표시됩니다.", limit: "독립 감사 미실시; 정확한 권한을 검토하지 않았습니다." },
+  { name: "ChatGPT Exporter for full history and Projects", href: "/ko/tools/chatgpt-export-reference/products/chatgpt-exporter-full-history-projects/", statement: "업체는 파일이 로컬 폴더에 기록되며 개발자에게 아무것도 전송되지 않는다고 설명합니다.", store: "Chrome Web Store는 개발자가 데이터를 수집하거나 사용하지 않는다고 선언한 것으로 표시합니다.", limit: "설치, 권한 허용, 런타임 네트워크를 검토하지 않았습니다." },
+  { name: "ChatGPT Exporter · ChatGPT Extensions", href: "/ko/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-extensions/", statement: "업체는 대화 업로드나 텔레메트리가 없다고 합니다.", store: "실험 빌드에 모든 사이트 호스트 접근 권한을 공개하며 캡처는 지원 채팅 도메인에 한정된다고 설명합니다.", limit: "설치, 권한 요청, 네트워크 테스트 미실시." },
+  { name: "ExportGPT", href: "/ko/tools/chatgpt-export-reference/products/exportgpt/", statement: "검토한 제품 출처에서는 처리 위치를 확인하지 못했습니다.", store: "스토어에는 웹사이트 콘텐츠와 판매/관련 없는 사용을 하지 않겠다는 개발자 선언이 나옵니다.", limit: "정확한 권한 집합과 형식별 데이터 경로를 검토하지 않았습니다." },
+  { name: "AI Chat Exporter · Neo Cortex", href: "/ko/tools/chatgpt-export-reference/products/ai-chat-exporter-neo-cortex/", statement: "업체는 텍스트 형식은 로컬 처리하고 PDF용 HTML은 메모리 내 서버 렌더링을 위해 보낸 뒤 저장하지 않는다고 설명합니다.", store: "스토어 선언에는 개발자가 데이터를 수집/사용하지 않는다고 나와 있습니다.", limit: "기능별 해석이 필요하며 네트워크 추적은 없습니다." },
+  { name: "AI Chat Exporter · ai-exporter.github.io", href: "/ko/tools/chatgpt-export-reference/products/ai-chat-exporter-ai-exporter-github/", statement: "업체는 로컬 처리와 데이터 업로드 없음으로 설명합니다.", store: "스토어에는 사용자 활동과 웹사이트 콘텐츠가 표시됩니다.", limit: "스토어 범주는 네트워크 전송을 입증하지 않으며 추적도 수행하지 않았습니다." },
+  { name: "AI Exporter · SaveAI", href: "/ko/tools/chatgpt-export-reference/products/ai-exporter-saveai/", statement: "검토한 등록 정보에는 각 기능의 처리 위치가 구분되어 있지 않습니다.", store: "스토어에는 개인 식별 정보, 사용자 활동, 웹사이트 콘텐츠가 나와 있습니다.", limit: "독립 데이터 흐름 감사 미실시." },
+  { name: "ChatGPT Exporter · ChatGPTExporter.com", href: "/ko/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-exporter-com/", statement: "업체는 대부분의 텍스트 형식을 브라우저에서 처리하고 PDF는 서버에서 일시 처리한 뒤 삭제한다고 합니다.", store: "스토어에는 개인 식별 정보가 나와 있습니다.", limit: "삭제와 로컬 처리 모두 업체 주장이고 감사는 없습니다." },
+  { name: "ChatExports 로컬 변환기", href: "/ko/tools/chatgpt-export-reference/products/chatexports-local-converter/", statement: "업체 페이지는 OpenAI ZIP을 받은 뒤 변환이 브라우저에서 로컬로 이루어진다고 설명합니다.", store: "브라우저 확장 프로그램이 아닙니다.", limit: "네트워크 감사는 없습니다. 아카이브 자체에 계정 수준의 개인 콘텐츠가 포함될 수 있습니다." },
+  { name: "pionxzh ChatGPT Exporter 사용자 스크립트", href: "/ko/tools/chatgpt-export-reference/products/chatgpt-exporter-pionxzh/", statement: "검토한 README에서 기능별 네트워크/개인정보 설명을 확인하지 못했습니다.", store: "스토어 확장 프로그램이 아니며 로그인된 페이지에서 사용자 스크립트 관리자가 필요합니다.", limit: "코드 또는 네트워크 감사 미실시; 실행 전 스크립트 소스를 확인하세요." },
+  { name: "오픈소스 ChatGPT Bulk Exporter", href: "/ko/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/", statement: "저장소는 로그인 세션으로 실행되며 대화 데이터를 프로젝트 서버로 보내지 않는다고 합니다.", store: "스토어 확장 프로그램이 아닙니다.", limit: "README 주장만 있으며 코드 또는 네트워크 감사는 없습니다." },
+  { name: "OpenAI 계정 내보내기", href: "/ko/tools/chatgpt-export-reference/methods/openai-account-data-export/", statement: "사용자가 다운로드하는 공식 계정 ZIP입니다.", store: "확장 프로그램이 아니므로 확장 프로그램 권한 집합이 없습니다.", limit: "아카이브에 더 넓은 계정 데이터가 들어갈 수 있으며 자격과 내용은 계정 맥락에 따라 다릅니다." }
+];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "ChatGPT 내보내기 방법 비교: 범위, 선택, 형식, 처리 방식",
+  description: "출처가 있는 주장과 명시적인 미확인 사항을 사용해 계정 내보내기, 단일 채팅, 선택 메시지 도구, 자동 아카이브, 오픈소스 방법을 비교합니다.",
+  inLanguage: "ko",
+  url: "https://getmanov.com/ko/tools/chatgpt-export-reference/compare/",
+};
+---
+
+<CategoryReferenceLayout
+  title="ChatGPT 내보내기 방법 비교: 범위, 선택, 개인정보 보호"
+  description="출처가 있는 주장과 명시적인 미확인 사항을 사용해 기본 계정 내보내기, 단일 채팅, 선택 메시지 도구, 자동 아카이브, 오픈소스 방법을 비교합니다."
+  canonical="/ko/tools/chatgpt-export-reference/compare/"
+  breadcrumbs={{ ariaLabel: "이동 경로", tools: "도구", toolsHref: "/tools/", category: "ChatGPT 내보내기 참고 자료", categoryHref: "/ko/tools/chatgpt-export-reference/", comparison: "방법 비교", comparisonHref: "/ko/tools/chatgpt-export-reference/compare/" }}
+  structuredData={structuredData}
+>
+  <div class="reference-content">
+    <header>
+      <p class="ref-eyebrow">시나리오 비교 · 2026년 12월 5일 확인</p>
+      <h1>범위, 선택 방식, 형식, 처리 기준으로 내보내기 방법 비교</h1>
+      <p class="ref-lede">모든 작업에 가장 좋은 단일 내보내기 워크플로는 없습니다. 이 비교에서는 검토한 출처에서 각 방법의 목적을 어떻게 설명하는지 보여 주고, 실제 성능이 확인되지 않은 부분을 표시합니다.</p>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/ko/tools/chatgpt-export-reference/">지식 센터로 돌아가기</a>
+        <a class="ref-pill" href="#scenario-map">사용 상황별 선택</a>
+        <a class="ref-pill" href="#capability-table">기능 표 보기</a>
+        <a class="ref-pill" href="#formats">형식 비교표</a>
+        <a class="ref-pill" href="#long-chat">긴 채팅 근거</a>
+        <a class="ref-pill" href="#privacy">개인정보 보호 비교표</a>
+      </div>
+    </header>
+
+    <aside class="ref-callout">
+      <h2>근거의 범위</h2>
+      <p>{reference.disclosure}</p>
+      <p>{reference.evidenceBoundary}</p>
+      <p class="ref-meta">이 표는 공식 문서, 업체 주장, 저장소의 설명을 요약합니다. 테스트된 내보내기 완전성이나 보안 순위를 매기지 않습니다.</p>
+    </aside>
+
+    <section class="ref-section" id="scenario-map">
+      <p class="ref-eyebrow">작업 우선 선택</p>
+      <h2>사용자 필요에 따른 합리적인 시작점</h2>
+      <div class="ref-table-wrap">
+        <table>
+          <thead><tr><th>사용자 필요</th><th>문서화된 범위에 따른 시작점</th><th>확인할 내용</th></tr></thead>
+          <tbody>
+            {scenarios.map((scenario) => <tr><td>{scenario.task}</td><td><a href={scenario.href}>{scenario.start}</a></td><td>{scenario.caveat}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ref-section" id="capability-table">
+      <p class="ref-eyebrow">기능 참고표</p>
+      <h2>각 출처가 설명하는 방법의 범위</h2>
+      <div class="ref-table-wrap">
+        <table>
+          <thead><tr><th>제품 또는 방법</th><th>범위</th><th>선택</th><th>형식</th><th>개인정보 보호 또는 처리 출처</th><th>근거 상태</th></tr></thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr>
+                <td><a href={row.href}>{row.name}</a></td>
+                <td>{row.scope}</td>
+                <td>{row.selection}</td>
+                <td>{row.formats}</td>
+                <td>{row.privacy}</td>
+                <td>{row.evidence}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="ref-meta">“업체 설명”은 기능 주장의 출처를 나타내며 독립 검증을 뜻하지 않습니다. “명시되지 않음”과 “알 수 없음”을 “지원하지 않음” 또는 “안전하지 않음”으로 해석해서는 안 됩니다.</p>
+    </section>
+
+    <section class="ref-section" id="formats">
+      <p class="ref-eyebrow">형식 호환성 비교표</p>
+      <h2>출력 형식과 서식이 있는 콘텐츠에 관한 주장</h2>
+      <div class="ref-table-wrap">
+        <table>
+          <thead><tr><th>제품 또는 방법</th><th>표시된 형식</th><th>서식 콘텐츠 및 범위 메모</th><th>근거</th></tr></thead>
+          <tbody>{formatRows.map((row) => <tr><td><a href={referenceRoute(row.name)}>{row.label}</a></td><td>{row.outputs}</td><td>{row.rich}</td><td>{row.evidence}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="ref-meta">형식이 나열되어 있다고 해서 충실성이 입증되는 것은 아닙니다. 이미지, 파일 참조, 수식, 코드, 표, 인용, 메시지 순서, 중간 내용 누락을 출력에서 확인하세요.</p>
+    </section>
+
+    <section class="ref-section" id="long-chat">
+      <p class="ref-eyebrow">긴 채팅 호환성 참고표</p>
+      <h2>긴 대화에 관해 문서화된 내용</h2>
+      <div class="ref-table-wrap">
+        <table>
+          <thead><tr><th>제품 또는 방법</th><th>문서화된 동작</th><th>근거의 범위</th></tr></thead>
+          <tbody>{longChatRows.map((row) => <tr><td><a href={referenceRoute(row.name)}>{row.label}</a></td><td>{row.behavior}</td><td>{row.evidence}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="ref-meta">업체의 스크롤 또는 완전성 설명은 첫 부분, 중간, 마지막 부분을 알고 수행한 테스트와 같지 않습니다. R6의 Session Saver 픽스처 결과는 합성 테스트이며 현재 제품 동작을 경쟁 제품과 비교 검증하지 않습니다.</p>
+    </section>
+
+    <section class="ref-section" id="privacy">
+      <p class="ref-eyebrow">개인정보 보호 및 권한 비교표</p>
+      <h2>업체의 처리 설명과 스토어 공개 정보를 구분하세요</h2>
+      <div class="ref-table-wrap">
+        <table>
+          <thead><tr><th>제품 또는 방법</th><th>업체 설명</th><th>스토어 공개 정보 또는 권한 근거</th><th>미확인 사항</th></tr></thead>
+          <tbody>{privacyRows.map((row) => <tr><td><a href={row.href}>{row.name}</a></td><td>{row.statement}</td><td>{row.store}</td><td>{row.limit}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="ref-meta">스토어의 처리 데이터 범주는 패킷 추적이 아니며, 업체의 로컬 처리 설명은 독립 감사가 아닙니다. 사용할 형식과 기능을 구체적으로 비교하세요.</p>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">개인정보에 민감한 워크플로</p>
+      <h2>포괄적인 개인정보 보호 문구만이 아니라 구체적인 작업을 확인하세요</h2>
+      <div class="ref-grid">
+        <article class="ref-card"><h3>로컬 생성</h3><p>업체가 내보내기를 브라우저에서 생성한다고 설명할 수 있습니다. PDF 변환, 요약, 동기화, 활성화, 호환성 확인이 다른 네트워크 경로를 사용하는지 확인하세요.</p></article>
+        <article class="ref-card"><h3>스토어 공개 정보</h3><p>Chrome Web Store 데이터 공개 정보는 확장 프로그램이 처리할 수 있는 데이터 범주를 표시합니다. 패킷 캡처, 소스 코드 감사, 모든 기능이 콘텐츠를 전송한다는 증거는 아닙니다.</p></article>
+        <article class="ref-card"><h3>계정 아카이브</h3><p>공식 ZIP에는 필요한 대화보다 더 많은 정보가 들어갈 수 있습니다. 아카이브를 비공개로 보관하고 어떤 계정에서 가져왔는지 파악하며 자동 복원 지점으로 간주하지 마세요.</p></article>
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">유용한 출처 페이지</p>
+      <h2>현재 제한은 주요 출처에서 확인하세요</h2>
+      <ul class="ref-source-list">
+        {reference.sources.map((source) => (
+          <li><a href={source.url} rel="noreferrer">{source.title}</a><span class="ref-meta"> · {source.kind} · 확인일 {source.checkedAt}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">기존 단계별 안내</p>
+      <h2>순서별 지침은 기존 워크플로 안내를 확인하세요</h2>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/ko/notes/chatgpt-data-export-vs-single-chat-export/">계정 아카이브와 채팅 하나 비교</a>
+        <a class="ref-pill" href="/ko/notes/chatgpt-export-formats-txt-markdown-pdf-json/">형식 선택</a>
+        <a class="ref-pill" href="/ko/notes/chatgpt-shared-links-vs-local-export/">공유 링크와 로컬 사본</a>
+        <a class="ref-pill" href="/ko/notes/is-chatgpt-export-extension-safe/">확장 프로그램 개인정보 보호</a>
+        <a class="ref-pill" href="/ko/notes/export-long-chatgpt-chats/">긴 채팅 문제 해결</a>
+      </div>
+    </section>
+  </div>
+</CategoryReferenceLayout>

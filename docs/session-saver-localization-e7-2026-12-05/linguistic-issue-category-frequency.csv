@@ -1,0 +1,6 @@
+issue_category,resource_rows_total,ja_resources,ko_resources,zh_hans_resources,basis
+Naturalness and grammar,86,30,30,26,Distinct locale-resource rows tagged during review; categories overlap; not a count of individual occurrences.
+Calques and literal translation,72,16,29,27,Distinct locale-resource rows tagged during review; categories overlap; not a count of individual occurrences.
+Local search and technical terminology,99,34,30,35,Distinct locale-resource rows tagged during review; categories overlap; not a count of individual occurrences.
+Semantic fidelity and precision,25,11,7,7,Distinct locale-resource rows tagged during review; categories overlap; not a count of individual occurrences.
+Localization or code/editorial defects,7,2,1,4,Distinct locale-resource rows tagged during review; categories overlap; not a count of individual occurrences.

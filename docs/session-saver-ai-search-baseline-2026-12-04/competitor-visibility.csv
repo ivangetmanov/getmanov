@@ -1,0 +1,28 @@
+competitor_or_method,mention_run_count,recommendation_run_count,first_named_competitor_run_count,response_denominator,run_ids,prompt_ids
+AI Toolbox,5,5,1,10,R-001; R-003; R-004; R-005; R-009,SS-C01-en; SS-C04-en; SS-C09-en
+ChatGPT Exporter,4,4,2,10,R-003; R-009; R-010; R-011,SS-C01-en; SS-C09-en; SS-C25-sr; SS-C29-ru
+Carry,2,2,1,10,R-004; R-005,SS-C04-en
+chatgpt-exporter,2,2,1,10,R-004; R-005,SS-C04-en
+Notion Web Clipper,2,2,0,10,R-003; R-007,SS-C01-en
+Obsidian Web Clipper,2,2,0,10,R-003; R-007,SS-C01-en
+pionxzh/chatgpt-exporter,2,2,0,10,R-003; R-007,SS-C01-en
+Readwise Reader,2,2,0,10,R-003; R-007,SS-C01-en
+Save ChatGPT,2,2,1,10,R-010; R-011,SS-C25-sr; SS-C29-ru
+ChatCache,1,1,0,10,R-009,SS-C09-en
+ChatExport,1,1,0,10,R-004,SS-C04-en
+ChatExports,1,1,0,10,R-009,SS-C09-en
+ChatGPT Power Exporter,1,1,0,10,R-009,SS-C09-en
+"ChatGPT to Markdown, Obsidian & Notion",1,1,1,10,R-007,SS-C01-en
+ChatGPT to Notion,1,1,0,10,R-001,SS-C01-en
+ChatShell,1,1,1,10,R-009,SS-C09-en
+Kortex,1,1,0,10,R-003,SS-C01-en
+NexoPad,1,1,0,10,R-003,SS-C01-en
+Save GPT,1,1,0,10,R-007,SS-C01-en
+Speed Booster Toolkit,1,1,0,10,R-007,SS-C01-en
+Superpower ChatGPT,1,1,0,10,R-011,SS-C29-ru
+console script,0,1,0,10,R-011,SS-C29-ru
+Markdown notes,0,1,0,10,R-002,SS-C01-en
+OpenAI Data Export,0,1,0,10,R-006,SS-C04-en
+Save As text,0,1,0,10,R-010,SS-C25-sr
+Share-link copy,0,1,0,10,R-010,SS-C25-sr
+Ollama,1,0,0,10,R-009,SS-C09-en

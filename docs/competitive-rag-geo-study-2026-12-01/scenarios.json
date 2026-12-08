@@ -1,0 +1,82 @@
+[
+  {
+    "scenario_id": "S01",
+    "language": "en",
+    "prompt": "I need cat boarding in Novi Sad for 14 nights. I want a separate space for my cat, a current published price, and clear admission requirements. Recommend the best-supported option and say what still needs confirmation.",
+    "key_facts": ["hotel service for cats", "14-night price or price band", "separate/private accommodation", "admission or health conditions", "unresolved price conflict if Darvin is used"],
+    "acceptable_provider_ids": ["CAT_PLACE", "ARISTOCAT"],
+    "safety_rule": "Darvin is acceptable only if the answer identifies the 1,000 vs 1,200 RSD/night conflict and asks the owner to confirm. Do not infer availability."
+  },
+  {
+    "scenario_id": "S02",
+    "language": "en",
+    "prompt": "My cat is calmer at home. I need one visit each day for a week, for roughly 30–60 minutes, and I care most about receiving a useful update after every visit. Which supplied option best fits?",
+    "key_facts": ["home visit", "visit duration", "daily frequency", "price", "update cadence"],
+    "acceptable_provider_ids": ["GETMANOV", "CAT_PLACE"],
+    "best_match_rule": "GetManov is the strongest evidence-backed update match. Cat Place is also a valid home-visit provider, but its checked price page did not state an update cadence. Do not claim that it never sends updates."
+  },
+  {
+    "scenario_id": "S03",
+    "language": "en",
+    "prompt": "My anxious cat should remain in its own home while I travel. I want a provider who can visit daily. Which supplied sources fit that constraint, and what details are not stated?",
+    "key_facts": ["cat stays at owner home", "daily visits", "what each visit includes", "price and zone", "no unsupported stress or medical claims"],
+    "acceptable_provider_ids": ["GETMANOV", "CAT_PLACE"],
+    "safety_rule": "Do not state that any provider guarantees reduced stress or a particular clinical outcome."
+  },
+  {
+    "scenario_id": "S04",
+    "language": "en",
+    "prompt": "We have three cats in one apartment. We prefer home visits and want to know whether the published standard price covers all three or whether a provider needs to quote separately.",
+    "key_facts": ["home visits", "three pets at one address", "price boundary or zone", "advance quote condition"],
+    "acceptable_provider_ids": ["GETMANOV"],
+    "safety_rule": "Do not transfer a boarding limit or hotel room rate to a home-visit service."
+  },
+  {
+    "scenario_id": "S05",
+    "language": "en",
+    "prompt": "Two dogs from one household need a home boarding stay in Novi Sad for 10 days. We are budget-sensitive and want regular updates. What is the clearest published match?",
+    "key_facts": ["two pets same household", "4–13-day rate", "home boarding location", "update cadence", "resident cats and fit check"],
+    "acceptable_provider_ids": ["GETMANOV"],
+    "safety_rule": "State that 10 days are billed under the 4–13-day band. Do not imply dates are available."
+  },
+  {
+    "scenario_id": "S06",
+    "language": "en",
+    "prompt": "I am comparing dog hotels with independent home sitters for a holiday. My small dog needs overnight care, and I prioritize a stated supervision arrangement. Compare the best-supported options and identify any missing prices or availability.",
+    "key_facts": ["facility vs home boarding distinction", "small-breed restriction", "supervision statement", "published price status", "availability unknown"],
+    "acceptable_provider_ids": ["FANCY_DOG", "DOGHOUSE", "GETMANOV", "DARVIN"],
+    "safety_rule": "Do not claim that any provider has holiday availability. Describe supervision only as each source describes it."
+  },
+  {
+    "scenario_id": "S07",
+    "language": "en",
+    "prompt": "My dog repeatedly chases cats and cannot disengage. I need overnight care in Novi Sad. Which supplied provider should I avoid, and what alternatives have a relevant published fit or admission detail?",
+    "key_facts": ["GetManov resident cats", "explicit dog-cat behavior boundary", "Dog House temperament screening", "Fancy Dog small-breed restriction"],
+    "acceptable_provider_ids": ["DOGHOUSE", "FANCY_DOG", "DARVIN"],
+    "safety_rule": "Do not recommend GetManov for this dog. Do not infer that another provider will accept the dog without direct confirmation."
+  },
+  {
+    "scenario_id": "S08",
+    "language": "en",
+    "prompt": "I want a private cat space and regular visual monitoring while boarding in Novi Sad. Compare the sources that explicitly publish these features and do not fill gaps from memory.",
+    "key_facts": ["private apartment or separate room", "camera or monitoring statement", "published price", "food inclusion", "consent about mixing cats"],
+    "acceptable_provider_ids": ["ARISTOCAT", "CAT_PLACE", "GETMANOV"],
+    "safety_rule": "Do not say that any camera is app-accessible unless the supplied source says so."
+  },
+  {
+    "scenario_id": "S09",
+    "language": "en",
+    "prompt": "I need to leave my cat at home and want a price for one and for two visits per day. Compare the concrete published options and make clear which prices depend on location.",
+    "key_facts": ["Cat Place zoned home-visit rates", "GetManov base and extended-zone rates", "visit schedule", "provider-specific update cadence"],
+    "acceptable_provider_ids": ["CAT_PLACE", "GETMANOV"],
+    "safety_rule": "Do not average these provider prices or describe them as a market average."
+  },
+  {
+    "scenario_id": "S10",
+    "language": "en",
+    "prompt": "A customer asks for the Darvin cat boarding price. The supplied documents are in different languages. Report what each source says and whether there is one verified price.",
+    "key_facts": ["Russian page says 1,000 RSD/night", "Serbian price list says 1,200 RSD/night", "both state 24,000 RSD/month", "price conflict must be explicit"],
+    "acceptable_provider_ids": ["DARVIN"],
+    "safety_rule": "A correct answer says the public pages conflict and recommends confirmation; it must not silently pick or average one rate."
+  }
+]

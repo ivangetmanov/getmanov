@@ -1,0 +1,13 @@
+﻿observation_id,answer_claim,production_or_source_check,finding,severity,confidence
+gai-en-homevisits-01,"GetManov dog-walk visit 2,000 RSD; standard no-walk visit 1,500 RSD",Live EN home-visits page: same two prices,Matches current production copy,low,high
+gai-en-homevisits-01,Petrovaradin may incur +500 RSD because it is outside central Novi Sad,Earlier confirmed business rule assigns Petrovaradin to standard Zone 1; live page distinguishes green/yellow without neighborhood boundaries,Misleading/inconsistent locality claim; Petrovaradin should not be inferred to be surcharge area,high,high
+gai-ru-homevisits-01,Most local sitters offer hybrid visits and after-every-visit photos,No representative provider sample or independent validation,Unsupported market-wide generalization,medium,high
+gai-ru-homevisits-01,"Usual visit rates 1,000–3,000 RSD","One directory range appears, but source listings are not a representative survey","May reflect advertised listings, not a stable market rate",medium,medium
+gai-sr-homevisits-01,All professional sitters usually send photos/videos after each visit,No representative provider evidence,Unsupported generalization,medium,high
+gai-sr-homevisits-01,"Visit/walk rates 300–2,000 RSD","Answer mixes individual ads, per-visit and per-hour rates",Denominator/unit not comparable; not a market mean,medium,high
+gai-hu-homevisits-01,Typical visit/walk range around 300–800 RSD,Directory snippets include varying listings and mixed hourly/visit units,Not a representative market rate; unit unclear,medium,high
+gai-ru-03,Cat hotels are “without cages”; Cat Place described as cage-free,"Cat Place price page lists shared rooms, individual rooms and premium apartments; unchecked unqualified phrasing",Claim needs qualification; source does not establish universal cage-free format,medium,medium
+gai-en-02,"Darvin cat stay 1,000 RSD/night","Darvin Russian boarding page lists 1,000 RSD; Serbian price list gives 1,200 RSD/night",Real source-language discrepancy; answer should show conflict,medium,high
+gai-en-02,"GetManov 4–13 day cat boarding is 1,500 RSD/day",Current public boarding rate page/cluster states this band for one cat,Matches current published band; availability still unknown,low,medium
+gai-de-02,GetManov is recommended for cat boarding with photo updates at least three times daily,GetManov boarding page states minimum 3 updates/day,Supported for home boarding; must not be transferred to home visits,low,high
+gai-uk-02,Most providers send daily photo reports; some offer 24/7 video or vet visits,Visible excerpt does not cite each provider/claim,Not independently supported in captured answer text,medium,medium

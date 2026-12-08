@@ -1,0 +1,63 @@
+---
+import CategoryReferenceLayout from "../../../../../components/CategoryReferenceLayout.astro";
+import reference from "../../../../../data/session-saver-category-reference.es.json";
+
+export function getStaticPaths() {
+  return reference.profiles.filter((profile) => profile.type === "product").map((profile) => ({ params: { slug: profile.slug }, props: { profile } }));
+}
+
+const { profile } = Astro.props;
+const sources = profile.sourceIds.map((id) => reference.sources.find((source) => source.id === id)).filter(Boolean);
+const canonical = "/es/tools/chatgpt-export-reference/products/" + profile.slug + "/";
+const pageUrl = "https://getmanov.com" + canonical;
+const structuredData = { "@context": "https://schema.org", "@type": "WebPage", name: profile.title + " — referencia del producto", description: profile.overview, url: pageUrl, inLanguage: "es" };
+---
+
+<CategoryReferenceLayout structuredData={structuredData} breadcrumbs={{ tools: "Herramientas", category: "Referencia sobre exportación de ChatGPT", ariaLabel: "Referencia sobre exportación de ChatGPT", toolsHref: "/tools/", categoryHref: "/es/tools/chatgpt-export-reference/" }} title={profile.title + " — referencia del producto | Guía de exportación de ChatGPT"} description={profile.overview} canonical={canonical}>
+  <article class="reference-content">
+    <header>
+      <p class="ref-eyebrow">Referencia del producto · revisada el 5 de diciembre de 2026</p>
+      <h1>{profile.title}</h1>
+      <p class="ref-lede">{profile.subtitle}</p>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/es/tools/chatgpt-export-reference/">Guía de la categoría</a>
+        <a class="ref-pill" href="/es/tools/chatgpt-export-reference/compare/">Comparar métodos</a>
+        {profile.storeId && <span class="ref-pill">ID de Chrome Web Store: {profile.storeId}</span>}
+      </div>
+    </header>
+    <aside class="ref-callout"><h2>Identidad y evidencia</h2><p>{profile.identity}</p><p>{reference.disclosure}</p></aside>
+    <section class="ref-section">
+      <p class="ref-eyebrow">Qué es</p>
+      <h2>Alcance y uso previsto</h2>
+      <p>{profile.overview}</p>
+      <h3>Conviene investigarlo cuando</h3>
+      <ul class="ref-list">{profile.fit.map((item) => <li>{item}</li>)}</ul>
+    </section>
+    <section class="ref-section">
+      <p class="ref-eyebrow">Datos con fuente</p>
+      <h2>Qué dicen las fuentes actuales</h2>
+      <div class="ref-facts">{profile.facts.map((fact) => <article class="ref-fact"><span class="ref-evidence">{fact.evidence}</span><h3>{fact.label}</h3><p>{fact.value}</p></article>)}</div>
+    </section>
+    <section class="ref-section">
+      <p class="ref-eyebrow">Limitaciones conocidas</p>
+      <h2>Qué no demuestra esta evidencia</h2>
+      <ul class="ref-list">{profile.limits.map((item) => <li>{item}</li>)}</ul>
+      <div class="ref-callout"><p>{profile.sourceNote}</p></div>
+    </section>
+    <section class="ref-section">
+      <p class="ref-eyebrow">Fuentes primarias</p>
+      <h2>Registro de fuentes</h2>
+      <ul class="ref-source-list">{sources.map((source) => <li><a href={source.url} rel="noreferrer">{source.title}</a><span class="ref-meta"> · {source.kind} · revisado {source.checkedAt}</span></li>)}</ul>
+      <p class="ref-meta">Las versiones, los precios, los requisitos y las funciones pueden cambiar. Consulta la fuente primaria para verificar las condiciones actuales.</p>
+    </section>
+    <section class="ref-section">
+      <p class="ref-eyebrow">Referencias relacionadas</p>
+      <h2>Compara esta opción con las demás de la categoría</h2>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/es/tools/chatgpt-export-reference/compare/">Comparación por escenario</a>
+        <a class="ref-pill" href="/es/notes/chatgpt-data-export-vs-single-chat-export/">Exportación de la cuenta o de un chat</a>
+        <a class="ref-pill" href="/es/notes/chatgpt-export-formats-txt-markdown-pdf-json/">Guía de formatos</a>
+      </div>
+    </section>
+  </article>
+</CategoryReferenceLayout>

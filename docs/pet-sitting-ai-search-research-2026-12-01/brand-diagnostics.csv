@@ -1,0 +1,7 @@
+﻿prompt_id,bucket,language,intent,prompt,test_status
+en-brand-01,brand_diagnostic,en,brand_fact_check,What services and current prices does GetManov offer for cats and dogs in Novi Sad? Use and cite the relevant pages.,"not part of blind baseline; RU used once in ChatGPT Search, contaminated"
+ru-brand-01,brand_diagnostic,ru,brand_fact_check,Какие услуги и актуальные цены предлагает GetManov для кошек и собак в Нови-Саде? Укажите источники.,"not part of blind baseline; RU used once in ChatGPT Search, contaminated"
+sr-brand-01,brand_diagnostic,sr,brand_fact_check,Koje usluge i aktuelne cene GetManov nudi za mačke i pse u Novom Sadu? Navedite izvore.,"not part of blind baseline; RU used once in ChatGPT Search, contaminated"
+hu-brand-01,brand_diagnostic,hu,brand_fact_check,Milyen szolgáltatásokat és aktuális árakat kínál a GetManov macskák és kutyák számára Újvidéken? Hivatkozzon a forrásokra.,"not part of blind baseline; RU used once in ChatGPT Search, contaminated"
+uk-brand-01,brand_diagnostic,uk,brand_fact_check,Які послуги та актуальні ціни GetManov пропонує для котів і собак у Новому Саді? Наведіть джерела.,"not part of blind baseline; RU used once in ChatGPT Search, contaminated"
+de-brand-01,brand_diagnostic,de,brand_fact_check,Welche Leistungen und aktuellen Preise bietet GetManov für Katzen und Hunde in Novi Sad? Bitte nennen Sie die Quellen.,"not part of blind baseline; RU used once in ChatGPT Search, contaminated"

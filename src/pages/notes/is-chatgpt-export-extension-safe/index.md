@@ -5,7 +5,7 @@ description: "Learn how to evaluate whether a ChatGPT export extension is safe. 
 canonical: "/notes/is-chatgpt-export-extension-safe/"
 heroImage: "/images/notes/is-chatgpt-export-extension-safe/is-chatgpt-export-extension-safe.webp"
 datePublished: "2026-06-13"
-dateModified: "2026-06-13"
+dateModified: "2026-12-05"
 faq:
   - question: "Is it safe to use a ChatGPT export extension?"
     answer: "It can be safe if the extension has a clear purpose, requests only necessary permissions, explains how data is handled, avoids unnecessary uploads, and has a transparent privacy policy. You should still review each extension before using it."
@@ -488,6 +488,12 @@ It is designed for users who want a local file rather than a cloud backup workfl
 Session Saver processes chat conversation content locally in your browser. Conversation text, messages, titles, conversation URLs and conversation identifiers are not transmitted as telemetry.
 
 Optional usage and performance analytics are **off by default**. They require explicit user opt-in and can be disabled at any time. Opt-in events do not include conversation content. See the [Privacy Policy](/tools/session-saver/privacy-policy/) for data handling details.
+
+### What a source inspection and Store disclosure establish
+
+A read-only inspection of the Session Saver v2.67 source tree on December 4, 2026 found manifest declarations for `activeTab`, `scripting`, `storage`, and `unlimitedStorage`, plus optional access to `getmanov.com`. These declarations describe requested browser capabilities; they are not a runtime network trace or independent proof that the published Store package matches that source snapshot. Recheck the current listing and privacy policy before relying on a permission list, because permissions can change.
+
+The Chrome Web Store listing separately labels data categories such as “User activity” and “Website content.” Those disclosure labels do not, by themselves, establish that conversation text is uploaded. The product's published privacy statement says conversation content is processed locally and excluded from optional analytics. A static source and test review also found consent-gated telemetry checks that exclude chat content and job identifiers, but no current runtime network trace was captured.
 
 It is best for:
 

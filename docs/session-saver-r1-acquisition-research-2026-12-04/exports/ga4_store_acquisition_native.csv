@@ -1,0 +1,41 @@
+# ----------------------------------------
+# Traffic acquisition: Session primary channel group (Default channel group)
+# Account: Chrome Web Store developer properties
+# Property: negkdfmbiophoipcalliiemalkghlidj
+# ----------------------------------------
+# 
+# All Users
+# Start date: 20261105
+# End date: 20261202
+Session primary channel group (Default channel group),Session source/medium,Sessions,Engaged sessions,Engagement rate,Average online session engagement,Online session events,Event count,Key events,Session key event rate,Total revenue
+Direct,(direct) / (none),61,20,0.32786885245901637,3.3934426229508197,3.4754098360655736,212,0,0,0
+Organic Search,google / organic,14,5,0.35714285714285715,6.785714285714286,3.642857142857143,51,0,0,0
+Organic Search,bing / organic,6,1,0.16666666666666666,0.8333333333333334,2.8333333333333335,17,0,0,0
+Unassigned,ext_sidebar / (not set),5,2,0.4,4.4,3.2,16,0,0,0
+Organic Search,duckduckgo / organic,4,2,0.5,12.25,3.5,14,0,0,0
+AI Assistant,chatgpt.com / ai-assistant,2,0,0,0,2.5,5,0,0,0
+Organic Search,in.search.yahoo.com / referral,1,0,0,0,3,3,0,0,0
+Organic Search,noai.duckduckgo.com / referral,1,0,0,0,3,3,0,0,0
+Organic Social,blog.naver.com / referral,1,0,0,0,3,3,0,0,0
+Unassigned,ext_app_menu / (not set),1,1,1,7,4,4,0,0,0
+Organic Search,yandex.ru / referral,0,0,0,0,0,0,0,0,0
+Referral,kagi.com / referral,0,0,0,0,0,0,0,0,0
+Unassigned,(not set),0,0,0,0,0,0,0,0,0
+
+# All Users
+# Start date: 20261008
+# End date: 20261104
+Session primary channel group (Default channel group),Session source/medium,Sessions,Engaged sessions,Engagement rate,Average online session engagement,Online session events,Event count,Key events,Session key event rate,Total revenue
+Direct,(direct) / (none),47,9,0.19148936170212766,1.3191489361702127,2.978723404255319,140,0,0,0
+Organic Search,google / organic,26,6,0.23076923076923078,10.461538461538462,3.1153846153846154,81,0,0,0
+Organic Search,bing / organic,4,1,0.25,0,3,12,0,0,0
+Unassigned,ext_sidebar / (not set),6,2,0.3333333333333333,5.666666666666667,3.1666666666666665,19,0,0,0
+Organic Search,duckduckgo / organic,1,1,1,0,5,5,0,0,0
+AI Assistant,chatgpt.com / ai-assistant,0,0,0,0,0,0,0,0,0
+Organic Search,in.search.yahoo.com / referral,0,0,0,0,0,0,0,0,0
+Organic Search,noai.duckduckgo.com / referral,0,0,0,0,0,0,0,0,0
+Organic Social,blog.naver.com / referral,0,0,0,0,0,0,0,0,0
+Unassigned,ext_app_menu / (not set),1,0,0,0,3,3,0,0,0
+Organic Search,yandex.ru / referral,3,1,0.3333333333333333,1,2.6666666666666665,8,0,0,0
+Referral,kagi.com / referral,1,0,0,0,3,3,0,0,0
+Unassigned,(not set),1,0,0,0,3,3,0,0,0

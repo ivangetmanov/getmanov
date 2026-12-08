@@ -1,0 +1,4 @@
+scope,days,current_start,current_end,current_clicks,current_impressions_rounded,current_ctr_percent,current_avg_position,previous_start,previous_end,previous_clicks,previous_impressions_rounded,previous_ctr_percent,previous_avg_position,source_note
+sitewide_web,28,2026-11-05,2026-12-02,154,19100,0.8,8.1,2026-10-08,2026-11-04,81,14300,0.6,7.5,GSC UI; impressions rounded
+sitewide_web,56,2026-10-08,2026-12-02,235,33400,0.7,7.8,2026-08-13,2026-10-07,240,33600,0.7,8.8,GSC UI; impressions rounded
+sitewide_web,90,2026-09-04,2026-12-02,381,52700,0.7,7.9,2026-06-06,2026-09-03,168,31200,0.5,12.8,GSC UI; impressions rounded

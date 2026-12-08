@@ -1,0 +1,19 @@
+{
+  "package": "E8 — Session Saver live export benchmark",
+  "research_date": "2026-12-05",
+  "researcher_disclosure": "Conducted by the Session Saver developer; not independent third-party validation.",
+  "live_export_runs": 0,
+  "setup_observations": 8,
+  "scenario_count": 12,
+  "candidate_count": 6,
+  "scenario_product_records": 72,
+  "raw_product_exports": 0,
+  "purchase_count": 0,
+  "paid_api_call_count": 0,
+  "copied_reference_directory": "references/",
+  "dataset_generator": "build_results.py",
+  "publication_status": "Private draft; not published.",
+  "production_changes": 0,
+  "prompt_submission_attempts": 1,
+  "prompt_submission_state": "unknown_after_profile_switch"
+}

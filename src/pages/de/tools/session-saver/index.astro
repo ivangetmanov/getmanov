@@ -1,0 +1,768 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+
+const storeUrl =
+  "https://chromewebstore.google.com/detail/chatgpt-session-saver/negkdfmbiophoipcalliiemalkghlidj/";
+const reviewUrl =
+  "https://chromewebstore.google.com/detail/chatgpt-session-saver/negkdfmbiophoipcalliiemalkghlidj/reviews";
+const title =
+  "ChatGPT Session Saver – lange ChatGPT-Unterhaltungen sichern und exportieren";
+const description =
+  "Lange ChatGPT-Unterhaltungen als übersichtliche Frage-Antwort-Paare und TXT-Dateien sichern, durchsuchen und exportieren. ChatGPT Session Saver im Chrome Web Store installieren.";
+const canonical = "/de/tools/session-saver/";
+const features = [
+  { title: "Gesamten Chat exportieren", text: "Eine lange Unterhaltung als Frage-Antwort-Paare speichern, einschließlich älterer Nachrichten, die ChatGPT beim Scrollen nachlädt." },
+  { title: "Die letzten 10, 20 oder 30 Paare", text: "Nur die neuesten Frage-Antwort-Paare sichern, wenn Sie lediglich den jüngsten Teil einer Unterhaltung benötigen." },
+  { title: "Ab der aktuellen Position nach oben oder unten", text: "An der Stelle beginnen, an der Sie gerade lesen. Nach oben werden frühere Nachrichten erfasst, nach unten die folgenden." },
+  { title: "Exporte in mehreren Tabs", text: "In jedem ChatGPT-Tab einen unabhängigen Export starten. Jede Unterhaltung hat ihren eigenen Vorgang und Fortschritt." },
+  { title: "Popup schließen und weiterspeichern", text: "Das Popup kann geschlossen werden, während der Vorgang läuft. Lassen Sie den ursprünglichen ChatGPT-Tab geöffnet und prüfen Sie bei einem langen Ergebnis Anfang, Mitte und Ende, bevor Sie sich darauf verlassen." },
+  { title: "Gespeicherten Lauf wiederherstellen", text: "Einen verfügbaren gespeicherten Lauf wiederherstellen, die zurückgewonnenen Frage-Antwort-Paare prüfen und als TXT exportieren." },
+  { title: "Fragen und Antworten durchsuchen", text: "Fragen und Antworten in getrennten Spalten prüfen, beide Spalten durchsuchen und zwischen passenden Textstellen springen." },
+  { title: "Kopieren oder als TXT exportieren", text: "Fragen und Antworten getrennt kopieren oder das Ergebnis als durchsuchbare lokale TXT-Datei speichern." },
+];
+const useCases = [
+  ["Forschung", "Interviews, Literaturrecherchen und explorative Analysen festhalten."],
+  ["Entwicklung", "Debugging-Sitzungen, Architekturgespräche und Code-Erklärungen aufbewahren."],
+  ["Studium", "Nachhilfe, Lernnotizen und ausführliche Erklärungen sichern."],
+  ["Erfahrene KI-Nutzer", "Ein durchsuchbares Archiv aufbauen, statt wertvolle Unterhaltungen zu verlieren."],
+  ["Wissensarbeit", "Nützliche Frage-Antwort-Paare in Notizen, Dokumentation oder eine persönliche Wissensdatenbank übernehmen."],
+  ["Langjährige ChatGPT-Nutzer", "Wichtige Unterhaltungen auch außerhalb der ChatGPT-Seitenleiste verfügbar halten."],
+];
+const faqItems = [
+  { question: "Wie exportiere ich eine lange ChatGPT-Unterhaltung?", answer: "Öffnen Sie die Unterhaltung und starten Sie ChatGPT Session Saver. Wählen Sie den gesamten Chat, die letzten 10, 20 oder 30 Frage-Antwort-Paare oder den Export ab der aktuellen Position nach oben bzw. unten. Starten Sie anschließend den Vorgang. Lassen Sie den ursprünglichen ChatGPT-Tab geöffnet, prüfen Sie die extrahierten Paare und exportieren Sie sie als TXT-Datei." },
+  { question: "Wie sichere ich einen ganzen ChatGPT-Chat?", answer: "Wählen Sie den gesamten Chat aus. Session Saver lädt während der Erfassung ältere ChatGPT-Nachrichten nach und stützt sich nicht nur auf das, was gerade auf dem Bildschirm sichtbar ist. Das Ergebnis wird lokal als Frage-Antwort-Paare gespeichert. ChatGPT stellt möglicherweise nicht jede Nachricht bereit. Prüfen Sie deshalb die Vollständigkeit, bevor Sie das Ergebnis als Archiv verwenden." },
+  { question: "Kann ich ChatGPT als TXT exportieren?", answer: "Ja. Sie können die extrahierten Frage-Antwort-Paare als lokale TXT-Datei exportieren. Sie lässt sich einfach durchsuchen, bearbeiten, archivieren und wiederverwenden. Fragen und Antworten können Sie auch getrennt aus den jeweiligen Spalten kopieren." },
+  { question: "Wie lassen sich ChatGPT-Unterhaltungen am besten sichern?", answer: "Wenn Sie eine aktive Unterhaltung später weiterverwenden möchten, ist ein strukturierter lokaler Textexport meist praktischer als Screenshots oder manuelles Kopieren und Einfügen: Der Ablauf aus Frage und Antwort bleibt erhalten und die Datei ist durchsuchbar." },
+  { question: "Kann ChatGPT einzelne Chats exportieren?", answer: "ChatGPT bietet einen Datenexport für das gesamte Konto und die Möglichkeit, Unterhaltungen zu teilen. Session Saver ist dafür gedacht, eine einzelne aktive Unterhaltung direkt als strukturierte lokale TXT-Datei zu sichern." },
+  { question: "Kann ich das Popup schließen, während gespeichert wird?", answer: "Der Erfassungsvorgang kann weiterlaufen, wenn Sie das Popup schließen oder zu einem anderen Tab wechseln, solange der ursprüngliche ChatGPT-Tab geöffnet bleibt. Öffnen Sie das Popup erneut, um den Fortschritt aufzurufen. Während der Computer im Energiesparmodus ist, pausiert die Verarbeitung und wird nach dem Aufwachen fortgesetzt. Fortschrittsanzeige und angeforderte Paarzahl belegen nicht, dass jede Nachricht erfasst wurde: Bei einem historischen QA-Lauf mit Hintergrund-Tab unter v2.66 wurden 20 Paare ausgegeben; beim Vergleich mit der Quellunterhaltung fehlten jedoch vier Paare aus dem Verlauf. Die v2.67-Fixture-Tests deckten das Timing im Hintergrund-Tab ab. Die Recherche im Dezember 2026 ergab aber keinen neuen Live-Langchat-Test, mit dem sich die Vollständigkeit im aktuellen ChatGPT-Interface für Hintergrund-Tabs prüfen ließ. Prüfen Sie bei einem langen Thread erkennbare Frage-Antwort-Paare nahe dem Anfang, in der Mitte und am Ende, bevor Sie die TXT-Datei als vollständiges Archiv behandeln. Die Anleitung zum Export langer Chats auf dieser Website erklärt diese Drei-Punkte-Prüfung." },
+  { question: "Kann ich Unterhaltungen aus mehreren ChatGPT-Tabs sichern?", answer: "Ja. In jedem ChatGPT-Tab kann ein eigener Erfassungsvorgang laufen. Starten Sie den Export in jedem Tab und öffnen Sie dort das Popup erneut, um den jeweiligen Fortschritt zu prüfen. Lassen Sie die ursprünglichen Tabs geöffnet, solange die Vorgänge laufen." },
+  { question: "Kann ich einen früheren Lauf wiederherstellen?", answer: "Wenn ein gespeicherter Lauf verfügbar ist, können Sie ihn in der Erweiterung auswählen, um die gesicherten Frage-Antwort-Paare zur Prüfung und zum TXT-Export wiederherzustellen. Ein unterbrochener Lauf enthält möglicherweise nur die bis zur Unterbrechung gespeicherten Paare. Die Wiederherstellung garantiert keine vollständige Unterhaltung." },
+  { question: "Sendet Session Saver meine Unterhaltungen an einen Server?", answer: "Nein. Unterhaltungstext, Fragen, Antworten, Titel, Unterhaltungs-URLs und Unterhaltungs-IDs werden lokal verarbeitet und nicht an die Server des Entwicklers gesendet. Optionale Nutzungs- und Leistungsanalysen sind standardmäßig deaktiviert, setzen Ihre ausdrückliche Zustimmung voraus und lassen sich jederzeit ausschalten. Diese Ereignisdaten enthalten keine Gesprächsinhalte." },
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "inLanguage": "de",
+      name: "ChatGPT Session Saver",
+      applicationCategory: "BrowserApplication",
+      operatingSystem: "Chrome",
+      description,
+      url: "https://getmanov.com/de/tools/session-saver/",
+      installUrl: storeUrl,
+      author: {
+        "@type": "Person",
+        name: "Ivan Getmanov",
+        url: "https://getmanov.com",
+      },
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "de",
+      mainEntity: faqItems.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical}>
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(structuredData)}
+  ></script>
+
+  <section class="session-saver-page">
+    <div class="hero-shell">
+      <div class="hero-copy">
+        <a class="store-status" href={storeUrl} target="_blank" rel="noreferrer" data-cta-location="hero_store_status">
+          <span aria-hidden="true">✓</span>
+          Im Chrome Web Store verfügbar
+        </a>
+        <h1>Lange ChatGPT-Unterhaltungen sichern und exportieren</h1>
+        <p class="lead">
+          Lange ChatGPT-Chats in übersichtliche Frage-Antwort-Exporte umwandeln. Den ganzen Chat oder nur den benötigten Abschnitt sichern, dann durchsuchen, kopieren und als lokale TXT-Datei exportieren.
+        </p>
+        <div class="hero-actions">
+          <a
+            class="button button--primary"
+            href={storeUrl}
+            target="_blank"
+            rel="noreferrer"
+            data-cta-location="hero_install"
+          >
+            Im Chrome Web Store installieren
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="button button--secondary" href="#features">Funktionen ansehen</a>
+        </div>
+        <p class="hero-note">
+          Kostenlose Chrome-Erweiterung aus dem offiziellen Chrome Web Store. Kein ChatGPT-API-Schlüssel, kein zusätzliches Konto und keine manuelle ZIP-Einrichtung erforderlich.
+        </p>
+      </div>
+
+      <div class="hero-visual">
+        <img
+          src="/images/tools/session-saver/session-saver-hero.webp"
+          alt="ChatGPT Session Saver wandelt eine lange Unterhaltung in übersichtliche Frage-Antwort-Paare um"
+          width="1800"
+          height="1132"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+
+    <section class="trust-strip" aria-label="Vertrauensmerkmale des Produkts">
+      <a href={storeUrl} target="_blank" rel="noreferrer" data-cta-location="trust_strip_listing">
+        <span>Offizieller Eintrag</span>
+        <strong>Im Chrome Web Store verfügbar</strong>
+      </a>
+      <div>
+        <span>Datenschutz zuerst</span>
+        <strong>Chats werden lokal verarbeitet</strong>
+      </div>
+      <div>
+        <span>Einfache Einrichtung</span>
+        <strong>Kein API-Schlüssel und kein zusätzliches Konto</strong>
+      </div>
+    </section>
+
+    <section id="features" class="section features-section">
+      <div class="section-heading">
+        <p class="eyebrow">Funktionsupdate · September 2026 · v2.65</p>
+        <h2>Wissen aus langen ChatGPT-Chats sichern</h2>
+        <p>
+          Version 2.65 verbessert die Zuverlässigkeit, wenn ChatGPT ältere Nachrichten nachlädt oder jeweils nur einen Teil einer langen Unterhaltung anzeigt. Wählen Sie den gewünschten Umfang, arbeiten Sie über mehrere Tabs hinweg und kehren Sie zu einem gespeicherten Fortschritt zurück.
+        </p>
+        <p>
+          Der am 4. Dezember 2026 beobachtete Chrome-Web-Store-Eintrag zeigte Version 2.67, aktualisiert am 14. Oktober 2026. Die Funktionsbeschreibung auf dieser Seite bezieht sich auf die frühere Veröffentlichung v2.65 vom September 2026.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        {features.map((feature, index) => (
+          <article>
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <h3>{feature.title}</h3>
+            <p>{feature.text}</p>
+          </article>
+        ))}
+      </div>
+      <aside class="reliability-note" aria-label="Testergebnis zu langen Unterhaltungen">
+        <p><strong>584 Frage-Antwort-Paare in einem echten manuellen Test.</strong></p>
+        <p>
+          Eine sehr lange Unterhaltung ergab einen Export mit 584 Paaren. Das ist ein Testergebnis und keine Garantie, dass sich in jedem langen Chat alle früheren Nachrichten erfassen lassen. Prüfen Sie Ihr Ergebnis auf Vollständigkeit. Kontrollieren Sie bei langen Threads einen erkennbaren Austausch nahe dem Anfang, in der Mitte und am Ende; allein die Paarzahl belegt nicht, dass kein Abschnitt fehlt.
+        </p>
+      </aside>
+    </section>
+
+    <section id="workflow" class="section workflow-section">
+      <div class="section-heading">
+        <p class="eyebrow">So läuft der Export ab</p>
+        <h2>Vom aktiven ChatGPT-Thread zur lokalen TXT-Datei</h2>
+        <p>
+          Wählen Sie den gewünschten Exportumfang und prüfen Sie Fragen und Antworten anschließend in getrennten Spalten. Durchsuchen Sie die Treffer, springen Sie zwischen ihnen, kopieren Sie eine der Spalten oder exportieren Sie das Ergebnis als TXT.
+        </p>
+      </div>
+      <div
+        class="case-gallery product-workflow-gallery"
+        aria-label="Exportablauf von ChatGPT Session Saver"
+      >
+        <img src="/images/tools/session-saver/workflow/01-choose-export-scope.webp" alt="Menü für den Exportumfang mit gesamtem Chat, den letzten 10, 20 oder 30 Paaren sowie dem Export ab der aktuellen Position nach oben oder unten" width="1280" height="765" loading="lazy" />
+        <img src="/images/tools/session-saver/workflow/02-extraction-in-progress.webp" alt="ChatGPT Session Saver erfasst Fragen und Antworten aus einer langen Unterhaltung" width="1280" height="768" loading="lazy" />
+        <img src="/images/tools/session-saver/workflow/03-review-qa-pairs.webp" alt="Extrahierte ChatGPT-Fragen und -Antworten vor dem Export durchsuchen und prüfen" width="1280" height="768" loading="lazy" />
+        <img src="/images/tools/session-saver/workflow/04-export-txt.webp" alt="ChatGPT-Unterhaltung als TXT-Datei exportiert und heruntergeladen" width="1230" height="800" loading="lazy" />
+        <img src="/images/tools/session-saver/workflow/05-open-local-txt.webp" alt="Eine gespeicherte ChatGPT-Unterhaltung als lokal gespeicherte, strukturierte TXT-Datei geöffnet" width="1280" height="744" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="section use-cases-section">
+      <div class="section-heading">
+        <p class="eyebrow">Für wen es hilfreich ist</p>
+        <h2>Für Aufgaben, die über einen einzelnen Chat hinausgehen</h2>
+      </div>
+      <div class="use-cases-grid">
+        {useCases.map(([title, text]) => (
+          <article>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section split-card">
+      <div>
+        <p class="eyebrow">Datenschutz von Anfang an</p>
+        <h2>Ihre Unterhaltungen bleiben auf Ihrem Gerät</h2>
+        <p>
+          Session Saver verarbeitet Gesprächsinhalte lokal in Ihrem Browser. Unterhaltungstexte, Fragen, Antworten, Titel, Unterhaltungs-URLs und Unterhaltungs-IDs werden nicht an die Server des Entwicklers gesendet.
+        </p>
+        <p>
+          Optionale Nutzungs- und Leistungsanalysen sind <strong>standardmäßig deaktiviert</strong>.
+          Sie werden nur nach Ihrer ausdrücklichen Zustimmung aktiviert, lassen sich jederzeit ausschalten und enthalten keine Gesprächsinhalte.
+        </p>
+        <a class="text-link" href="/tools/session-saver/privacy-policy/">
+          Datenschutzerklärung lesen
+        </a>
+      </div>
+      <img
+        src="/images/tools/session-saver/session-saver-ui.webp"
+        alt="Oberfläche von ChatGPT Session Saver mit Exportfortschritt sowie getrennten Spalten für Fragen und Antworten"
+        width="1520"
+        height="1190"
+        loading="lazy"
+      />
+    </section>
+
+    <section class="section guide-card">
+      <p class="eyebrow">Möchten Sie die Methoden vergleichen?</p>
+      <h2>Die passende Methode zum Sichern einer langen ChatGPT-Unterhaltung wählen</h2>
+      <p>
+        Vergleichen Sie den offiziellen Kontoexport, geteilte Links, PDF, manuelles Kopieren und Einfügen sowie den strukturierten lokalen TXT-Export.
+      </p>
+      <a class="text-link" href="/de/notes/export-long-chatgpt-chats/">
+        Den vollständigen Leitfaden zum ChatGPT-Export lesen
+      </a>
+      <a class="text-link" href="/de/notes/export-single-chatgpt-conversation/" data-cta-location="single_chat_export_guide">
+        Erfahren, wie Sie eine einzelne ChatGPT-Unterhaltung exportieren
+      </a>
+    </section>
+
+    <section class="section faq">
+      <p class="eyebrow">Häufige Fragen</p>
+      <h2>ChatGPT-Unterhaltungen sichern und exportieren</h2>
+      {faqItems.map((item, index) => (
+        <details open={index === 0}>
+          <summary>{item.question}</summary>
+          <p>{item.answer}</p>
+        </details>
+      ))}
+    </section>
+
+    <section class="section review-card">
+      <div class="review-icon" aria-hidden="true">★</div>
+      <div>
+        <p class="eyebrow">Gefällt Ihnen Session Saver?</p>
+        <h2>Anderen ChatGPT-Nutzern helfen, die Erweiterung zu finden</h2>
+        <p>
+          Wenn Ihnen die Erweiterung beim Sichern oder Exportieren Ihrer Chats geholfen hat, hinterlassen Sie bitte eine kurze Bewertung im Chrome Web Store.
+        </p>
+      </div>
+      <a
+        class="button button--primary"
+        href={reviewUrl}
+        target="_blank"
+        rel="noreferrer"
+        data-cta-location="review_request"
+      >
+        Im Chrome Web Store bewerten
+      </a>
+    </section>
+
+    <section class="section support-card">
+      <span class="support-heart" aria-hidden="true">♥</span>
+      <div>
+        <p class="eyebrow">Entwicklung unterstützen</p>
+        <h2>Möchten Sie das Projekt unterstützen?</h2>
+        <p>
+          Schon durch Installation, Weiterempfehlung und Bewertung von Session Saver helfen Sie dem Projekt. Eine direkte Unterstützungsmöglichkeit kann später hier ergänzt werden.
+        </p>
+      </div>
+      <a class="text-link" href={reviewUrl} target="_blank" rel="noreferrer" data-cta-location="support_review">
+        Mit einer Bewertung unterstützen
+      </a>
+    </section>
+
+    <section class="creator-card">
+      <p><strong>Entwickelt von Ivan Getmanov</strong></p>
+      <p>
+        Ein unabhängiges Produkt, das Menschen dabei unterstützt, ChatGPT-Unterhaltungen zu organisieren und zu bewahren.
+      </p>
+      <a href="https://getmanov.com">getmanov.com</a>
+    </section>
+  </section>
+
+  <style>
+    :global(.prose:has(.session-saver-page)) {
+      max-width: none;
+      padding: 0;
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .session-saver-page {
+      --ink: #091426;
+      --muted: #627085;
+      --line: #dce7f1;
+      --panel: rgba(255, 255, 255, 0.78);
+      --green: #36a873;
+      --green-dark: #147553;
+      --blue: #2f5eea;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 8%, rgba(54, 168, 115, 0.18), transparent 28%),
+        radial-gradient(circle at 90% 0%, rgba(47, 94, 234, 0.13), transparent 26%),
+        linear-gradient(180deg, #f7fbff 0%, #eef8f3 52%, #ffffff 100%);
+      margin: -34px 0;
+      padding: 48px 20px 72px;
+    }
+
+    .session-saver-page a {
+      color: inherit;
+    }
+
+    .hero-shell,
+    .trust-strip,
+    .section,
+    .creator-card {
+      max-width: 1180px;
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    .hero-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 0.98fr) minmax(420px, 1.02fr);
+      gap: 40px;
+      align-items: center;
+      padding: 34px 0 44px;
+    }
+
+    .hero-copy,
+    .hero-visual {
+      min-width: 0;
+    }
+
+    .store-status {
+      display: inline-flex;
+      gap: 9px;
+      align-items: center;
+      margin-bottom: 20px;
+      color: var(--green-dark);
+      font-size: 14px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .store-status span {
+      width: 25px;
+      height: 25px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green-dark);
+      color: #fff;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    .hero-copy h1 {
+      max-width: 650px;
+      margin-bottom: 20px;
+      font-size: clamp(44px, 4.9vw, 70px);
+      line-height: 0.94;
+      letter-spacing: -0.06em;
+      text-wrap: balance;
+    }
+
+    .lead {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: clamp(21px, 2.2vw, 29px);
+      line-height: 1.22;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .hero-note {
+      max-width: 680px;
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .button {
+      display: inline-flex;
+      gap: 9px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 850;
+      padding: 13px 19px;
+      text-decoration: none;
+      transition: transform 150ms ease, box-shadow 150ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      opacity: 1;
+    }
+
+    .session-saver-page .button--primary {
+      border-color: var(--green-dark);
+      background: var(--green-dark);
+      color: #fff;
+      box-shadow: 0 14px 34px rgba(20, 117, 83, 0.2);
+    }
+
+    .button--secondary {
+      border-color: #a9b5c2;
+      background: rgba(255, 255, 255, 0.68);
+    }
+
+    .hero-visual img,
+    .split-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 30px;
+      box-shadow: 0 30px 80px rgba(9, 20, 38, 0.15);
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--line);
+    }
+
+    .trust-strip > * {
+      background: var(--panel);
+      padding: 22px;
+      text-decoration: none;
+    }
+
+    .trust-strip a:hover {
+      background: #fff;
+      opacity: 1;
+    }
+
+    .trust-strip span {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .trust-strip strong {
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .section {
+      padding-top: 76px;
+    }
+
+    .section-heading {
+      max-width: 880px;
+    }
+
+    .section h2 {
+      margin-bottom: 18px;
+      font-size: clamp(36px, 5vw, 68px);
+      line-height: 0.98;
+      letter-spacing: -0.06em;
+      text-wrap: balance;
+    }
+
+    .section p {
+      color: var(--muted);
+      font-size: 19px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .feature-grid article,
+    .use-cases-grid article,
+    .guide-card,
+    .split-card,
+    .faq details,
+    .review-card,
+    .support-card {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--panel);
+      padding: 22px;
+    }
+
+    .feature-grid article > span {
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+    }
+
+    .feature-grid h3,
+    .use-cases-grid h3 {
+      margin: 16px 0 8px;
+      font-size: 22px;
+      line-height: 1.12;
+    }
+
+    .feature-grid p,
+    .use-cases-grid p {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .reliability-note {
+      margin-top: 20px;
+      padding: 20px 22px;
+      border-left: 3px solid var(--green-dark);
+      border-radius: 0 16px 16px 0;
+      background: var(--panel);
+    }
+
+    .reliability-note p {
+      max-width: 880px;
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .reliability-note p + p {
+      margin-top: 6px;
+    }
+
+    .reliability-note strong {
+      color: var(--ink);
+    }
+
+    .workflow-section .section-heading {
+      margin-bottom: 30px;
+    }
+
+    .workflow-section :global(.case-gallery-shell) {
+      width: 100%;
+      margin: 0;
+      transform: none;
+    }
+
+    .workflow-section :global(.case-gallery.case-gallery--carousel) {
+      background: #0b1019;
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .workflow-section :global(.case-gallery.case-gallery--carousel .case-gallery__image) {
+      height: min(72vh, 720px);
+      min-height: 460px;
+      padding: 18px;
+      object-fit: contain;
+    }
+
+    .use-cases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .split-card {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 34px;
+      align-items: center;
+      padding: 28px;
+    }
+
+    .guide-card,
+    .faq {
+      max-width: 900px;
+    }
+
+    .text-link {
+      color: var(--green-dark);
+      font-weight: 850;
+      text-decoration-thickness: 2px;
+    }
+
+    .faq details {
+      margin-top: 12px;
+    }
+
+    .faq summary {
+      cursor: pointer;
+      font-weight: 850;
+    }
+
+    .faq details p {
+      margin: 12px 0 0;
+      font-size: 17px;
+    }
+
+    .review-card {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 22px;
+      align-items: center;
+      background:
+        radial-gradient(circle at 0 0, rgba(54, 168, 115, 0.18), transparent 42%),
+        #fff;
+    }
+
+    .review-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: #e5f3ed;
+      color: var(--green-dark);
+      font-size: 27px;
+    }
+
+    .review-card h2,
+    .support-card h2 {
+      margin-bottom: 8px;
+      font-size: clamp(28px, 3vw, 42px);
+      line-height: 1.04;
+    }
+
+    .review-card p,
+    .support-card p {
+      margin-bottom: 0;
+      font-size: 17px;
+    }
+
+    .support-card {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+      max-width: 940px;
+      padding: 20px 22px;
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .support-heart {
+      color: #d65b75;
+      font-size: 30px;
+    }
+
+    .creator-card {
+      margin-top: 68px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .creator-card p {
+      max-width: 720px;
+      margin-bottom: 8px;
+    }
+
+    .creator-card strong,
+    .creator-card a {
+      color: var(--ink);
+    }
+
+    @media (max-width: 980px) {
+      .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .review-card,
+      .support-card {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+
+      .review-card .button,
+      .support-card .text-link {
+        grid-column: 2;
+        justify-self: start;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-shell,
+      .split-card,
+      .trust-strip,
+      .use-cases-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-shell {
+        padding-top: 18px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .session-saver-page {
+        padding-inline: 14px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions {
+        display: grid;
+      }
+
+      .hero-actions .button {
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .review-card,
+      .support-card {
+        grid-template-columns: 1fr;
+      }
+
+      .review-card .button,
+      .support-card .text-link {
+        grid-column: 1;
+        justify-self: stretch;
+      }
+
+      .hero-visual img,
+      .split-card img {
+        border-radius: 20px;
+      }
+    }
+  </style>
+</BaseLayout>

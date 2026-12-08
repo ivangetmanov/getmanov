@@ -1,0 +1,9 @@
+inferred_concept_id,concept,source_observation_ids,evidence_type,inference_basis,count_within_this_experiment,is_directly_observed_query
+IC-01,export one ChatGPT conversation to Markdown without account-wide export,E11-01;E11-09,Original user prompts,Matched high-intent scenario on two surfaces; not an internal query,2,No
+IC-02,save a long or lazy-loaded ChatGPT thread locally without scrolling or cloud upload,E11-02;E11-10,Original prompts and answer topics,Constraints occur in prompts and answer concepts; query wording is researcher inference,2,No
+IC-03,export only the last N ChatGPT messages as TXT,E11-03;E11-04;E11-05;E11-06;E11-07;E11-08,Original prompts,"Repeated prompt family in English, Spanish, Russian, Brazilian Portuguese, German and Japanese",6,No
+IC-04,distinguish N individual messages from N complete Q&A pairs,E11-02;E11-03;E11-06;E11-08,Prompt contrast and visible code analysis,A prompt requests pairs while snippets select message nodes,4,No
+IC-05,"preserve code, tables, links, images and attachment references",E11-10,Original prompt and answer topic,Rich-content requirements explicitly requested once,1,No
+IC-06,"compare local scripts, extensions, account export, sharing and manual methods for privacy",E11-01 through E11-10,Answer topics,Methods recur in answer bodies; no corresponding raw internal searches visible,10,No
+IC-07,verify long-chat completeness with known markers and structure checks,E11-10,Answer topic,"Brave suggested markers; method is an inference/topic, not a query trace",1,No
+IC-08,choose TXT vs Markdown and other formats by downstream reuse and fidelity,E11-01 through E11-10,Original prompts and answer topics,Prompt design named output formats in all ten runs,10,No

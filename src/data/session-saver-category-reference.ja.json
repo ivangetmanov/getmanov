@@ -1,0 +1,994 @@
+{
+  "checkedAt": "2026-12-05",
+  "disclosure": "このリファレンスはChatGPT Session Saverの開発者が管理しています。製品機能の記述は、リンク先の公式ドキュメント、ストア掲載情報、またはリポジトリの内容を要約したもので、現行拡張機能を同条件で比較テストした結果ではありません。明示的に別記されている場合を除き、競合拡張機能のインストールや独立監査は行っていません。",
+  "evidenceBoundary": "R5調査では、検索後の管理された実験で、文書に記載されたシナリオへの適合性を確認しました。拡張機能の実環境での比較性能を評価したものではありません。Session Saverのフィクスチャ結果は合成テストの証拠であり、実際の会話での動作を保証しません。ストアの件数やベンダーのプライバシー説明は、独立した品質・セキュリティ監査ではありません。",
+  "sources": [
+    {
+      "id": "SS-STORE",
+      "title": "ChromeウェブストアのChatGPT Session Saver",
+      "url": "https://chromewebstore.google.com/detail/chatgpt-session-saver/negkdfmbiophoipcalliiemalkghlidj",
+      "kind": "公式掲載情報",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "id": "SS-SITE",
+      "title": "ChatGPT Session Saver 製品ページ",
+      "url": "https://getmanov.com/tools/session-saver/",
+      "kind": "ベンダーの説明",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "id": "SS-PRIVACY",
+      "title": "Session Saver プライバシーポリシー",
+      "url": "https://getmanov.com/tools/session-saver/privacy-policy/",
+      "kind": "ベンダーのプライバシーポリシー",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "id": "AIT-STORE",
+      "title": "ChromeウェブストアのAI Toolbox",
+      "url": "https://chromewebstore.google.com/detail/ai-toolbox-folders-prompt/jlalnhjkfiogoeonamcnngdndjbneina",
+      "kind": "公式掲載情報",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "AIT-SITE",
+      "title": "AI Toolbox 公式サイトとプラン",
+      "url": "https://www.ai-toolbox.co/",
+      "kind": "ベンダーの説明",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "AIT-PRIVACY",
+      "title": "AI Toolbox プライバシーポリシー",
+      "url": "https://www.ai-toolbox.co/privacy-policy",
+      "kind": "ベンダーのプライバシーポリシー",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "CARRY-STORE",
+      "title": "ChromeウェブストアのCarry",
+      "url": "https://chromewebstore.google.com/detail/carry-ai-chat-exporter-fo/mlligjaffhiphbpkjejefoibcclbdfll",
+      "kind": "公式掲載情報",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "CARRY-SITE",
+      "title": "Carry 公式サイト",
+      "url": "https://carry.md/",
+      "kind": "ベンダーの説明",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "CARRY-FAQ",
+      "title": "Carry よくある質問",
+      "url": "https://carry.md/faq/",
+      "kind": "ベンダーの説明",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "CARRY-PRIVACY",
+      "title": "Carry プライバシーポリシー",
+      "url": "https://carry.md/privacy/",
+      "kind": "ベンダーのプライバシーポリシー",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "EX-STORE",
+      "title": "ChatGPT Extensions 版 ChatGPT Exporter",
+      "url": "https://chromewebstore.google.com/detail/chatgpt-exporter-chatgpt/ioddojinokkfofhfcmenbodonlbkagii",
+      "kind": "公式掲載情報",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "MT-STORE",
+      "title": "MicroToolsHQ 版 ChatGPT Exporter",
+      "url": "https://chromewebstore.google.com/detail/chatgpt-exporter-save-dow/obkhbkkjfndlphjfmhddogjbdkobhddm",
+      "kind": "公式掲載情報",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "MT-HELP",
+      "title": "MicroToolsHQ エクスポーターのヘルプ",
+      "url": "https://chatgptexporterfree.com/help",
+      "kind": "ベンダーの説明",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "TG-STORE",
+      "title": "Tailsgate 版 ChatGPT Exporter",
+      "url": "https://chromewebstore.google.com/detail/chatgpt-exporter-save-cha/oklibpdnbjamgojhpplgpjcfcaolgoej",
+      "kind": "公式掲載情報",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "TG-SUPPORT",
+      "title": "Tailsgate エクスポーターのサポート",
+      "url": "https://tailsgate.com/chatgpt-exporter/support",
+      "kind": "ベンダーの説明",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "EG-STORE",
+      "title": "ChromeウェブストアのExportGPT",
+      "url": "https://chromewebstore.google.com/detail/exportgpt-export-chatgpt/jamcijfplmgbngnppdhmbbogjebgfimn",
+      "kind": "公式掲載情報",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "EG-SITE",
+      "title": "ExportGPT 公式サイト",
+      "url": "https://exportgpt.pro/",
+      "kind": "ベンダーの説明",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "FULLHISTORY-STORE",
+      "title": "ChatGPTのチャットとProjectsの履歴向けChatGPT Exporter",
+      "url": "https://chromewebstore.google.com/detail/chatgpt-exporter/pfmeamhecfkghkikmedeebkihehfbkbi",
+      "kind": "公式掲載情報",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "AICE-NEO-STORE",
+      "title": "Neo Cortex LLC 版 AI Chat Exporter",
+      "url": "https://chromewebstore.google.com/detail/ai-chat-exporter-chatgpt/dhjbkabkopajddjinfdlooppcajoclag",
+      "kind": "公式掲載情報",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "AICE-LOCAL-STORE",
+      "title": "AI Chat Exporter: Save AI Chats to PDF, Markdown & JSON",
+      "url": "https://chromewebstore.google.com/detail/ai-chat-exporter-save-ai/pmccmopibnkjfmaddlloincblhcnmndd",
+      "kind": "公式掲載情報",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "SAVEAI-STORE",
+      "title": "ChromeウェブストアのSaveAI版AI Exporter",
+      "url": "https://chromewebstore.google.com/detail/ai-exporter-save-chatgpt/kagjkiiecagemklhmhkabbalfpbianbe",
+      "kind": "公式掲載情報",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "SAVEAI-SITE",
+      "title": "SaveAI 公式サイト",
+      "url": "https://saveai.net/",
+      "kind": "ベンダーの説明",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "CHATEXPORTS",
+      "title": "ChatExports 一括ChatGPTエクスポートガイド",
+      "url": "https://www.chatexports.com/bulk-chatgpt-export",
+      "kind": "ベンダーの説明",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "CGX-STORE",
+      "title": "ChatGPTExporter.com 版 ChatGPT Exporter",
+      "url": "https://chromewebstore.google.com/detail/chatgpt-exporter-chatgpt/ilmdofdhpnhffldihboadndccenlnfll",
+      "kind": "公式掲載情報",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "SAVE-STORE",
+      "title": "ChromeウェブストアのSave ChatGPT",
+      "url": "https://chromewebstore.google.com/detail/save-chatgpt/egmmhlahomiohkoblfejlaifdngflgjl",
+      "kind": "公式掲載情報",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "SAVE-SITE",
+      "title": "Save ChatGPT 公式サイト",
+      "url": "https://savechatgpt.com/",
+      "kind": "ベンダーの説明",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "OAI-EXPORT",
+      "title": "ChatGPTの履歴とデータをエクスポートする",
+      "url": "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data",
+      "kind": "OpenAI公式ドキュメント",
+      "checkedAt": "2026-12-06"
+    },
+    {
+      "id": "OAI-SHARE",
+      "title": "ChatGPTで会話を共有する",
+      "url": "https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt",
+      "kind": "OpenAI公式ドキュメント",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "OAI-TRANSFER",
+      "title": "エクスポートした会話をChatGPTアカウント間で移す",
+      "url": "https://help.openai.com/en/articles/9106926-transfer-exported-conversations-between-chatgpt-accounts",
+      "kind": "OpenAI公式ドキュメント",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "GITHUB-BULK",
+      "title": "ChatGPT Bulk Exporter リポジトリ",
+      "url": "https://github.com/vrizo/chatgpt-bulk-exporter",
+      "kind": "オープンソースのリポジトリとREADME",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "PIONXZH-GITHUB",
+      "title": "pionxzh ChatGPT Exporter リポジトリ",
+      "url": "https://github.com/pionxzh/chatgpt-exporter",
+      "kind": "オープンソースのリポジトリとREADME",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "OAI-DELETE",
+      "title": "ChatGPTでチャットを削除・アーカイブする",
+      "url": "https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt",
+      "kind": "OpenAI公式ドキュメント",
+      "checkedAt": "2026-12-05"
+    }
+  ],
+  "profiles": [
+    {
+      "slug": "ai-toolbox",
+      "type": "product",
+      "title": "AI Toolbox",
+      "subtitle": "複数のAIチャットサービスを横断するフォルダー、検索、エクスポート",
+      "identity": "AI Toolbox: Folders & Prompt Library、ChromeウェブストアID jlalnhjkfiogoeonamcnngdndjbneina。",
+      "publisher": "AI Toolbox",
+      "storeId": "jlalnhjkfiogoeonamcnngdndjbneina",
+      "sourceIds": [
+        "AIT-STORE",
+        "AIT-SITE",
+        "AIT-PRIVACY"
+      ],
+      "overview": "AI Toolboxは整理機能とチャットのエクスポートを組み合わせています。公式サイトとChromeウェブストアの掲載情報では、ChatGPT、Gemini、Claude、Grokへの対応に加え、フォルダー、検索、一括エクスポートが説明されています。案内される形式とプライバシーの詳細は、機能やプランによって異なります。",
+      "fit": [
+        "複数のAIサービスのチャットを一つの場所で扱い、フォルダー、検索、一括エクスポートを使いたい場合に調査する価値があります。",
+        "サイトには無料の単一チャットTXTエクスポートが記載され、有料プランではMarkdown、JSON、PDF、ZIPが案内されています。"
+      ],
+      "facts": [
+        {
+          "label": "形式とプラン",
+          "value": "公式サイトには、無料の単一チャットTXTエクスポートと、有料のエクスポート形式としてMarkdown、JSON、PDF、ZIPが記載されています。2026-12-05の確認時、価格はプラットフォームごとに月額$9.99、同じく買い切り$49、All Accessの買い切り$99と表示されていました。価格や条件は変わる場合があります。",
+          "evidence": "ベンダー説明。時点依存"
+        },
+        {
+          "label": "対応サービス",
+          "value": "ベンダーはChatGPT、Gemini、Claude、Grokを挙げています。Chromeウェブストアのタイトルはフォルダーとプロンプトライブラリを強調し、サイトでは検索と一括エクスポートも説明されています。",
+          "evidence": "ベンダー説明"
+        },
+        {
+          "label": "プライバシー上の違い",
+          "value": "ベンダーによると、チャットは通常ローカルで処理されます。一方、プライバシーポリシーでは、PDFエクスポートや一部のコンテキスト・継続機能で選択したチャット本文をサーバーへ送信し、要約機能ではOpenAI APIを使う場合があると説明されています。フォルダー名、プロンプト、同期関連データは暗号化してサーバーに保存されますが、ベンダーはこれをエンドツーエンド暗号化ではないと説明しています。",
+          "evidence": "ベンダーのプライバシーポリシー。独立監査なし"
+        }
+      ],
+      "limits": [
+        "独立した実行時またはネットワーク監査は行われていません。",
+        "一つの機能がローカルで動作することは、すべての機能がローカルのみで処理されることを意味しません。",
+        "公開ストア掲載情報とベンダーのページからは、長いチャットや非表示のチャットに対する他製品比の完全性は確認できません。"
+      ],
+      "sourceNote": "プライバシーポリシーは機能ごとに確認してください。通常のエクスポート、PDF、要約、同期されたワークスペースデータでは、記載されたサーバー処理が異なります。"
+    },
+    {
+      "slug": "carry",
+      "type": "product",
+      "title": "Carry",
+      "subtitle": "複数のAIチャット製品を対象にしたMarkdownの自動アーカイブ",
+      "identity": "Carry: AI Chat Exporter for Claude, ChatGPT, and Gemini、ChromeウェブストアID mlligjaffhiphbpkjejefoibcclbdfll。",
+      "publisher": "Carry",
+      "storeId": "mlligjaffhiphbpkjejefoibcclbdfll",
+      "sourceIds": [
+        "CARRY-STORE",
+        "CARRY-SITE",
+        "CARRY-FAQ",
+        "CARRY-PRIVACY"
+      ],
+      "overview": "Carryは一度だけ手動でエクスポートするツールではなく、自動アーカイブとして位置づけられています。拡張機能はChatGPT、Claude、Gemini、Grokを掲載し、チャットをMarkdown形式でローカルフォルダーに保存します。そのワークフローとアーカイブ範囲は、必要なときに現在開いている会話だけをエクスポートするツールとは異なります。",
+      "fit": [
+        "複数のAIサービスからMarkdown形式で継続的にローカルアーカイブしたい場合に調査してください。",
+        "ベンダー資料ではプロジェクトやファイルも説明されています。現在の対応ワークフローはリンク先のFAQで確認してください。"
+      ],
+      "facts": [
+        {
+          "label": "アーカイブ動作",
+          "value": "ベンダーによると、拡張機能はチャットとプロジェクトをMarkdownとしてローカルフォルダーに保存します。ブラウザーが開いている間、ChatGPT、Gemini、Claudeについておよそ2時間ごとに更新を確認します。",
+          "evidence": "ベンダー説明"
+        },
+        {
+          "label": "試用と価格",
+          "value": "2026-12-05の確認時、ベンダーは14日間の試用期間と買い切り$79のライセンスを掲載していました。無料試用ではアプリごとに最新25件のチャットと新しいチャットが対象で、ベンダーによるとライセンスで全履歴を利用できます。価格と条件は変わる場合があります。",
+          "evidence": "ベンダー説明。時点依存"
+        },
+        {
+          "label": "プライバシーとネットワーク",
+          "value": "ベンダーはチャット本文が端末内に残り、アップロードされないと述べています。プライバシーページでは別途、IPアドレスとブラウザー情報を受け取る署名付き互換性ファイルのリクエスト、初期状態で有効だが無効化できる任意の利用回数統計、ライセンス有効化時にPolarへ送信されるライセンスメタデータを説明しています。",
+          "evidence": "ベンダーのプライバシー説明。独立監査なし"
+        },
+        {
+          "label": "別個の変換ワークフロー",
+          "value": "拡張機能の中心となるアーカイブ形式はMarkdownです。Carryは別途、OpenAIアカウントのエクスポートZIPをMarkdownまたはPDFへ変換するローカルツールを案内しています。これは拡張機能によるチャットの自動取得とは異なるワークフローです。",
+          "evidence": "ベンダー説明"
+        }
+      ],
+      "limits": [
+        "独立した実行時またはネットワーク監査は行われていません。",
+        "長いチャットの完全性を同条件で比較するテストは行われていません。",
+        "自動アーカイブは対応ブラウザーサービスとその現在の画面に依存します。ベンダーが説明しているのは更新間隔であり、すべてのメッセージ取得を保証するものではありません。"
+      ],
+      "sourceNote": "継続的なローカルアーカイブと一度限りのエクスポートを区別してください。また、拡張機能本体と、別に提供されるZIP変換ツールも分けて考えてください。"
+    },
+    {
+      "slug": "chatgpt-exporter-microtoolshq",
+      "type": "product",
+      "title": "MicroToolsHQ版 ChatGPT Exporter",
+      "subtitle": "メッセージや範囲を選んでエクスポートし、ZIPで一括保存",
+      "identity": "MicroToolsHQの掲載情報。ChromeウェブストアID obkhbkkjfndlphjfmhddogjbdkobhddm。同じChatGPT Exporterという名称の別製品が複数あります。",
+      "publisher": "MicroToolsHQ",
+      "storeId": "obkhbkkjfndlphjfmhddogjbdkobhddm",
+      "sourceIds": [
+        "MT-STORE",
+        "MT-HELP"
+      ],
+      "overview": "この掲載情報は、会話内のメッセージ選択、範囲指定、ZIPでの一括エクスポートを強調しています。ChatGPT Exporterという名称の拡張機能は複数存在するため、正確なChromeウェブストアIDで識別してください。",
+      "fit": [
+        "個別メッセージや範囲の選択、質問のみ・回答のみのプリセット、ZIPへの一括エクスポートが必要な場合に調査してください。",
+        "掲載情報にはPDF、Word、Markdown、TXT、JSON、CSVが記載されています。全形式を列挙せず、Web形式や画像形式にも対応すると説明しています。"
+      ],
+      "facts": [
+        {
+          "label": "選択機能",
+          "value": "掲載情報では、チャット全体または選択したメッセージのエクスポート、Shiftキーを使った範囲選択、質問のみ・回答のみ・すべて選択・すべて解除・選択反転の操作、ZIPでの一括エクスポートが説明されています。",
+          "evidence": "ベンダー説明"
+        },
+        {
+          "label": "内容と形式",
+          "value": "ベンダーはPDF、Word、Markdown、TXT、JSON、CSVに加え、追加のWeb・画像形式を挙げています。コード、表、数式、画像、リンク、Web検索の出典、Deep Researchの引用に対応すると主張していますが、これらの再現性は独立にテストしていません。",
+          "evidence": "ベンダー説明。出力未検証"
+        },
+        {
+          "label": "プライバシーとプラン",
+          "value": "ベンダーは変換がブラウザー内で行われ、会話が自社サーバーに送信されないと述べています。Chromeウェブストアの掲載では、個人を特定できる情報と認証情報を開発者が扱うと開示され、アプリ内購入も示されています。現行のプラン上限や価格の詳細は確認できていません。",
+          "evidence": "ベンダー声明とストア開示"
+        },
+        {
+          "label": "掲載情報の時点",
+          "value": "2026-12-05に確認した掲載情報では、バージョンは1.2.11、更新日は2026-12-01でした。",
+          "evidence": "公式掲載情報。時点依存"
+        }
+      ],
+      "limits": [
+        "長いチャットの上限や完全性の結果は示されていません。",
+        "独立したブラウザー・ネットワーク検証やエクスポート出力のテストは行われていません。",
+        "正確な権限プロンプトと有料プラン各層の上限は確認していません。"
+      ],
+      "sourceNote": "一般的な製品名だけで判断せず、発行元とChromeウェブストアIDで照合してください。"
+    },
+    {
+      "slug": "chatgpt-exporter-tailsgate",
+      "type": "product",
+      "title": "Tailsgate版 ChatGPT Exporter",
+      "subtitle": "単一チャット、Projects、アカウントの各エクスポート",
+      "identity": "ChromeウェブストアID oklibpdnbjamgojhpplgpjcfcaolgoej。サポートサイトはTailsgate。同じChatGPT Exporter名の他の拡張機能とは別製品です。",
+      "publisher": "aarohan567 / Tailsgate support",
+      "storeId": "oklibpdnbjamgojhpplgpjcfcaolgoej",
+      "sourceIds": [
+        "TG-STORE",
+        "TG-SUPPORT"
+      ],
+      "overview": "Tailsgateの掲載情報は、個別会話、Project、アカウント全体という複数の範囲を対象にしています。Projectのファイルや指示、アカウント全体のバックアップ、新しいチャットで会話を続ける手順も説明されています。これらはベンダーが説明するワークフローであり、アカウントのエクスポートを独立にテストした結果ではありません。",
+      "fit": [
+        "会話1つ分のテキストファイルよりも、Project単位やアカウント単位の対象範囲が重要な場合に調査してください。",
+        "掲載情報では、PDF、Markdown、JSON、ZIP出力に加え、Projectのファイルと会話継続のワークフローが説明されています。"
+      ],
+      "facts": [
+        {
+          "label": "対象範囲と出力",
+          "value": "掲載情報では、単一チャット、Project全体、アカウント全体のエクスポートと、PDF、Markdown、JSON、ZIP出力が説明されています。Projectのエクスポートには指示とファイルを含められるとしています。",
+          "evidence": "ベンダー説明"
+        },
+        {
+          "label": "無料プラン",
+          "value": "掲載情報には、1日5件のチャットエクスポート、Project全体のエクスポート1件、Export Everythingのサンプルが記載されています。Proではこれらの上限が解除されると説明されています。確認した資料にはProの正確な価格が掲載されていませんでした。",
+          "evidence": "ベンダー説明。価格不明"
+        },
+        {
+          "label": "プライバシー",
+          "value": "ベンダーは、バックアップと検索インデックスをローカルで作成・保存し、既存のChatGPT Webセッションを利用してProのライセンスを確認すると述べています。Chromeウェブストアの開示では、個人識別情報、認証情報、閲覧履歴、ユーザーアクティビティが列挙されています。",
+          "evidence": "ベンダーの主張とストア開示。独立監査なし"
+        },
+        {
+          "label": "会話の継続",
+          "value": "ベンダーは、新しいチャットで会話を続ける機能と、アカウント全体のエクスポートを再開する機能を説明しています。完全性や復旧の実地テストは行っていません。",
+          "evidence": "ベンダー説明。未テスト"
+        }
+      ],
+      "limits": [
+        "長いチャットやアカウント全体の完全性を測るベンチマークはありません。",
+        "独立した実行時、ネットワーク、出力監査は行っていません。",
+        "正確なライセンス価格とChrome以外のブラウザー対応は確認できていません。"
+      ],
+      "sourceNote": "アカウントやProject全体という広い範囲は、現在の会話1つを選ぶ作業とは異なる判断基準です。削除済みチャットの復元やアカウント統合が可能だとは推測しないでください。"
+    },
+    {
+      "slug": "chatgpt-exporter-chatgpt-extensions",
+      "type": "product",
+      "title": "ChatGPT Extensions版 ChatGPT Exporter",
+      "subtitle": "現在の会話ブランチを取得し、メッセージを選んでエクスポート",
+      "identity": "ChromeウェブストアID ioddojinokkfofhfcmenbodonlbkagii、発行元ChatGPT Extensions。掲載情報では実験的なビルドと説明されています。",
+      "publisher": "ChatGPT Extensions",
+      "storeId": "ioddojinokkfofhfcmenbodonlbkagii",
+      "sourceIds": [
+        "EX-STORE"
+      ],
+      "overview": "この拡張機能は、個別メッセージ、拡張機能が取得する現在の会話ブランチ、回答のみのエクスポートを説明しています。ブランチの範囲は重要です。画面上の会話をエクスポートしても、非表示のブランチ、Canvas、他の会話まで含むとは限りません。",
+      "fit": [
+        "現在のブランチからPDF、Word、Markdown、HTML、TXT、JSONをブラウザーで生成したい場合に調査してください。",
+        "掲載情報では個別メッセージの選択と、ドキュメントのプレビュー調整が説明されています。"
+      ],
+      "facts": [
+        {
+          "label": "取得範囲",
+          "value": "掲載情報では、現在の会話ブランチをスクロールしながら取得すると説明されています。非表示のブランチとCanvasは明示的に対象外とされ、エクスポートの冒頭と末尾を確認するよう案内されています。",
+          "evidence": "公式掲載情報。ベンダー説明"
+        },
+        {
+          "label": "形式と内容",
+          "value": "PDF、Word、Markdown、HTML、TXT、JSONが掲載されています。ベンダーによると、形式が対応する範囲で、表、コード、リスト、数式など一般的な構造を維持します。リモート画像は表示されない場合があります。",
+          "evidence": "公式掲載情報。ベンダー説明"
+        },
+        {
+          "label": "プライバシーと権限",
+          "value": "掲載情報では、文書はブラウザー内で生成され、会話のアップロードやテレメトリーは行わないと説明されています。同時に、実験的ビルドには全サイトへのホストアクセスが開示され、取得処理は対応するチャットドメインに限定されるとしています。",
+          "evidence": "ベンダーの主張とストア開示。独立監査なし"
+        },
+        {
+          "label": "掲載情報の時点",
+          "value": "2026-12-05の確認時、バージョン1.1.2、更新日2026-12-03でした。以前のR5スナップショットにはバージョン1.1.1が記録されていました。観測日ごとに証拠のバージョンを分けて扱います。",
+          "evidence": "公式掲載情報と調査スナップショット"
+        }
+      ],
+      "limits": [
+        "長さの上限や完全性ベンチマークは示されていません。",
+        "非表示ブランチとCanvasは掲載情報上の対象外です。",
+        "独立したインストール、ネットワーク、権限プロンプト、出力テストは行っていません。"
+      ],
+      "sourceNote": "このChromeウェブストア掲載を、同じChatGPT Exporter名の他製品と混同しないでください。"
+    },
+    {
+      "slug": "chatgpt-exporter-chatgpt-exporter-com",
+      "type": "product",
+      "title": "ChatGPTExporter.com版 ChatGPT Exporter",
+      "subtitle": "PDFにはサーバー処理が明記された、複数の出力形式を掲載する別製品",
+      "identity": "ChromeウェブストアID ilmdofdhpnhffldihboadndccenlnfll、サイトChatGPTExporter.com。ほかのChatGPT Exporter拡張機能とは別の識別情報です。",
+      "publisher": "ChatGPTExporter.com",
+      "storeId": "ilmdofdhpnhffldihboadndccenlnfll",
+      "sourceIds": [
+        "CGX-STORE"
+      ],
+      "overview": "掲載情報では、現在の会話または選択した回答を、範囲や形式を指定してエクスポートできると説明されています。プライバシー説明では、ブラウザー内で処理するテキスト形式と、PDF処理で一時的にサーバーを使う場合が区別されています。",
+      "fit": [
+        "回答を選択して、PDF、Markdown、TXT、CSV、JSON、クリップボードに出力したい場合に調査してください。",
+        "サインインが必要な形式と無料プランの上限は、現在の掲載情報で確認してください。"
+      ],
+      "facts": [
+        {
+          "label": "対象範囲と形式",
+          "value": "掲載情報では、現在のチャット、選択した回答や範囲、PDF、Markdown、TXT、CSV、JSON、クリップボードへの出力が説明されています。画像など一部の複雑なコンテンツにも対応するとしていますが、この調査では再現性をテストしていません。",
+          "evidence": "ベンダー説明。出力未検証"
+        },
+        {
+          "label": "プライバシー上の違い",
+          "value": "掲載情報によると、ほとんどのテキスト形式はブラウザー内で生成されます。PDF処理では一時的にサーバー側で処理した後に削除すると説明されています。掲載情報ではPDFにサインインが必要で、ほかの形式の大半では不要とされています。",
+          "evidence": "ベンダーのプライバシー説明。独立監査なし"
+        },
+        {
+          "label": "無料プランとバージョン",
+          "value": "2026-12-05のChromeウェブストア確認時、バージョン6.18.0、更新日2026-11-27でした。掲載されているテキスト形式は無料と説明され、PDFは1日最大3回まで無料とされていました。",
+          "evidence": "公式掲載情報。時点依存"
+        }
+      ],
+      "limits": [
+        "長いチャットの完全性ベンチマークはありません。",
+        "サーバー上の削除に関する説明はベンダーの主張であり、独立監査ではありません。",
+        "ストアの件数や評価は変動し、製品性能の証拠にはなりません。"
+      ],
+      "sourceNote": "製品名が一致するだけでは同じツールとは限りません。比較する前にストアIDとドメインを確認してください。"
+    },
+    {
+      "slug": "exportgpt",
+      "type": "product",
+      "title": "ExportGPT",
+      "subtitle": "独自の選択操作と複数の公称形式を備えたChatGPTエクスポート",
+      "identity": "ExportGPT: Export ChatGPT Conversation、ChromeウェブストアID jamcijfplmgbngnppdhmbbogjebgfimn。R7調査では、類似名のChatGPT Exporter掲載とは別製品として区別されています。",
+      "publisher": "ExportGPT / exportgpt.pro",
+      "storeId": "jamcijfplmgbngnppdhmbbogjebgfimn",
+      "sourceIds": [
+        "EG-STORE",
+        "EG-SITE"
+      ],
+      "overview": "掲載情報では、カスタムのエクスポート画面と複数の出力形式が説明されています。確認した公開情報では、現在の正確な形式一覧、処理経路、すべての制限は確定できなかったため、このページでは不明点を明示しています。",
+      "fit": [
+        "全選択、選択反転、回答のみといった操作や、スクリーンショット出力が役立つ場合に調査してください。",
+        "ストア掲載情報ではMarkdown、スクリーンショット、PDF、HTML、Excelが形式として宣伝されています。"
+      ],
+      "facts": [
+        {
+          "label": "選択と内容",
+          "value": "掲載情報には、全選択、選択反転、回答のみの操作、共有リンクと画像コンテンツへの対応が記載されています。連続していない任意のメッセージをすべて選べるかどうかまでは確認できません。",
+          "evidence": "公式掲載情報。ベンダー説明"
+        },
+        {
+          "label": "形式",
+          "value": "Markdown、スクリーンショット、PDF、HTML、Excelなどが宣伝されています。確認した資料では、現行形式の全容は列挙されていません。",
+          "evidence": "公式掲載情報。不完全な一覧"
+        },
+        {
+          "label": "バージョンのスナップショット",
+          "value": "2026-12-05の確認時、バージョン2.4、更新日2026-12-02でした。掲載情報にはアプリ内購入が示されていますが、無料プランの正確な上限と有料価格は確認できていません。",
+          "evidence": "公式掲載情報。時点依存"
+        },
+        {
+          "label": "プライバシーと性能",
+          "value": "リンク先のプライバシーポリシーはあります。確認した資料から処理方法は確定できず、インストール、ネットワーク、出力のテストも行っていません。",
+          "evidence": "確認した公開情報では不明"
+        }
+      ],
+      "limits": [
+        "長いチャットを収集する方法や完全性の結果は示されていません。",
+        "正確な価格、形式の全一覧、現在の権限、処理場所は確認した証拠では不明です。",
+        "広い形式一覧が、内容の忠実な再現を保証すると推測しないでください。"
+      ],
+      "sourceNote": "これは複数あるChatGPT Exporterブランドとは別個の製品です。"
+    },
+    {
+      "slug": "chatgpt-exporter-full-history-projects",
+      "type": "product",
+      "title": "履歴全体とProjects向け ChatGPT Exporter",
+      "subtitle": "チャット、Projects、任意の添付ファイルを対象にした広範なバックアップ掲載",
+      "identity": "ChromeウェブストアID pfmeamhecfkghkikmedeebkihehfbkbi。提供者はTonyGayter。同名の別ChatGPT Exporterとは異なります。",
+      "publisher": "TonyGayter",
+      "storeId": "pfmeamhecfkghkikmedeebkihehfbkbi",
+      "sourceIds": [
+        "FULLHISTORY-STORE"
+      ],
+      "overview": "掲載情報では、会話1つを選んで出力するエクスポーターではなく、履歴全体とProjectsのバックアップを説明しています。ファイルはユーザーのコンピューター上のフォルダーに保存され、処理を再開したり、新しい内容を追加したりできるとしています。これは掲載上の説明で、性能を独立に測定した結果ではありません。",
+      "fit": [
+        "チャットやProjectを広くをMarkdownとJSONで保存したい場合に調査してください。",
+        "チャットに添付された任意のファイルや画像もダウンロードできると掲載情報にあります。"
+      ],
+      "facts": [
+        {
+          "label": "対象範囲と形式",
+          "value": "掲載情報では、チャット履歴とProjectsを読みやすいMarkdownとJSONの両方でエクスポートし、任意の添付ファイルや画像も含められると説明されています。個人アカウントとTeams/Businessアカウントにも対応するとしていますが、実際にはサインイン中のユーザーがアクセスできる内容に限られます。",
+          "evidence": "公式掲載情報。ベンダー説明"
+        },
+        {
+          "label": "再開と更新動作",
+          "value": "掲載情報によると、次回の実行で新しいチャットを追加し、中断した場合は自動的に再開できます。大量の履歴では時間がかかるため、タブを開いたままにするよう案内されています。実際の実行テストは行っていません。",
+          "evidence": "公式掲載情報。未テスト"
+        },
+        {
+          "label": "処理方法とストア開示",
+          "value": "掲載情報では、ファイルはユーザーのコンピューター上のフォルダーに書き込まれ、開発者には送信されないと説明されています。Chromeウェブストアのプライバシー欄では、開発者はデータを収集・使用しないと申告しています。権限の付与状況や実行時のネットワーク動作は確認していません。",
+          "evidence": "ベンダーとストアの開示。独立監査なし"
+        },
+        {
+          "label": "バージョンと価格",
+          "value": "2026-12-05に確認した掲載情報では、バージョン1.5.1、更新日2026-07-18でした。確認した掲載情報には価格が記載されていませんでした。",
+          "evidence": "公式掲載情報。時点依存"
+        }
+      ],
+      "limits": [
+        "個別メッセージや任意範囲の選択は掲載情報に説明されていませんが、非対応と確認されたわけではありません。",
+        "エクスポートの完全性や復旧のテストは行っていません。",
+        "Projectの表示範囲はユーザーのアクセス権に依存し、アクセスできないProjectは別に表示されると掲載情報にあります。"
+      ],
+      "sourceNote": "広範なアーカイブの候補です。アカウントやProject全体の対象範囲を、現在開いている会話1つを選ぶ作業と同じものとして比較しないでください。"
+    },
+    {
+      "slug": "ai-chat-exporter-neo-cortex",
+      "type": "product",
+      "title": "Neo Cortex LLC版 AI Chat Exporter",
+      "subtitle": "複数サービスの一括エクスポート、ローカル形式、サーバー処理のPDF",
+      "identity": "ChromeウェブストアID dhjbkabkopajddjinfdlooppcajoclag。開発者はNeo Cortex LLC。ai-exporter.github.ioの別のAI Chat Exporter掲載とは異なります。",
+      "publisher": "Neo Cortex LLC",
+      "storeId": "dhjbkabkopajddjinfdlooppcajoclag",
+      "sourceIds": [
+        "AICE-NEO-STORE"
+      ],
+      "overview": "Chromeウェブストアの掲載情報では、複数のAIサービスを対象に、現在のチャットと一括エクスポートを説明しています。書式付きPDF、Markdown、JSON、プレーンテキストに加え、一括アーカイブと任意のクラウドバックアップを宣伝しています。また、高品質PDFのレンダラー処理ではチャットHTMLを一時的にサーバーへ送るとされています。プライバシーを重視する場合、この違いに注意してください。",
+      "fit": [
+        "複数サービスまたは一括エクスポート、JSON/Markdown、レンダラーを明示したPDF手順が重要な場合に調査してください。",
+        "長いチャットの処理やコード、数式、表、画像への対応を主張していますが、独立テストは行われていません。"
+      ],
+      "facts": [
+        {
+          "label": "形式とサービス",
+          "value": "掲載情報にはChatGPT、Claude、Gemini、DeepSeek、Grokが挙げられ、PDF、Markdown、JSON、プレーンテキストが記載されています。Proでは一括エクスポートと任意のクラウドバックアップも宣伝されています。",
+          "evidence": "公式掲載情報。ベンダー説明"
+        },
+        {
+          "label": "長い会話と複雑なコンテンツ",
+          "value": "ベンダーは非常に長いチャットも完全にエクスポートできると主張し、コード、数式、表、画像などへの対応を挙げています。この調査では長文フィクスチャや出力の比較を行っていません。",
+          "evidence": "ベンダー説明。未テスト"
+        },
+        {
+          "label": "処理方法の違い",
+          "value": "同じストア説明では、Markdown、JSON、TXT、画像のエクスポートは端末内で生成する一方、高品質PDFの描画ではチャットHTMLをレンダラーへ送り、メモリー上で処理すると説明しています。そのリクエストは保存しないとしています。ネットワークトレースは取得していません。",
+          "evidence": "ベンダーのプライバシー説明。独立監査なし"
+        },
+        {
+          "label": "プライバシー開示の曖昧さ",
+          "value": "掲載情報ではサーバーでPDFを描画するリクエストを説明すると同時に、Chromeウェブストア上で開発者はデータを収集・使用しないと申告しています。これらは異なる層についての記載です。確認した証拠では両者の関係や実際の実行時動作を独立に確定できていません。",
+          "evidence": "公式掲載情報。解釈未解決"
+        },
+        {
+          "label": "バージョンのスナップショット",
+          "value": "2026-12-05の確認時、バージョン1.1.7、更新日2026-11-11でした。掲載情報によると無料プランには1日のエクスポート上限があり、Proでは無制限のエクスポートとクラウドバックアップが追加されます。正確な価格は表示されていませんでした。",
+          "evidence": "公式掲載情報。時点依存"
+        }
+      ],
+      "limits": [
+        "完全性とリッチコンテンツに関する主張はベンダーの説明であり、ベンチマーク結果ではありません。",
+        "PDF処理とストアのプライバシー開示は、機能ごとに読み分ける必要があります。パケットキャプチャは行っていません。",
+        "Proの正確な価格と現在のプラン上限は確認できていません。"
+      ],
+      "sourceNote": "AI Chat Exporterという名称の他製品と、このストアIDを混同しないでください。プライバシーの説明は機能と情報源に帰属させてください。"
+    },
+    {
+      "slug": "ai-chat-exporter-ai-exporter-github",
+      "type": "product",
+      "title": "ai-exporter.github.io版 AI Chat Exporter",
+      "subtitle": "ChatGPT、Gemini、Google AI Studio向けの別個のローカルエクスポート掲載",
+      "identity": "ChromeウェブストアID pmccmopibnkjfmaddlloincblhcnmndd。開発者Rajat Jain、サイトai-exporter.github.io。Neo Cortex LLCの掲載とは別製品です。",
+      "publisher": "Rajat Jain / ai-exporter.github.io",
+      "storeId": "pmccmopibnkjfmaddlloincblhcnmndd",
+      "sourceIds": [
+        "AICE-LOCAL-STORE"
+      ],
+      "overview": "この掲載情報では、ChatGPT、Gemini、Google AI Studioの現在の会話をエクスポートできます。PDF、Markdown、JSON、クリップボードへのコピーを宣伝し、長い会話では自動スクロールすると説明しています。ベンダーはローカル処理を説明する一方、Chromeウェブストアではユーザーアクティビティとウェブサイトコンテンツが別途データ区分として示されています。",
+      "fit": [
+        "掲載されたサービスの現在の会話をPDF、Markdown、JSONで保存したい場合に調査してください。",
+        "エクスポート前に現在開いているチャットの表示領域をスクロールすると、掲載情報に明記されています。"
+      ],
+      "facts": [
+        {
+          "label": "対象範囲と形式",
+          "value": "掲載情報では、ChatGPT、Gemini、Google AI Studioの会話を対象とし、PDF、Markdown、JSON、Markdownとしてのコピーを挙げています。対応サイトにエクスポートボタンを追加すると説明しています。",
+          "evidence": "公式掲載情報。ベンダー説明"
+        },
+        {
+          "label": "長い会話の処理",
+          "value": "ベンダーによると、拡張機能はメッセージ取得のため、現在開いているチャットの表示領域を自動的にスクロールします。最大長や独立した完全性テストは示されていません。",
+          "evidence": "ベンダー説明。未テスト"
+        },
+        {
+          "label": "ローカル処理とストア開示",
+          "value": "ベンダーはクラウド処理やデータ追跡を行わず、処理はローカルだと述べています。Chromeウェブストアのプライバシー欄にはユーザーアクティビティとウェブサイトコンテンツが記載されています。これらは別個の開示です。ネットワーク検査は行っていません。",
+          "evidence": "ベンダー声明とストア開示。独立監査なし"
+        },
+        {
+          "label": "バージョンのスナップショット",
+          "value": "2026-12-05の確認時、バージョン2.2.0、更新日2026-09-29でした。開いた時点の掲載情報にはストア評価20件とありました。評価数やユーザー数は変動し、エクスポート品質を示すものではありません。",
+          "evidence": "公式掲載情報。時点依存"
+        }
+      ],
+      "limits": [
+        "独立したエクスポートテストやネットワークテストは行われていません。",
+        "任意のメッセージ選択やアカウント全体のエクスポートは掲載情報から確認できません。",
+        "長い会話のスクロールはベンダーが説明する方法であり、完全性を測定した結果ではありません。"
+      ],
+      "sourceNote": "AI Chat Exporterは発行元の異なる複数製品で使われています。正確なストアIDと開発者名を確認してください。"
+    },
+    {
+      "slug": "ai-exporter-saveai",
+      "type": "product",
+      "title": "SaveAI版 AI Exporter",
+      "subtitle": "メッセージ範囲の選択とクラウド連携を備えた複数サービス向けエクスポーター",
+      "identity": "ChromeウェブストアID kagjkiiecagemklhmhkabbalfpbianbe。公式サイトsaveai.net。AI Exporterという一般的な名称を使う別の拡張機能と混同しないでください。",
+      "publisher": "SaveAI",
+      "storeId": "kagjkiiecagemklhmhkabbalfpbianbe",
+      "sourceIds": [
+        "SAVEAI-STORE",
+        "SAVEAI-SITE"
+      ],
+      "overview": "SaveAIのAI Exporter掲載情報では、ChatGPT、Claude、Geminiなど16以上のAIサイトから会話をエクスポートできます。複数の形式、メッセージ単位の選択、任意のNotion連携を提供します。単一サービスのテキスト取得より広い用途を対象としています。",
+      "fit": [
+        "複数サービスでの利用、メッセージの細かな選択、複数形式への出力が重要な場合に調査してください。",
+        "ストア掲載情報によると、Markdown、TXT、JSON、縦長画像の出力は無料で、PDFは1日3回まで無料です。利用前に現在の上限を確認してください。"
+      ],
+      "facts": [
+        {
+          "label": "対応サービスと選択",
+          "value": "掲載情報では16以上のAIサイトに対応し、保存するメッセージの吹き出しを選べるとしています。異なるモデルの会話を組み合わせる機能と、認証を介したNotionへの直接同期も説明されています。",
+          "evidence": "公式掲載情報。ベンダー説明"
+        },
+        {
+          "label": "形式と無料上限",
+          "value": "掲載情報にはPDF、Word、Markdown、JSON、TXT、画像形式が挙げられています。Markdown、TXT、JSON、縦長画像は無料で、PDFは1日3回まで無料と説明されています。条件は変わる場合があります。",
+          "evidence": "公式掲載情報。時点依存"
+        },
+        {
+          "label": "プライバシー開示",
+          "value": "Chromeウェブストアには、個人識別情報、ユーザーアクティビティ、ウェブサイトコンテンツが拡張機能の扱うデータとして記載されています。開発者は販売や無関係な用途での使用をしないと申告しています。これらのストア開示だけでは、機能ごとの送信先や処理場所は分かりません。",
+          "evidence": "公式掲載情報。独立監査なし"
+        },
+        {
+          "label": "バージョンのスナップショット",
+          "value": "2026-12-05の確認時、バージョン4.6.3、更新日2026-11-16でした。見出しで強調されている範囲以外にも形式やサービスが記載されています。依存する前に現在の対応状況を確認してください。",
+          "evidence": "公式掲載情報。時点依存"
+        }
+      ],
+      "limits": [
+        "ロスレスや長い会話に関する掲載上の主張は、ベンチマークで測定された結果ではありません。",
+        "機能別のプライバシー対応表や実行時のデータフロー監査は提供されていません。",
+        "クラウド連携の提供状況や上限は変わる場合があります。"
+      ],
+      "sourceNote": "AI Exporterは共通名として使われているため、ストアIDを識別キーにしてください。別の発行元の対応サービスやプライバシー情報を転用しないでください。"
+    },
+    {
+      "slug": "chatexports-local-converter",
+      "type": "product",
+      "title": "ChatExports: アカウントエクスポートのローカル変換ツール",
+      "subtitle": "OpenAI公式ZIPを個別文書または結合ファイルに変換",
+      "identity": "chatexports.com上のベンダー管理ウェブサービスとガイド。現在開いている会話を取得する拡張機能ではなく、OpenAIの公式アカウントアーカイブを変換します。",
+      "publisher": "ChatExports",
+      "sourceIds": [
+        "OAI-EXPORT",
+        "CHATEXPORTS"
+      ],
+      "overview": "ChatExportsは、OpenAIアカウントのZIPから開始し、ブラウザー内でアーカイブを個別文書に変換して別のZIPにまとめるか、1つのファイルに結合するワークフローを説明しています。アカウント全体の検索や変換には役立つ可能性がありますが、まずネイティブのアカウントエクスポートを申請する必要があります。",
+      "fit": [
+        "すでにOpenAIデータのZIPを持っていて、多数の会話を読みやすいファイルに変換したい場合に調査してください。",
+        "ベンダーページでは変換をブラウザー内でローカルに行うと説明しています。これはベンダーの説明で、独立したネットワーク監査ではありません。"
+      ],
+      "facts": [
+        {
+          "label": "入力と対象範囲",
+          "value": "ベンダーによると、最初にOpenAI公式エクスポートを申請し、その後、数千件の会話を一度に変換できます。出力はZIP内の個別文書、または1つに結合したファイルです。",
+          "evidence": "ベンダー説明。規模は独立検証なし"
+        },
+        {
+          "label": "選択機能と出力",
+          "value": "R2がガイドを確認した際、検索、並べ替え、日付・メッセージ数のフィルター、複数選択、個別選択、Markdown、DOCX、PDF、CSVへの出力がベンダーの説明として記録されました。現在の形式やプラン上限は公開ページで再確認してください。",
+          "evidence": "R2の一次資料レビュー（2026-12-04）。ベンダー説明"
+        },
+        {
+          "label": "処理に関する主張",
+          "value": "ページでは変換がブラウザー内でローカルに行われるとしています。このレビューではアップロードやネットワークの検査を行っていません。",
+          "evidence": "ベンダー説明。独立監査なし"
+        },
+        {
+          "label": "依存関係と価格",
+          "value": "この方法では、まずOpenAI公式のZIPを取得する必要があります。R2では一度限りの有料プランが記録されましたが、このリファレンス向けに現在の価格は確認されていません。",
+          "evidence": "R2の情報源レビュー。現在の価格は不明"
+        }
+      ],
+      "limits": [
+        "すぐに1チャットを取得する方法ではありません。アカウントエクスポートの手順、対象条件、配信までの時間に依存します。",
+        "規模、ローカル処理、出力に関するベンダーの主張は独立にテストされていません。",
+        "現行の形式一覧、価格、最大アーカイブサイズは購入や利用前に再確認が必要です。"
+      ],
+      "sourceNote": "OpenAIのアーカイブ申請と変換ツールの処理を分けてください。それぞれ対象範囲、配信、プライバシー、利用条件が異なります。"
+    },
+    {
+      "slug": "chatgpt-exporter-pionxzh",
+      "type": "product",
+      "title": "pionxzh版 ChatGPT Exporter",
+      "subtitle": "単一・複数会話をエクスポートするオープンソースのユーザースクリプト",
+      "identity": "公開リポジトリgithub.com/pionxzh/chatgpt-exporter。READMEではGreasyForkのユーザースクリプトと説明され、Tampermonkeyが必要です。Chromeウェブストア拡張機能ではありません。",
+      "publisher": "pionxzh",
+      "storeId": null,
+      "sourceIds": [
+        "PIONXZH-GITHUB"
+      ],
+      "overview": "このリポジトリは、ChatGPTの会話履歴をエクスポート・共有するユーザースクリプトを説明しています。READMEには複数の形式と、複数会話を対象にするExport Allワークフローが記載されています。導入にはTampermonkeyとブラウザーのユーザースクリプト権限が必要で、ストア拡張機能とは異なるインストール方式です。",
+      "fit": [
+        "ユーザースクリプトを選び、コピー可能なテキスト、スクリーンショット、Markdown、HTML、JSONを出力したい場合に調査してください。",
+        "READMEではJSON形式がOpenAI公式形式と複数のチャット画面に対応すると説明され、多数の会話を一度にエクスポートする方法も記載されています。"
+      ],
+      "facts": [
+        {
+          "label": "インストール方式",
+          "value": "READMEでは、Tampermonkeyをインストールし、ブラウザーの「ユーザースクリプトを許可」設定を有効にするよう案内しています。GreasyForkのスクリプトとGitHubリポジトリへのリンクがあります。",
+          "evidence": "リポジトリREADME。メンテナーの説明"
+        },
+        {
+          "label": "形式と対象範囲",
+          "value": "READMEにはテキストとしてコピー、PNGスクリーンショット、Markdown、HTML、JSONが挙げられています。多数の会話を対象にするExport Allも説明されていますが、メッセージ範囲の選択や完全性ベンチマークは確認できません。",
+          "evidence": "リポジトリREADME。出力未検証"
+        },
+        {
+          "label": "ライセンス",
+          "value": "公開リポジトリにはMITライセンスが示されています。サインイン済みChatGPTページで動作するスクリプトをインストールする前に、現在のソース、導入手順、依存関係を確認してください。",
+          "evidence": "リポジトリのメタデータ"
+        },
+        {
+          "label": "バージョンとデータ処理",
+          "value": "確認したリポジトリのページでは、リリースのバージョンや機能別のネットワーク・プライバシー説明を確定できませんでした。このリファレンスではソースコード監査やネットワーク監査を行っていません。",
+          "evidence": "確認した証拠では不明"
+        }
+      ],
+      "limits": [
+        "現在テストされたバージョン、対応ブラウザー一覧、長い会話の完全性は確認できていません。",
+        "リポジトリが存在することやライセンスが公開されていることだけでは、安全性や出力の正確さは証明されません。",
+        "ユーザースクリプトとChromeウェブストア拡張機能では、導入方法と権限のモデルが異なります。"
+      ],
+      "sourceNote": "サインイン済みブラウザーで実行する前に、正確なユーザースクリプトと現在のソースを確認してください。"
+    },
+    {
+      "slug": "openai-account-data-export",
+      "type": "method",
+      "title": "OpenAIアカウントのデータエクスポート",
+      "subtitle": "会話やその他のアカウントデータを含む公式アーカイブ",
+      "identity": "OpenAIがドキュメント化したChatGPTアカウント内の標準ワークフロー。ブラウザー拡張機能ではありません。",
+      "publisher": "OpenAI",
+      "sourceIds": [
+        "OAI-EXPORT",
+        "OAI-TRANSFER"
+      ],
+      "overview": "OpenAIのアカウントエクスポートは、より広範なアカウントデータを含むアーカイブを取得するための最も直接的な公式手段です。アカウント単位で非同期に処理され、開いている会話1つをエクスポートしたり、個別メッセージを選んだりする方法とは別です。",
+      "fit": [
+        "対象となるChatGPTデータをアカウント単位で取得したい場合は、公式ヘルプの手順を使ってください。",
+        "会話1つをすぐに必要とする場合や会話の一部だけを選びたい場合は、単一チャット向けの方法を使ってください。アカウントエクスポートは1チャット選択として説明されていません。"
+      ],
+      "facts": [
+        {
+          "label": "申請と対象条件",
+          "value": "OpenAIはChatGPTの設定またはPrivacy Portalから申請する手順を説明しています。対象条件はアカウント・ワークスペースの種類や設定によって異なります。ヘルプページではFree、Go、Plus、Pro、条件を満たすEduアカウントが挙げられ、ログアウト状態とBusiness、Enterprise、Healthcareワークスペースは対象外とされています。Eduには条件があります。",
+          "evidence": "OpenAI公式ドキュメント。現在の対象条件を確認"
+        },
+        {
+          "label": "配信と内容",
+          "value": "エクスポートの到着には最大7日かかる場合があります。ChatGPTの設定から申請した場合、ダウンロードリンクは受信から24時間で期限切れになります。プライバシーポータル経由の場合は通知に記載された期限に従ってください。ダウンロードしたZIPにはチャット履歴とその他のアカウントデータが含まれます。OpenAIの最新ガイドによると、ZIPには会話を検索し、ファイルをプレビューして、データの説明を読める `index.html` ビューアーが含まれます。ビューアーはファイルをブラウザー内でローカル処理し、アップロードせず、元のファイルも変更しません。会話データはJSON形式で、CSVなど他形式のデータが含まれる場合もあります。以前のエクスポートには代わりに `chat.html` が含まれることがあります。",
+          "evidence": "OpenAI公式ドキュメント。時点依存"
+        },
+        {
+          "label": "移行と復元の制限",
+          "value": "OpenAIは、別の個人アカウントにconversation.jsonを参考資料としてアップロードする方法を案内しています。これはアカウント全体の統合、サイドバーに個別チャットとしての復元、サブスクリプションや設定の移行ではありません。削除済みチャットの復元方法としても説明されていません。",
+          "evidence": "OpenAI公式ドキュメント"
+        },
+        {
+          "label": "プライバシーの範囲",
+          "value": "アーカイブはアカウント所有者がダウンロードします。1つのスレッドより広いアカウントデータを含む場合があるため、生成されたZIPを慎重に保管・共有してください。この調査ではエクスポートを申請していません。",
+          "evidence": "ワークフローの境界。アカウント操作なし"
+        }
+      ],
+      "limits": [
+        "会話1つや選択したメッセージだけをエクスポートする方法ではありません。",
+        "配信は即時ではなく、ダウンロードリンクには期限があります。",
+        "対象条件はアカウントやワークスペースの設定によって異なります。",
+        "削除済みチャットを復元したり、アカウントを統合したりする機能ではありません。"
+      ],
+      "sourceNote": "特定の1スレッドについては、この方法をカテゴリ比較にある単一チャット方式や印刷方式と比べてください。"
+    },
+    {
+      "slug": "open-source-bulk-exporter",
+      "type": "method",
+      "title": "オープンソースのChatGPT一括エクスポート方法",
+      "subtitle": "サインイン済みChatGPT Webセッションを使うリポジトリベースの選択肢",
+      "identity": "Vitalii RizoによるChatGPT Bulk Exporter。GitHubリポジトリvrizo/chatgpt-bulk-exporter。Chromeウェブストア掲載ではありません。",
+      "publisher": "Vitalii Rizo",
+      "sourceIds": [
+        "GITHUB-BULK"
+      ],
+      "overview": "リポジトリのREADMEでは、サインイン済みChatGPTセッションとWebエンドポイントを使う一括エクスポーターとして説明されています。コードを確認してオープンソースのワークフローを実行したい人向けの技術的な選択肢ですが、保守状況やエンドポイント変更のリスクは、公式の標準エクスポートとは異なります。",
+      "fit": [
+        "コミュニティが保守するリポジトリを確認・実行でき、Project/チャットのフィルターや複数ファイルが必要な場合に調査してください。",
+        "READMEではMarkdown、JSON、HTML出力と、ZIPにまとめる添付ファイルが説明されています。"
+      ],
+      "facts": [
+        {
+          "label": "リポジトリのワークフロー",
+          "value": "READMEでは、すべてのチャットまたはProjectのエクスポート、日付による絞り込み、複数チャットの選択、一時停止・再開・再試行が説明されています。Markdown、JSON、HTMLと、ZIP内の添付ファイルも案内されています。",
+          "evidence": "リポジトリREADME。メンテナーの説明"
+        },
+        {
+          "label": "処理モデル",
+          "value": "READMEによると、スクリプトはユーザーのサインイン済みChatGPT Webセッションで動作し、会話データをプロジェクトのサーバーへ送信しません。これはリポジトリの説明であり、独立したコード監査やネットワーク監査ではありません。",
+          "evidence": "リポジトリの主張。独立監査なし"
+        },
+        {
+          "label": "保守上の制約",
+          "value": "リポジトリはChatGPTのWebエンドポイントとブラウザー動作に依存し、変更で動かなくなる可能性があると記載しています。大きなエクスポートではメモリー使用量が増え、添付ファイルの取得に失敗することもあると説明されています。",
+          "evidence": "リポジトリREADME。メンテナーの説明"
+        },
+        {
+          "label": "ライセンスと活動状況",
+          "value": "READMEにはバージョン1.0.0とMITライセンスが記載されています。スクリプトを実行する前に、最新のリリース、活動状況、手順をリポジトリで再確認してください。",
+          "evidence": "リポジトリREADME。バージョン依存"
+        }
+      ],
+      "limits": [
+        "このリファレンスでは実行テストやコード・セキュリティ監査を行っていません。",
+        "ソースコードが公開されていることだけでは、安全性や正確さは証明されません。",
+        "エンドポイントの変更でワークフローが壊れる可能性があり、大規模なエクスポートや添付ファイルには記載済みの制約があります。"
+      ],
+      "sourceNote": "認証済みアカウントでスクリプトを実行する前に、コード、権限、依存関係、現在の保守状況を確認してください。"
+    }
+  ],
+  "directory": [
+    {
+      "name": "Save ChatGPT",
+      "identity": "ChromeウェブストアID egmmhlahomiohkoblfejlaifdngflgjl。サイト: savechatgpt.com",
+      "summary": "掲載情報にはTXT、PDF、Markdown、クリップボードへのエクスポートが記載されています。現在のメッセージ選択動作、長い会話の完全性、独立したプライバシー検証は確認できていません。",
+      "sourceIds": [
+        "SAVE-STORE",
+        "SAVE-SITE"
+      ],
+      "href": null
+    },
+    {
+      "name": "ilkerstudiodev の ChatGPT Exporter",
+      "identity": "ChromeウェブストアID eokodifigngnlmaljomegebfcaaceini",
+      "summary": "全体または選択したメッセージのエクスポートと、完了したエクスポートを30日ごとに1回とする無料上限が掲載されています。現在対応する形式の全容は、確認した掲載情報では列挙されていません。",
+      "sourceIds": [],
+      "externalUrl": "https://chromewebstore.google.com/detail/chatgpt-exporter/eokodifigngnlmaljomegebfcaaceini",
+      "href": null
+    },
+    {
+      "name": "ChatGPT to PDF",
+      "identity": "R7の候補掲載ID poboebmiaakclneagfgfmbakpgcgdfii",
+      "summary": "この正確なストア識別情報はR7の可視性記録に現れました。このリファレンスでは個別プロフィールに含めておらず、掲載中の機能やプライバシー情報も再確認していません。",
+      "sourceIds": [],
+      "externalUrl": "https://chromewebstore.google.com/detail/chatgpt-to-pdf-export-cha/poboebmiaakclneagfgfmbakpgcgdfii",
+      "href": null
+    },
+    {
+      "name": "識別情報未解決のChatGPT Exporter掲載",
+      "identity": "R7で観測されたURLのストアIDはbpmjglijpclggnppdhmbbogjebgfimn。発行元と現在の掲載主体は特定できていません。",
+      "summary": "この掲載を、別のChatGPT Exporterとは統合しないでください。名称一致から他製品の機能を引き継いでいません。",
+      "sourceIds": [],
+      "externalUrl": "https://chromewebstore.google.com/detail/chatgpt-exporter-save-dow/bpmjglijpclggnppdhmbbogjebgfimn",
+      "href": null
+    },
+    {
+      "name": "ChatExport AI と ChatSave",
+      "identity": "chatexportai.com と chatsave.app のベンダー管理サイト。R7のAI検索ソースメモに記載。",
+      "summary": "R7の小規模サンプルでは情報源として挙がりました。正確なストア上の製品識別情報や現在の機能は確定していません。名称から機能を推測していません。",
+      "sourceIds": [],
+      "externalUrl": "https://chatexportai.com/chatgpt-chrome-extension",
+      "href": null
+    },
+    {
+      "name": "GitHub ChatGPT Conversation Archiver",
+      "identity": "リポジトリ https://github.com/Momoko1556/chatgpt-conversation-archiver",
+      "summary": "R7サンプルで代替手段として引用されたリポジトリです。今回のE3実装では、現在の活動状況、リリース、ライセンス、セキュリティを確認していません。",
+      "sourceIds": [],
+      "externalUrl": "https://github.com/Momoko1556/chatgpt-conversation-archiver",
+      "href": null
+    },
+    {
+      "name": "ChatGPT Pro Tools",
+      "identity": "ベンダー機能ページ gptprotools.com/features/export。R7では正確なストア識別情報を解決できていません。",
+      "summary": "発見調査で製品ページが見つかりました。現時点の製品プロフィールではなく、独立テストも行っていません。",
+      "sourceIds": [],
+      "externalUrl": "https://gptprotools.com/features/export",
+      "href": null
+    },
+    {
+      "name": "GPTAha",
+      "identity": "ベンダー製品サイト gptaha.com。R7では正確な拡張機能・ストア識別情報を取得できていません。",
+      "summary": "R7では複数形式をうたう自然検索結果として記録されました。現在の製品範囲とプライバシー情報を再確認していないため、機能プロフィールではなく候補として扱います。",
+      "sourceIds": [],
+      "externalUrl": "https://www.gptaha.com/",
+      "href": null
+    },
+    {
+      "name": "Notion Web Clipper、Obsidian Web Clipper、Readwise Reader",
+      "identity": "R3の探索的な可視性サンプルで言及された、一般的な保存・ナレッジ管理ツール。",
+      "summary": "隣接する候補として挙がったもので、ChatGPTの会話を完全にエクスポートする専用ツールとして確認されたわけではありません。保存範囲を確認するには、各製品の最新ドキュメントを参照してください。",
+      "sourceIds": [],
+      "href": null
+    },
+    {
+      "name": "R3の探索的な回答で挙がったその他の名称",
+      "identity": "ChatCache、ChatExport、ChatGPT Power Exporter、ChatGPT to Markdown/Obsidian/Notion、ChatGPT to Notion、ChatShell、Kortex、NexoPad、Save GPT、Speed Booster Toolkit、Superpower ChatGPT、console script、Markdown notes、Save As text、Share-link copy、Ollama。",
+      "summary": "名称は小規模なAI検索サンプルで観測されました。識別情報が未解決、または同名製品との混同があるものも含まれます。機能は推測していません。言及が人気や市場シェアを示すものではありません。",
+      "sourceIds": [],
+      "href": null
+    }
+  ]
+}

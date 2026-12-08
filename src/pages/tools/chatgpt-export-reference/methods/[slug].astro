@@ -1,0 +1,87 @@
+---
+import CategoryReferenceLayout from "../../../../components/CategoryReferenceLayout.astro";
+import reference from "../../../../data/session-saver-category-reference.json";
+
+export function getStaticPaths() {
+  return reference.profiles
+    .filter((profile) => profile.type === "method")
+    .map((profile) => ({ params: { slug: profile.slug }, props: { profile } }));
+}
+
+const { profile } = Astro.props;
+const sources = profile.sourceIds.map((id) => reference.sources.find((source) => source.id === id)).filter(Boolean);
+const canonical = "/tools/chatgpt-export-reference/methods/" + profile.slug + "/";
+const pageUrl = "https://getmanov.com" + canonical;
+const structuredData = { "@context": "https://schema.org", "@type": "WebPage", name: profile.title + " · Method reference", description: profile.overview, url: pageUrl, inLanguage: "en" };
+---
+
+<CategoryReferenceLayout structuredData={structuredData} title={profile.title + " Reference | ChatGPT Export Knowledge Center"} description={profile.overview} canonical={canonical}>
+  <article class="reference-content">
+    <header>
+      <p class="ref-eyebrow">Method reference · checked 5 December 2026</p>
+      <h1>{profile.title}</h1>
+      <p class="ref-lede">{profile.subtitle}</p>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/tools/chatgpt-export-reference/">Knowledge center</a>
+        <a class="ref-pill" href="/tools/chatgpt-export-reference/compare/">Compare methods</a>
+        <span class="ref-pill">Method owner: {profile.publisher}</span>
+      </div>
+    </header>
+
+    <aside class="ref-callout">
+      <h2>Identity and evidence</h2>
+      <p>{profile.identity}</p>
+      <p>{reference.disclosure}</p>
+    </aside>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">What it is</p>
+      <h2>Scope and intended use</h2>
+      <p>{profile.overview}</p>
+      <h3>Worth investigating when</h3>
+      <ul class="ref-list">{profile.fit.map((item) => <li>{item}</li>)}</ul>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Sourced facts</p>
+      <h2>What the current sources say</h2>
+      <div class="ref-facts">
+        {profile.facts.map((fact) => (
+          <article class="ref-fact">
+            <span class="ref-evidence">{fact.evidence}</span>
+            <h3>{fact.label}</h3>
+            <p>{fact.value}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Known limits</p>
+      <h2>What this evidence does not establish</h2>
+      <ul class="ref-list">{profile.limits.map((item) => <li>{item}</li>)}</ul>
+      <div class="ref-callout"><p>{profile.sourceNote}</p></div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Primary sources</p>
+      <h2>Source register</h2>
+      <ul class="ref-source-list">
+        {sources.map((source) => (
+          <li><a href={source.url} rel="noreferrer">{source.title}</a><span class="ref-meta"> · {source.kind} · checked {source.checkedAt}</span></li>
+        ))}
+      </ul>
+      <p class="ref-meta">Eligibility and workflow details can change. Follow the official source for current steps.</p>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Related category references</p>
+      <h2>Compare this method with current-chat options</h2>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/tools/chatgpt-export-reference/compare/">Scenario comparison</a>
+        <a class="ref-pill" href="/notes/chatgpt-data-export-vs-single-chat-export/">Account export vs one chat</a>
+        <a class="ref-pill" href="/notes/chatgpt-export-formats-txt-markdown-pdf-json/">Format guide</a>
+      </div>
+    </section>
+  </article>
+</CategoryReferenceLayout>

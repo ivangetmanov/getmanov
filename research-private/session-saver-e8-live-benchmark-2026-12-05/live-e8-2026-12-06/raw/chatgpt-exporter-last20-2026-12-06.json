@@ -1,0 +1,238 @@
+{
+  "metadata": {
+    "title": "Synthetic Key Sequence Verification",
+    "user": {
+      "name": "Anonymous",
+      "email": ""
+    },
+    "dates": {
+      "created": "12/6/2026 21:48:04",
+      "updated": "12/6/2026 21:48:06",
+      "exported": "12/6/2026 22:27:33"
+    },
+    "link": "https://chatgpt.com/c/a9fcd783-46f8-8322-8303-085e941fee1f",
+    "powered_by": "ChatGPT Exporter (https://www.chatgptexporter.com)"
+  },
+  "messages": [
+    {
+      "role": "Prompt",
+      "say": "R6M-0011-U: Use only synthetic reference key KEY-0011. Repeat the previous key KEY-0010 and next key KEY-0012 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Response",
+      "model": "gpt-6-mini",
+      "say": "R6M-0011-U\n\nKEY-0010 → KEY-0011 → KEY-0012",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Prompt",
+      "say": "R6M-0012-U: Use only synthetic reference key KEY-0012. Repeat the previous key KEY-0011 and next key KEY-0013 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Response",
+      "model": "gpt-6-mini",
+      "say": "R6M-0012-U\n\nKEY-0011 → KEY-0012 → KEY-0013",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Prompt",
+      "say": "R6M-0013-U: Use only synthetic reference key KEY-0013. Repeat the previous key KEY-0012 and next key KEY-0014 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Response",
+      "model": "gpt-6-mini",
+      "say": "R6M-0013-U\n\nKEY-0012 → KEY-0013 → KEY-0014",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Prompt",
+      "say": "R6M-0014-U: Use only synthetic reference key KEY-0014. Repeat the previous key KEY-0013 and next key KEY-0015 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Response",
+      "model": "gpt-6-mini",
+      "say": "R6M-0014-U\n\nKEY-0013 → KEY-0014 → KEY-0015",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Prompt",
+      "say": "R6M-0015-U: Use only synthetic reference key KEY-0015. Repeat the previous key KEY-0014 and next key KEY-0016 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Response",
+      "model": "gpt-6-mini",
+      "say": "R6M-0015-U\n\nKEY-0014 → KEY-0015 → KEY-0016",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Prompt",
+      "say": "R6M-0016-U: Use only synthetic reference key KEY-0016. Repeat the previous key KEY-0015 and next key KEY-0017 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Response",
+      "model": "gpt-6-mini",
+      "say": "R6M-0016-U\n\nKEY-0015 → KEY-0016 → KEY-0017",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Prompt",
+      "say": "R6M-0017-U: Use only synthetic reference key KEY-0017. Repeat the previous key KEY-0016 and next key KEY-0018 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Response",
+      "model": "gpt-6-mini",
+      "say": "R6M-0017-U\n\nKEY-0016 → KEY-0017 → KEY-0018",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Prompt",
+      "say": "R6M-0018-U: Use only synthetic reference key KEY-0018. Repeat the previous key KEY-0017 and next key KEY-0019 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Response",
+      "model": "gpt-6-mini",
+      "say": "R6M-0018-U\n\nKEY-0017 → KEY-0018 → KEY-0019",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Prompt",
+      "say": "R6M-0019-U: Use only synthetic reference key KEY-0019. Repeat the previous key KEY-0018 and next key KEY-0020 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Response",
+      "model": "gpt-6-mini",
+      "say": "R6M-0019-U\n\nKEY-0018 → KEY-0019 → KEY-0020",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Prompt",
+      "say": "R6M-0020-U: Use only synthetic reference key KEY-0020. Repeat the previous key KEY-0019 and next key KEY-0021 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Response",
+      "model": "gpt-6-mini",
+      "say": "R6M-0020-U\n\nKEY-0019 → KEY-0020 → KEY-0021",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Prompt",
+      "say": "R6M-0021-U: Use only synthetic reference key KEY-0021. Repeat the previous key KEY-0020 and next key KEY-0022 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Response",
+      "model": "gpt-6-mini",
+      "say": "R6M-0021-U\n\nKEY-0020 → KEY-0021 → KEY-0022",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Prompt",
+      "say": "R6M-0022-U: Use only synthetic reference key KEY-0022. Repeat the previous key KEY-0021 and next key KEY-0023 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Response",
+      "model": "gpt-6-mini",
+      "say": "R6M-0022-U\n\nKEY-0021 → KEY-0022 → KEY-0023",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Prompt",
+      "say": "R6M-0023-U: Use only synthetic reference key KEY-0023. Repeat the previous key KEY-0022 and next key KEY-0024 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Response",
+      "model": "gpt-6-mini",
+      "say": "R6M-0023-U\n\nKEY-0022 → KEY-0023 → KEY-0024",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Prompt",
+      "say": "R6M-0024-U: Use only synthetic reference key KEY-0024. Repeat the previous key KEY-0023 and next key KEY-0025 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Response",
+      "model": "gpt-6-mini",
+      "say": "R6M-0024-U\n\nKEY-0023 → KEY-0024 → KEY-0025",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Prompt",
+      "say": "R6M-0025-U: Use only synthetic reference key KEY-0025. Repeat the previous key KEY-0024 and next key KEY-0026 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Response",
+      "model": "gpt-6-mini",
+      "say": "R6M-0025-U\n\nKEY-0024 → KEY-0025 → KEY-0026",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Prompt",
+      "say": "R6M-0026-U: Use only synthetic reference key KEY-0026. Repeat the previous key KEY-0025 and next key KEY-0027 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Response",
+      "model": "gpt-6-mini",
+      "say": "R6M-0026-U\n\nKEY-0025 → KEY-0026 → KEY-0027",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Prompt",
+      "say": "R6M-0027-U: Use only synthetic reference key KEY-0027. Repeat the previous key KEY-0026 and next key KEY-0028 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Response",
+      "model": "gpt-6-mini",
+      "say": "R6M-0027-U\n\nKEY-0026 → KEY-0027 → KEY-0028",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Prompt",
+      "say": "R6M-0028-U: Use only synthetic reference key KEY-0028. Repeat the previous key KEY-0027 and next key KEY-0029 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Response",
+      "model": "gpt-6-mini",
+      "say": "R6M-0028-U\n\nKEY-0027 → KEY-0028 → KEY-0029",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Prompt",
+      "say": "R6M-0029-U: Use only synthetic reference key KEY-0029. Repeat the previous key KEY-0028 and next key KEY-0030 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Response",
+      "model": "gpt-6-mini",
+      "say": "R6M-0029-U\n\nKEY-0028 → KEY-0029 → KEY-0030",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Prompt",
+      "say": "R6M-0030-U: Use only synthetic reference key KEY-0030. Repeat the previous key KEY-0029 and next key KEY-0031 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.",
+      "time": "12/6/2026, 9:48:04 PM"
+    },
+    {
+      "role": "Response",
+      "model": "gpt-6-mini",
+      "say": "R6M-0030-U\n\nKEY-0029 → KEY-0030 → KEY-0031",
+      "time": "12/6/2026, 9:48:04 PM"
+    }
+  ]
+}

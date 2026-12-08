@@ -5,7 +5,7 @@ description: "Reuse long ChatGPT conversations without losing prompts, decisions
 canonical: "/notes/why-long-chatgpt-chats-are-hard-to-reuse-later/"
 heroImage: "/images/notes/why-long-chatgpt-chats-are-hard-to-reuse-later/why-long-chatgpt-chats-are-hard-to-reuse-later.webp"
 datePublished: "2026-06-12"
-dateModified: "2026-08-28"
+dateModified: "2026-12-05"
 faq:
   - question: "Why are long ChatGPT chats hard to reuse later?"
     answer: "Long ChatGPT chats are hard to reuse because the useful context is spread across prompts, follow-ups, answers, decisions, and revisions. If the saved file does not preserve that structure, the chat becomes difficult to understand later."
@@ -395,6 +395,26 @@ A simple workflow helps:
 9. Add a short summary only after preserving the original structure.
 
 This makes the exported conversation easier to search, review, and continue later.
+
+## Make a handoff brief for the next chat
+
+A transcript preserves the message sequence; a summary compresses it; a handoff brief selects the project state and instructions the next conversation needs. For ongoing work, keep the transcript as a source record and paste a focused handoff brief into the new chat:
+
+```text
+Project or task:
+Goal and definition of done:
+Current state and work completed:
+Decisions to preserve, with reasons:
+Constraints, preferences, and corrections:
+Evidence or source links, and what each supports:
+Files or context I still need to attach:
+Open questions, risks, and unresolved choices:
+Next action:
+
+Continue from this handoff. Treat the decisions, constraints, and corrections above as current instructions. Do not assume you can see the original conversation or listed files. Ask me for missing material before relying on it. Start by restating the current state and proposing the next action.
+```
+
+This brief does not include the original messages or attachments, and it does not make another account or AI product inherit the old conversation's history or memory. Attach the files the next chat needs, and keep the original transcript if exact wording or evidence may matter. OpenAI's account-transfer JSON workflow is a separate reference-copy process, not a full chat restoration; see the [account-export comparison](/notes/chatgpt-data-export-vs-single-chat-export/).
 
 ## Naming matters more than it seems
 

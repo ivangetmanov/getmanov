@@ -1,0 +1,71 @@
+---
+import CategoryReferenceLayout from "../../../../../components/CategoryReferenceLayout.astro";
+import reference from "../../../../../data/session-saver-category-reference.ru.json";
+
+export function getStaticPaths() {
+  return reference.profiles.filter((profile) => profile.type === "method").map((profile) => ({ params: { slug: profile.slug }, props: { profile } }));
+}
+
+const { profile } = Astro.props;
+const sources = profile.sourceIds.map((id) => reference.sources.find((source) => source.id === id)).filter(Boolean);
+const canonical = "/ru/tools/chatgpt-export-reference/methods/" + profile.slug + "/";
+const pageUrl = "https://getmanov.com" + canonical;
+const structuredData = { "@context": "https://schema.org", "@type": "WebPage", name: profile.title + " — справка о способе", description: profile.overview, url: pageUrl, inLanguage: "ru" };
+---
+
+<CategoryReferenceLayout structuredData={structuredData} breadcrumbs={{ tools: "Инструменты", category: "Справочник по экспорту ChatGPT", ariaLabel: "Справочник по экспорту ChatGPT", toolsHref: "/tools/", categoryHref: "/ru/tools/chatgpt-export-reference/" }} title={profile.title + " — справка о способе | Справочник по экспорту ChatGPT"} description={profile.overview} canonical={canonical}>
+  <article class="reference-content">
+    <header>
+      <p class="ref-eyebrow">Справка о способе · проверено 5 декабря 2026 г.</p>
+      <h1>{profile.title}</h1>
+      <p class="ref-lede">{profile.subtitle}</p>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/ru/tools/chatgpt-export-reference/">Справочник</a>
+        <a class="ref-pill" href="/ru/tools/chatgpt-export-reference/compare/">Сравнить способы</a>
+        <span class="ref-pill">Ответственная сторона: {profile.publisher}</span>
+      </div>
+    </header>
+    <aside class="ref-callout">
+      <h2>Идентификация и источники</h2>
+      <p>{profile.identity}</p>
+      <p>{reference.disclosure}</p>
+    </aside>
+    <section class="ref-section">
+      <p class="ref-eyebrow">Что это за способ</p>
+      <h2>Охват и предполагаемый сценарий</h2>
+      <p>{profile.overview}</p>
+      <h3>Когда стоит изучить подробнее</h3>
+      <ul class="ref-list">{profile.fit.map((item) => <li>{item}</li>)}</ul>
+    </section>
+    <section class="ref-section">
+      <p class="ref-eyebrow">Факты из источников</p>
+      <h2>Что сообщают актуальные источники</h2>
+      <div class="ref-facts">
+        {profile.facts.map((fact) => <article class="ref-fact"><span class="ref-evidence">{fact.evidence}</span><h3>{fact.label}</h3><p>{fact.value}</p></article>)}
+      </div>
+    </section>
+    <section class="ref-section">
+      <p class="ref-eyebrow">Известные ограничения</p>
+      <h2>Чего эти сведения не доказывают</h2>
+      <ul class="ref-list">{profile.limits.map((item) => <li>{item}</li>)}</ul>
+      <div class="ref-callout"><p>{profile.sourceNote}</p></div>
+    </section>
+    <section class="ref-section">
+      <p class="ref-eyebrow">Первичные источники</p>
+      <h2>Реестр источников</h2>
+      <ul class="ref-source-list">
+        {sources.map((source) => <li><a href={source.url} rel="noreferrer">{source.title}</a><span class="ref-meta"> · {source.kind} · проверено {source.checkedAt}</span></li>)}
+      </ul>
+      <p class="ref-meta">Условия доступа и порядок работы могут измениться. Актуальные шаги проверяйте в официальном источнике.</p>
+    </section>
+    <section class="ref-section">
+      <p class="ref-eyebrow">Другие материалы категории</p>
+      <h2>Сравните способ с экспортом открытого чата</h2>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/ru/tools/chatgpt-export-reference/compare/">Сравнение по сценариям</a>
+        <a class="ref-pill" href="/ru/notes/chatgpt-data-export-vs-single-chat-export/">Экспорт аккаунта и экспорт одного чата</a>
+        <a class="ref-pill" href="/ru/notes/chatgpt-export-formats-txt-markdown-pdf-json/">Форматы экспорта</a>
+      </div>
+    </section>
+  </article>
+</CategoryReferenceLayout>

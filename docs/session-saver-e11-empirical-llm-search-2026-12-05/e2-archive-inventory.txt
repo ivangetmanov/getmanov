@@ -1,0 +1,6 @@
+Source inspected: docs/session-saver-e2-content-expansion-2026-12-05.zip
+Inspected archive member list without extracting or changing the source archive:
+- Seven enriched article sources: long-chat export, no-scroll long chat, copy failures, data-export vs single-chat, format comparison, long-chat reuse, extension safety.
+- Session Saver landing page source.
+- E2 README.
+The R2 page inventory and E1 scenario-content map are copied into this package. The original E2 zip remains unchanged.

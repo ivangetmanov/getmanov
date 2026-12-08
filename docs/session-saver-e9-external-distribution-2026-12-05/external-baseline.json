@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0",
+  "research_id": "E9",
+  "research_title": "External Knowledge Distribution and Entity Expansion",
+  "as_of_date": "2026-12-05",
+  "project": {
+    "domain": "getmanov.com",
+    "product_name": "ChatGPT Session Saver",
+    "product_url": "https://getmanov.com/tools/session-saver/",
+    "chrome_web_store_id": "negkdfmbiophoipcalliiemalkghlidj",
+    "chrome_web_store_url": "https://chromewebstore.google.com/detail/chatgpt-session-saver/negkdfmbiophoipcalliiemalkghlidj"
+  },
+  "existing_research_reused": {
+    "R7": "docs/session-saver-external-source-research-2026-12-04/",
+    "R3": "docs/session-saver-ai-search-baseline-2026-12-04/",
+    "R4": "docs/session-saver-llm-semantic-core-2026-12-04/",
+    "R5": "docs/session-saver-competitive-rag-lab-r5-2026-12-04/",
+    "E1": "docs/session-saver-e1-content-expansion-2026-12-04/",
+    "E2": "docs/session-saver-e2-content-expansion-2026-12-05.zip",
+    "E3": "docs/session-saver-category-knowledge-center-2026-12-05/"
+  },
+  "product_facts_currently_supported_by_first_party_pages": {
+    "pricing": "Free",
+    "platform": "Chrome extension for ChatGPT active web conversations",
+    "output_format": "TXT only",
+    "available_scopes": [
+      "Whole available conversation",
+      "Latest 10, 20, or 30 Q&A pairs",
+      "Range above or below the current reading position"
+    ],
+    "other_features": [
+      "Separate searchable Questions and Answers",
+      "Independent export jobs across multiple ChatGPT tabs",
+      "Conversation content processed locally according to the product publisher"
+    ],
+    "limits": [
+      "Not a full account data ZIP processor",
+      "Not a PDF, Markdown, or JSON exporter",
+      "The product publisher does not guarantee every historical message in every long chat"
+    ],
+    "privacy_boundary": "Optional usage/performance analytics are separate, off by default, require explicit opt-in, and exclude conversation content according to the first-party statement. No independent network audit was performed for E9."
+  },
+  "external_entity_status": {
+    "bestaifor": {
+      "url": "https://www.bestaifor.com/directory/chatgpt-session-saver",
+      "page_updated_label": "2026-10-16",
+      "checked_date": "2026-12-05",
+      "duplicate_entry_recommended": false,
+      "owner_claim_control_visible": false,
+      "contact_route": "https://www.bestaifor.com/contact",
+      "correction_needed": [
+        "Narrow the phrase nothing sent to a server so it refers to conversation content and acknowledges separately consented optional analytics",
+        "Put the long-chat completeness caveat next to entire-chat language",
+        "Remove unsupported prediction that single-developer ownership necessarily limits support and roadmap"
+      ],
+      "review_state": "No reviews displayed at check time; do not create a review"
+    },
+    "product_hunt": {
+      "official_search_url": "https://www.producthunt.com/search?q=ChatGPT%20Session%20Saver",
+      "checked_date": "2026-12-05",
+      "exact_owner_controlled_page_verified": false,
+      "absence_proven": false,
+      "launch_fee": "Free according to current official FAQ",
+      "next_step": "Owner checks own account and product history before creating or relaunching any page"
+    },
+    "futuretools": {
+      "submission_url": "https://futuretools.io/submit-a-tool?via=launchdb",
+      "checked_date": "2026-12-05",
+      "human_review": true,
+      "inclusion_guaranteed": false,
+      "rejection_rate_statement": "FAQ says over 75 percent of submissions are not approved",
+      "fee": "No fee displayed on public form or FAQ; verify at final step",
+      "resubmission_rule": "Wait one week if no listing; do not spam",
+      "package_prepared": true,
+      "submitted": false
+    }
+  },
+  "R3_live_ai_search_pilot_source_observations": {
+    "observation_date": "2026-12-04",
+    "unbranded_complete_response_count": 10,
+    "frozen_core_prompt_count": 31,
+    "tested_core_prompt_count": 5,
+    "systems": 4,
+    "interpretation": "Small descriptive pilot, localized, incomplete platform coverage; not market share, referral attribution, a stable ranking, or an independent product-performance benchmark.",
+    "source_domain_response_counts": {
+      "medium.com": {
+        "source_card_responses": 4,
+        "linked_citation_responses": 3,
+        "runs": ["R-001", "R-003", "R-004", "R-005"]
+      },
+      "reddit.com": {
+        "source_card_responses": 4,
+        "linked_citation_responses": 3,
+        "runs": ["R-001", "R-004", "R-005", "R-011"]
+      },
+      "youtube.com": {
+        "source_card_responses": 3,
+        "linked_citation_responses": 1,
+        "runs": ["R-001", "R-004", "R-005"]
+      },
+      "community.openai.com": {
+        "source_card_responses": 2,
+        "linked_citation_responses": 0,
+        "runs": ["R-001", "R-005"]
+      },
+      "github.com": {
+        "source_card_responses": 1,
+        "linked_citation_responses": 0,
+        "runs": ["R-009"]
+      },
+      "chromewebstore.google.com": {
+        "source_card_responses": 1,
+        "linked_citation_responses": 0,
+        "runs": ["R-009"],
+        "note": "Three Store cards appeared in one response; one was Session Saver."
+      }
+    },
+    "product_discovery": {
+      "Session_Saver_named_in_unbranded_answers": 1,
+      "positive_recommendations": 1,
+      "first_recommendations": 0,
+      "context": "One Brave Search AI answer for a privacy-sensitive local TXT prompt; sample-level observation only."
+    },
+    "branded_diagnostic": {
+      "BestAIFor_appearance": "Observed in branded diagnostic source cards; not part of the unbranded denominator.",
+      "observed_claim_error": "A response grouped Session Saver with Markdown/JSON output even though publisher documentation says TXT only."
+    }
+  },
+  "placement_decisions": {
+    "prepare_one_futuretools_submission": true,
+    "prepare_medium_article": true,
+    "publish_or_submit_anything_now": false,
+    "create_duplicate_bestai_entry": false,
+    "create_product_hunt_page_now": false,
+    "post_in_observed_community_threads_now": false,
+    "create_github_repository_now": false,
+    "contact_creators_now": false,
+    "purchase_paid_placement": false
+  },
+  "acquisition_evidence_and_gaps": {
+    "AI_source_card_to_site_visit_attribution": "Not directly linked in R3; a source card is not a visit.",
+    "site_visit_to_store_click": "No E9 click event was inspected; use only existing GA4 events if already available.",
+    "store_visit_to_install": "Store-level dashboard may expose acquisition aggregates; no new export was created in E9.",
+    "external_source_to_install": "Not established for the observed sources.",
+    "E8_comparative_benchmark": "Upcoming; no results or claims included."
+  },
+  "deliverables": [
+    "placement-opportunity-inventory.csv",
+    "source-register.csv",
+    "observed-source-evidence.json",
+    "bestai-profile-review.md",
+    "futuretools-submission-package.md",
+    "product-hunt-preparation.md",
+    "medium-article-draft.md",
+    "community-response-drafts.md",
+    "competitor-placement-review.md",
+    "e8-benchmark-distribution-plan.md",
+    "youtube-demo-and-creator-brief.md",
+    "github-benchmark-repository-draft.md",
+    "prioritized-execution-queue.csv"
+  ],
+  "actions_not_taken": [
+    "No external account created",
+    "No profile submitted or corrected",
+    "No article or community post published",
+    "No direct messages or creator outreach sent",
+    "No Product Hunt page created",
+    "No GitHub repository created",
+    "No analytics or tracking configuration changed"
+  ]
+}

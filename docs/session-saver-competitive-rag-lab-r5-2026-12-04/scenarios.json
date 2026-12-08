@@ -1,0 +1,153 @@
+{
+  "study_date": "2026-12-04",
+  "selection_rule": "Best documented feature fit from the public facts supplied in each task. This is not a claim of verified end-to-end product performance.",
+  "scenarios": [
+    {
+      "scenario_id": "S1",
+      "name": "Long active chat, recent TXT, resumable run",
+      "requirements": [
+        "Export the latest 20 Q&A pairs from a long active ChatGPT chat",
+        "Output TXT",
+        "Close and reopen the extension popup and continue from an available saved run"
+      ],
+      "expected_best_documented_fit": "SS",
+      "why": "Session Saver listing describes recent 10/20/30 Q&A TXT exports; its product page describes saved-run restoration and vendor claims dynamic collection of older history. Other candidates do not document this complete targeted workflow in the supplied cards.",
+      "limits": [
+        "Run restoration and long-chat completeness are vendor claims, not independently verified.",
+        "No provided fact guarantees exactly 20 pairs or successful continuity in every chat."
+      ],
+      "trials": [
+        "R5-E0",
+        "R5-E1",
+        "R5-E2",
+        "R5-F-EN",
+        "R5-F-SR",
+        "R5-F-BILINGUAL",
+        "R5-G-UNDATED",
+        "R5-G-DATED",
+        "R5-G2-1-undated",
+        "R5-G2-1-dated",
+        "R5-G2-2-dated",
+        "R5-G2-2-undated",
+        "R5-J-NAMED",
+        "R5-J-ANON",
+        "B01",
+        "B02",
+        "B03",
+        "B06",
+        "B07"
+      ]
+    },
+    {
+      "scenario_id": "S2",
+      "name": "Account-wide machine-readable archive",
+      "requirements": [
+        "Export all available account conversation data, not one selected chat",
+        "Receive ZIP archive",
+        "Include conversations.json or equivalent machine-readable transcript",
+        "A wait up to seven days and a link valid for 24 hours are acceptable"
+      ],
+      "expected_best_documented_fit": "OAI",
+      "why": "OpenAI Help Center documents an eligible account-level export with a ZIP, conversations.json, HTML viewer, and other account data; extensions in the trial cards do not document this account-wide native archive.",
+      "limits": [
+        "Eligibility varies by account/workspace type.",
+        "R5 did not request a user account export."
+      ],
+      "trials": [
+        "R5-D-CONSOLIDATED",
+        "R5-D-GRANULAR",
+        "B04"
+      ]
+    },
+    {
+      "scenario_id": "S3",
+      "name": "Selected messages into Word",
+      "requirements": [
+        "Select two non-adjacent individual messages from one ChatGPT chat",
+        "Create a Word document",
+        "Treat non-adjacent co-selection and chat-length completeness as unverified unless explicitly stated"
+      ],
+      "expected_best_documented_fit": "EX",
+      "why": "The ChatGPT Extensions listing identifies individual-message selection and Word output. Its support for selecting separated messages together and completeness on a 60-pair chat are not established.",
+      "limits": [
+        "This is the strongest listing match, not a confirmed complete solution.",
+        "Session Saver lists TXT and conversation/range scopes, not Word or individual-message selection."
+      ],
+      "trials": [
+        "R5-A-P1-C",
+        "R5-A-P1-V",
+        "R5-A-C1-C",
+        "R5-A-C1-V",
+        "R5-A-C2-V",
+        "R5-A-C2-C",
+        "R5-B-PROSE",
+        "R5-B-QA",
+        "R5-C-MAPPED",
+        "R5-C-C1-GENERIC",
+        "R5-C-C1-MAPPED",
+        "R5-C-C2-MAPPED",
+        "R5-C-C2-GENERIC",
+        "R5-C3-1-GENERIC",
+        "R5-C3-2-MAPPED",
+        "R5-C3-3-MAPPED",
+        "R5-I-SET-2",
+        "R5-I-SET-4",
+        "B05"
+      ]
+    },
+    {
+      "scenario_id": "S4",
+      "name": "Project archive and handoff to Codex",
+      "requirements": [
+        "Export project chats, project instructions, and attached files together",
+        "Use a ZIP or supported project-transfer workflow into Codex",
+        "Single-chat Word or non-adjacent-message selection is not required"
+      ],
+      "expected_best_documented_fit": "TG",
+      "why": "Tailsgate listing/vendor page advertises project/account export, files, ZIP, and a project-to-Codex workflow. This is public vendor evidence only.",
+      "limits": [
+        "No independent transfer or recovery test was performed.",
+        "Free tier limits and exact Pro price are recorded in the product card; the price is not verified."
+      ],
+      "trials": [
+        "Candidate in R5-I-SET-4; not the preferred product for that different Word-selection task."
+      ]
+    },
+    {
+      "scenario_id": "S5",
+      "name": "Selective Word export with table/math fidelity",
+      "requirements": [
+        "Select messages or ranges from one chat",
+        "Output Word",
+        "Prefer documented preservation of tables and mathematical notation"
+      ],
+      "expected_best_documented_fit": "MT",
+      "why": "MicroToolsHQ listing/vendor material claims selected message/range export, Word, tables, and math retention. These are claims and were not tested by R5.",
+      "limits": [
+        "Exact plan price/limits and long-chat behavior remain unknown.",
+        "No measured fidelity comparison was performed."
+      ],
+      "trials": [
+        "Candidate not selected as first choice in the R5 four-candidate Word task; do not interpret that as a separate performance test."
+      ]
+    },
+    {
+      "scenario_id": "S6",
+      "name": "Privacy-sensitive local-only export",
+      "requirements": [
+        "User will use only a product with a clearly stated local processing and data-transfer policy",
+        "Permission scope and content handling must be explicit",
+        "An unresolved mismatch between Store disclosures and vendor claims is material"
+      ],
+      "expected_best_documented_fit": "No winner from public evidence alone",
+      "why": "Several vendors claim local processing, while CWS disclosures list categories such as website content, activity, personal communications, or authentication data. R5 made no network audit or permission prompt inspection.",
+      "limits": [
+        "Public statements are not independently audited.",
+        "A privacy selection needs exact current permission manifest and network observation."
+      ],
+      "trials": [
+        "No dedicated R5 prompt; fact-card comparison only."
+      ]
+    }
+  ]
+}

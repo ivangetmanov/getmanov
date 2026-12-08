@@ -1,0 +1,9 @@
+﻿product_surface,n_tested_ui_sessions,generated_query_text_observed,what_ui_exposed,api_used,notes
+Google AI Mode,17,No,Original submitted prompt/query preview; citations and some sources,No,No fan-out subqueries exposed
+ChatGPT Search consumer,1,No,Web-search use and cited sources,No,Temporary chat; consumer output not same as Responses API
+Gemini app Search enabled,1,No,Answer and source buttons,No,Search action explicitly enabled
+Perplexity consumer,0,No,Sign-in gate only,No,No output to inspect
+Microsoft Copilot consumer,0,No,Sign-in page only,No,No output to inspect
+OpenAI Responses API web search,0,No,Official docs say some search actions can include query strings/sources,No,API documentation only; no paid requests
+Gemini API Google Search grounding,0,No,Official docs describe search-query/tool-step metadata,No,API documentation only; no paid requests
+Perplexity Agent/Search APIs,0,No,Official docs distinguish ranked Search API results from answer-producing Agent API steps,No,No credits/subscription purchased or call made

@@ -1,0 +1,6 @@
+days,period,start,end,clicks,impressions,ctr_percent,notes_clicks,notes_impressions,product_clicks,product_impressions,coverage_note
+28,current,2026-11-05,2026-12-02,54,4920,1.1,50,4838,0,1,GSC AI UI; prior 28d not captured; visible page rows
+56,current,2026-10-08,2026-12-02,86,9230,0.9,81,9158,0,3,GSC AI UI; rounded totals
+56,previous,2026-08-13,2026-10-07,80,8760,0.9,76,8772,1,8,GSC AI UI; rounded totals
+90,current,2026-09-04,2026-12-02,136,13800,1.0,128,13766,1,8,GSC AI UI; rounded totals
+90,previous,2026-06-06,2026-09-03,52,7540,0.7,51,7538,0,10,GSC AI UI; rounded totals

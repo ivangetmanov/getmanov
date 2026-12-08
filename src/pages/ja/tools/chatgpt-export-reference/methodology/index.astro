@@ -1,0 +1,99 @@
+---
+import CategoryReferenceLayout from "../../../../../components/CategoryReferenceLayout.astro";
+import reference from "../../../../../data/session-saver-category-reference.ja.json";
+
+const pageTitle = "ChatGPTエクスポートの参考資料はどのように作成されたか";
+const pageDescription = "ChatGPTエクスポート知識センターの情報源ポリシー、製品識別の規則、証拠ラベル、既知の制限を説明します。";
+const canonical = "/ja/tools/chatgpt-export-reference/methodology/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: pageTitle,
+  description: pageDescription,
+  inLanguage: "ja",
+  url: "https://getmanov.com" + canonical,
+};
+---
+
+<CategoryReferenceLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonical}
+  breadcrumbs={{ ariaLabel: "パンくずリスト", tools: "ツール", toolsHref: "/tools/", category: "ChatGPTエクスポートの参考資料", categoryHref: "/ja/tools/chatgpt-export-reference/" }}
+  structuredData={structuredData}
+>
+  <article class="reference-content">
+    <header>
+      <p class="ref-eyebrow">調査方法 · 2026年12月5日更新</p>
+      <h1>このカテゴリ資料の作成方法</h1>
+      <p class="ref-lede">このページでは、各リファレンスで確認できることとできないこと、製品の識別方法、新しい証拠を追加する際の扱いを説明します。</p>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/ja/tools/chatgpt-export-reference/">知識センター</a>
+        <a class="ref-pill" href="/ja/tools/chatgpt-export-reference/compare/">用途別の比較</a>
+      </div>
+    </header>
+
+    <aside class="ref-callout">
+      <h2>著者と対象範囲</h2>
+      <p>{reference.disclosure}</p>
+      <p>{reference.evidenceBoundary}</p>
+    </aside>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">証拠ラベル</p>
+      <h2>主張は情報源に応じて読み分ける</h2>
+      <div class="ref-grid">
+        <article class="ref-card"><h3>公式ドキュメント</h3><p>OpenAIのヘルプページや現在のChromeウェブストア掲載情報は、プラットフォームや掲載主体が述べている内容を支えます。記載されていない動作までは証明しません。</p></article>
+        <article class="ref-card"><h3>ベンダーの説明</h3><p>製品ページ、プライバシーポリシー、リポジトリのREADMEにある主張は発行元に帰属します。独立に検証した結果としては提示しません。</p></article>
+        <article class="ref-card"><h3>観測またはテスト</h3><p>実際のAI検索回答、取得後の管理された試験、コードレビュー、フィクスチャ実験はそれぞれ異なる証拠です。一つを別の証拠の代わりにはできません。</p></article>
+        <article class="ref-card"><h3>不明</h3><p>情報源に機能の説明がない場合やテストを実施していない場合、ページには「不明」または「確認できていない」と記載します。ドキュメントの不足を、製品に機能がないという主張に置き換えません。</p></article>
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">製品の識別</p>
+      <h2>表示名だけでなく、製品の識別情報を使う</h2>
+      <p>ChromeウェブストアにはChatGPT ExporterやAI Chat Exporterという名称の製品が複数あります。各プロフィールには発行元と正確なStore IDを記録しています。似た名称の検索結果、ミラー、追加カードは、識別情報が一致するまで未解決として扱います。</p>
+      <p>小規模なR3の実際のAI検索サンプルで報告された名称は、発見時の観測記録です。登場したことは、市場シェア、信頼性、安全性、人気の証拠ではありません。</p>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">実験の境界</p>
+      <h2>文書に記載された用途適合性は、実環境での比較性能ではない</h2>
+      <div class="ref-table-wrap">
+        <table>
+          <thead><tr><th>証拠の種類</th><th>分かること</th><th>証明しないこと</th></tr></thead>
+          <tbody>
+            <tr><td>R3 AI検索の可視性ベンチマーク</td><td>小規模な探索プロンプトのサンプルに現れた製品と情報源ドメイン。</td><td>市場全体の発見率や推奨率、人気、安定した順位。</td></tr>
+            <tr><td>R5 取得後の管理された試験</td><td>管理された取得実験で、明示されたシナリオ要件が製品の文書化された事実にどの程度合うか。</td><td>現在の拡張機能の実環境での信頼性、出力完全性の比較、セキュリティ。</td></tr>
+            <tr><td>R6 製品ベンチマーク記録</td><td>Session Saverについてフィクスチャを使って観測した内容と、記録されたテスト範囲。</td><td>拡張機能間の実性能比較。2.67の合成フィクスチャ結果は実ユーザーへの保証ではなく、バックグラウンドタブの懸念もフィクスチャの件数だけでは解決しません。</td></tr>
+            <tr><td>製品の公開ドキュメント</td><td>公表された対象範囲、形式、プラン上の注意、プライバシー開示、互換性の説明。</td><td>あらゆるアカウント、ブラウザー、会話でソフトウェアが説明どおりに動作するか。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">プライバシーの解釈</p>
+      <h2>データの扱いに関する分類はネットワーク記録ではない</h2>
+      <p>Chromeウェブストアの開示とベンダーのプライバシー説明は分けて記録します。ストアの分類は拡張機能が扱う可能性のあるデータを示すもので、コンテンツがブラウザー外へ送信された証明ではありません。ベンダーによるローカル処理の説明も、ソースコードやネットワークの独立監査ではありません。同じ掲載情報に特定形式のサーバー処理が書かれている場合は、その処理を個別に示します。</p>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">情報の鮮度</p>
+      <h2>バージョンや価格を前提にする前に現在の条件を確認する</h2>
+      <p>ストアのバージョン、ブラウザー互換性、価格、無料プランの上限、対応プラットフォーム、プライバシー開示は変わることがあります。各情報源には最終確認日を記録しています。最新情報を確かめられるよう、エンティティページから一次情報にリンクしています。</p>
+      <p>新しい管理テストでは、正確なツールのバージョン、ブラウザー、OS、会話サンプル、期待する目印、出力ファイル、失敗条件を記録してください。開発元による結果、独立評価、ベンダーの主張は明確に分けます。</p>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">情報源</p>
+      <h2>主な一次情報</h2>
+      <ul class="ref-source-list">
+        {reference.sources.filter((source) => source.kind.includes("OpenAI") || source.kind.includes("公式掲載情報")).map((source) => (
+          <li><a href={source.url} rel="noreferrer">{source.title}</a><span class="ref-meta"> · 確認日 {source.checkedAt}</span></li>
+        ))}
+      </ul>
+    </section>
+  </article>
+</CategoryReferenceLayout>

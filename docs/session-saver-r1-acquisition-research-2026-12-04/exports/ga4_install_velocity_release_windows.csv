@@ -1,0 +1,5 @@
+period_label,start,end,install_event_occurrences,event_users,days,events_per_day,release_context,interpretation
+before_v2.65,2026-09-14,2026-09-28,0,0,15,0.0,Public listing v2.65 updated 2026-09-29,Matched 15-day pre-window; zero baseline; Store GA4 filtering warning
+after_v2.65_before_v2.67,2026-09-29,2026-10-13,2,2,15,0.1333,Public listing v2.65 updated 2026-09-29,"Matched 15-day post-window before v2.67; descriptive, not causal"
+before_v2.67,2026-09-16,2026-10-13,2,2,28,0.0714,Public listing v2.67 updated 2026-10-14,Contains post-v2.65 window; nested comparison; not independent
+after_v2.67,2026-10-14,2026-11-10,26,26,28,0.9286,Public listing v2.67 updated 2026-10-14,13x earlier event count; not official CWS installations or unique acquired users

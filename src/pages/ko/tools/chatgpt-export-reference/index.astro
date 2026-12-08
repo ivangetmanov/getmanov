@@ -1,0 +1,198 @@
+---
+import CategoryReferenceLayout from "../../../../components/CategoryReferenceLayout.astro";
+import reference from "../../../../data/session-saver-category-reference.ko.json";
+
+const products = reference.profiles.filter((profile) => profile.type === "product");
+const methods = reference.profiles.filter((profile) => profile.type === "method");
+const sourceById = new Map(reference.sources.map((source) => [source.id, source]));
+const routeFor = (profile) => "/ko/tools/chatgpt-export-reference/" + (profile.type === "product" ? "products/" : "methods/") + profile.slug + "/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "ChatGPT 내보내기 참고 자료: 도구, 기본 제공 방법, 선택 기준",
+  description: "출처를 바탕으로 ChatGPT 내보내기 도구와 방법의 범위, 형식, 개인정보 보호 설명, 알려진 제한을 정리한 안내입니다.",
+  inLanguage: "ko",
+  url: "https://getmanov.com/ko/tools/chatgpt-export-reference/",
+};
+---
+
+<CategoryReferenceLayout
+  title="ChatGPT 내보내기 참고 자료: 도구, 기본 제공 방법, 선택 기준"
+  description="출처를 바탕으로 ChatGPT 내보내기 도구와 방법의 범위, 형식, 개인정보 보호 설명, 알려진 제한을 정리한 안내입니다."
+  canonical="/ko/tools/chatgpt-export-reference/"
+  breadcrumbs={{ ariaLabel: "이동 경로", tools: "도구", toolsHref: "/tools/", category: "ChatGPT 내보내기 참고 자료", categoryHref: "/ko/tools/chatgpt-export-reference/" }}
+  structuredData={structuredData}
+>
+  <div class="reference-content">
+    <header>
+      <p class="ref-eyebrow">ChatGPT 내보내기 방법 안내 · 2026년 12월 5일 확인</p>
+      <h1>필요한 작업에 맞춰 ChatGPT 내보내기 방법을 선택하세요</h1>
+      <p class="ref-lede">
+        ChatGPT 기본 제공 내보내기, 브라우저 도구, 자동 아카이브, 저장소 기반 접근법을 정리한 참고 자료입니다. 워크플로를 선택하기 전에 범위와 문서화된 제한을 비교하세요.
+      </p>
+      <div class="ref-pills">
+        <a class="ref-pill" href="#choose">작업별 선택</a>
+        <a class="ref-pill" href="#products">제품 참고 자료</a>
+        <a class="ref-pill" href="#methods">기본 제공 및 기술적 방법</a>
+        <a class="ref-pill" href="/ko/tools/chatgpt-export-reference/compare/">비교표 보기</a>
+        <a class="ref-pill" href="/ko/tools/chatgpt-export-reference/methodology/">조사 방법</a>
+      </div>
+    </header>
+
+    <aside class="ref-callout">
+      <h2>이 참고 자료 읽는 방법</h2>
+      <p>{reference.disclosure}</p>
+      <p>{reference.evidenceBoundary}</p>
+      <p class="ref-meta">조사 범위: 기능 설명은 아래 출처 링크에 근거합니다. 비교 신뢰성, 안전성 또는 완전성을 입증하지 않습니다.</p>
+    </aside>
+
+    <section class="ref-section" id="choose">
+      <p class="ref-eyebrow">사용 상황부터 선택</p>
+      <h2>무엇을 보존하려고 하나요?</h2>
+      <div class="ref-grid">
+        <article class="ref-card">
+          <h3>현재 열려 있는 ChatGPT 대화 하나</h3>
+          <p>출력 형식, 메시지 선택, 이전 콘텐츠 수집 방식에 관한 설명을 기준으로 현재 채팅 내보내기 도구를 비교하세요.</p>
+          <a href="/ko/tools/chatgpt-export-reference/compare/">단일 채팅 선택지 비교</a>
+          <p class="ref-meta"><a href="/ko/notes/export-single-chatgpt-conversation/">단일 채팅 워크플로 안내</a></p>
+        </article>
+        <article class="ref-card">
+          <h3>내보내기 대상에 해당하는 계정 데이터 전체</h3>
+          <p>OpenAI 기본 제공 내보내기는 계정 수준 ZIP을 제공합니다. 비동기 처리이며 대화 하나를 선택하거나 삭제된 채팅을 복구하는 도구가 아닙니다.</p>
+          <a href="/ko/tools/chatgpt-export-reference/methods/openai-account-data-export/">OpenAI 계정 내보내기 참고 자료</a>
+        </article>
+        <article class="ref-card">
+          <h3>선택한 메시지만</h3>
+          <p>일부 등록 정보는 메시지와 구간 선택 기능을 설명합니다. 제품 이름이 겹치므로 정확한 게시자와 Store ID를 확인하세요.</p>
+          <a href="/ko/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/">MicroToolsHQ 참고 자료</a>
+        </article>
+        <article class="ref-card">
+          <h3>여러 AI 서비스의 반복 아카이브</h3>
+          <p>Carry는 여러 서비스에서 Markdown으로 자동 아카이브한다고 설명합니다. 문서화된 워크플로는 일회성 내보내기와 다릅니다.</p>
+          <a href="/ko/tools/chatgpt-export-reference/products/carry/">Carry 참고 자료</a>
+        </article>
+        <article class="ref-card">
+          <h3>ChatGPT Projects 또는 계정 전체 데이터</h3>
+          <p>Tailsgate 등록 정보는 채팅, 프로젝트, 계정 워크플로를 설명합니다. 업체 설명에 근거한 기능이며 완전성 테스트 결과가 아닙니다.</p>
+          <a href="/ko/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/">Tailsgate 참고 자료</a>
+        </article>
+        <article class="ref-card">
+          <h3>오픈소스 일괄 내보내기 워크플로</h3>
+          <p>저장소 기반 방법은 구현 세부 사항을 더 많이 살펴볼 수 있지만, 바뀔 수 있는 웹 엔드포인트와 로그인 세션에 의존할 수 있습니다.</p>
+          <a href="/ko/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/">일괄 내보내기 참고 자료</a>
+        </article>
+        <article class="ref-card">
+          <h3>Temporary Chat(임시 채팅) 저장</h3>
+          <p>세션을 끝내기 전에 기존 워크플로를 확인하세요. 이 카테고리 디렉터리는 임시 대화나 사라진 대화를 나중에 복원할 수 있다고 가정하지 않습니다.</p>
+          <a href="/ko/notes/save-export-chatgpt-temporary-chat/">Temporary Chat 워크플로 안내</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="ref-section" id="products">
+      <p class="ref-eyebrow">제품 및 방법별 자료</p>
+      <h2>독립된 안내를 만들 만큼 출처 정보가 충분한 제품</h2>
+      <p>각 페이지는 제품을 정확히 식별한 뒤 업체가 설명한 범위, 선택 기능, 형식, 개인정보 보호 문구, 미해결 질문을 다룹니다.</p>
+      <div class="ref-grid">
+        {products.map((profile) => (
+          <article class="ref-card">
+            <p class="ref-meta">{profile.publisher} · Store ID {profile.storeId}</p>
+            <h3><a href={routeFor(profile)}>{profile.title}</a></h3>
+            <p>{profile.subtitle}</p>
+            <p>{profile.overview}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="ref-section" id="methods">
+      <p class="ref-eyebrow">방법 및 기술적 접근</p>
+      <h2>기본 제공 내보내기와 저장소 기반 대안</h2>
+      <div class="ref-grid">
+        {methods.map((profile) => (
+          <article class="ref-card">
+            <p class="ref-meta">{profile.publisher} · 방법 참고 자료</p>
+            <h3><a href={routeFor(profile)}>{profile.title}</a></h3>
+            <p>{profile.subtitle}</p>
+            <p>{profile.overview}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">기본 제공 및 브라우저 워크플로</p>
+      <h2>별도 제품 페이지 없이 활용할 수 있는 대안</h2>
+      <div class="ref-grid">
+        <article class="ref-card">
+          <h3>대화 공유 링크</h3>
+          <p>OpenAI 공유 기능은 열어 볼 수 있는 링크를 만듭니다. 개인 계정의 링크는 링크를 가진 누구나 볼 수 있으며 워크스페이스 링크는 다른 접근 규칙을 적용합니다. 로컬 파일 내보내기는 아닙니다.</p>
+          <p><a href="/ko/notes/chatgpt-shared-links-vs-local-export/">공유 링크 안내 읽기</a></p>
+          <p class="ref-meta"><a href="https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt" rel="noreferrer">OpenAI 공유 문서</a></p>
+        </article>
+        <article class="ref-card">
+          <h3>브라우저 인쇄 및 수동 복사</h3>
+          <p>짧은 발췌 내용이나 인쇄할 페이지에는 적합할 수 있습니다. 긴 대화나 동적으로 렌더링되는 채팅은 별도로 완전성을 확인해야 할 수 있습니다.</p>
+          <p><a href="/ko/notes/save-chatgpt-conversation-as-pdf/">PDF 인쇄 안내</a> · <a href="/ko/notes/why-copy-paste-fails-long-chatgpt-conversations/">복사 및 클립보드 문제 해결</a></p>
+        </article>
+        <article class="ref-card">
+          <h3>보관과 삭제는 다릅니다</h3>
+          <p>OpenAI 문서에 따르면 보관된 채팅은 저장되어 검색할 수 있습니다. 채팅 삭제는 영구 작업이며 ChatGPT나 지원팀을 통해 복원할 수 없습니다.</p>
+          <p class="ref-meta"><a href="https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt" rel="noreferrer">OpenAI 삭제 및 보관 문서</a></p>
+        </article>
+        <article class="ref-card">
+          <h3>참고 자료로 이전하기</h3>
+          <p>OpenAI는 conversations.json을 다른 개인 계정의 새 대화에 업로드하는 방법을 설명합니다. 기존 사이드바를 재구성하거나 계정을 병합하거나 구독 및 설정을 이전하지는 않습니다.</p>
+          <p class="ref-meta"><a href="https://help.openai.com/en/articles/9106926-transfer-exported-conversations-between-chatgpt-accounts" rel="noreferrer">OpenAI 이전 문서</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">추가로 확인된 도구</p>
+      <h2>이름이 확인된 다른 도구 및 인접 선택지</h2>
+      <p>이 항목은 유용한 식별 정보나 발견 메모가 있지만, 검토한 근거가 독립적인 전체 프로필을 작성할 만큼 충분하지는 않았습니다.</p>
+      <div class="ref-grid">
+        {reference.directory.map((item) => (
+          <article class="ref-card">
+            <h3>{item.externalUrl ? <a href={item.externalUrl} rel="noreferrer">{item.name}</a> : item.name}</h3>
+            <p>{item.summary}</p>
+            <p class="ref-meta">{item.identity}</p>
+            {item.sourceIds.length > 0 && (
+              <p class="ref-meta">출처: {item.sourceIds.map((id) => sourceById.get(id)?.title).filter(Boolean).join(" · ")}</p>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">관련 실용 안내</p>
+      <h2>다음 단계에 필요한 안내를 이어서 읽으세요</h2>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/ko/notes/chatgpt-data-export-vs-single-chat-export/">계정 내보내기와 채팅 하나 내보내기 비교</a>
+        <a class="ref-pill" href="/ko/notes/chatgpt-export-formats-txt-markdown-pdf-json/">TXT, Markdown, PDF, JSON 형식</a>
+        <a class="ref-pill" href="/ko/notes/chatgpt-shared-links-vs-local-export/">공유 링크와 로컬 내보내기 비교</a>
+        <a class="ref-pill" href="/ko/notes/is-chatgpt-export-extension-safe/">확장 프로그램 개인정보 보호 및 안전성</a>
+        <a class="ref-pill" href="/ko/notes/export-long-chatgpt-chats/">긴 채팅 내보내기 문제 해결</a>
+        <a class="ref-pill" href="/ko/tools/session-saver/">ChatGPT Session Saver 제품 정보</a>
+      </div>
+      <p class="ref-meta">기존 방법 및 형식 안내는 실용적인 단계별 자료입니다. 이 디렉터리는 제품 및 방법별 자료, 출처 이력, 명시적인 근거 한계를 추가합니다.</p>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">업데이트 기록</p>
+      <h2>출처 및 유지관리</h2>
+      <p>스토어 등록 정보와 업체 페이지는 {reference.checkedAt} 전후에 확인했습니다. 버전, 가격, 자격 요건은 바뀔 수 있으므로 현재 제한을 기준으로 판단하기 전에 연결된 주요 출처를 확인하세요.</p>
+      <ul class="ref-source-list">
+        {reference.sources.map((source) => (
+          <li>
+            <a href={source.url} rel="noreferrer">{source.title}</a>
+            <span class="ref-meta"> · {source.kind} · 확인일 {source.checkedAt}</span>
+          </li>
+        ))}
+      </ul>
+      <p><a href="/ko/tools/chatgpt-export-reference/methodology/">출처 및 근거 방법론 읽기</a></p>
+    </section>
+  </div>
+</CategoryReferenceLayout>

@@ -1,0 +1,850 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+
+const storeUrl =
+  "https://chromewebstore.google.com/detail/chatgpt-session-saver/negkdfmbiophoipcalliiemalkghlidj/";
+const reviewUrl =
+  "https://chromewebstore.google.com/detail/chatgpt-session-saver/negkdfmbiophoipcalliiemalkghlidj/reviews";
+const title =
+  "ChatGPT Session Saver — 長いChatGPT会話を保存・エクスポート";
+const description =
+  "長いChatGPT会話を読みやすいQ&A形式とTXTファイルで保存、検索、エクスポート。ChromeウェブストアからChatGPT Session Saverをインストールできます。";
+const canonical = "/ja/tools/session-saver/";
+
+const features = [
+  {
+    title: "「Entire Chat」で会話全体をエクスポート",
+    text: "長い会話をQ&Aの組として保存します。スクロールに応じてChatGPTが読み込む過去の履歴も取り込みます。",
+  },
+  {
+    title: "「Last 10, 20 or 30 pairs」",
+    text: "会話の直近部分だけが必要な場合は、指定した数の新しい質問と回答の組だけを保存します。",
+  },
+  {
+    title: "「Current Position Up or Down」",
+    text: "現在見ている位置を起点にし、前のメッセージをたどる場合はUp、後のメッセージをたどる場合はDownを選びます。",
+  },
+  {
+    title: "複数のタブで保存",
+    text: "各ChatGPTタブで独立したエクスポートを開始できます。会話ごとに別のジョブと進行状況が保持されます。",
+  },
+  {
+    title: "ポップアップを閉じても保存を継続",
+    text: "ジョブの実行中にポップアップを閉じてもかまいません。元のChatGPTタブは開いたままにし、長い結果を利用する前に先頭、中間、末尾を確認してください。",
+  },
+  {
+    title: "保存済みの実行を復元",
+    text: "復元可能な保存済みの実行を開き、復元されたQ&Aペアを確認してTXTとしてエクスポートできます。",
+  },
+  {
+    title: "質問と回答を検索",
+    text: "質問と回答を別々の列で確認、検索し、一致する箇所を行き来できます。",
+  },
+  {
+    title: "コピーまたはTXTとしてエクスポート",
+    text: "質問または回答を個別にコピーするか、Q&Aの結果を検索できるローカルTXTファイルとして保存します。",
+  },
+];
+
+const useCases = [
+  ["研究者", "インタビュー、文献レビュー、探索的分析を保存。"],
+  ["開発者", "デバッグセッション、アーキテクチャの議論、コードの説明を保存。"],
+  ["学生", "個別指導の会話、学習ノート、詳細な説明を保存。"],
+  ["ChatGPTを使いこなす人", "価値ある会話を失わず、検索可能なアーカイブを構築。"],
+  ["ナレッジワークフロー", "役立つQ&Aをノート、ドキュメント、個人用ナレッジベースに移動。"],
+  ["長くChatGPTを使っている人", "重要なスレッドをChatGPTのサイドバー以外でも見られるよう保存。"],
+];
+
+const faqItems = [
+  {
+    question: "長いChatGPT会話をエクスポートするには？",
+    answer:
+      "会話を開いてChatGPT Session Saverを起動します。「Entire Chat」、「Last 10, 20 or 30 pairs」、または「Current Position Up or Down」を選んで保存を開始します。元のChatGPTタブを開いたままにし、抽出されたQ&Aを確認してTXTファイルにエクスポートします。",
+  },
+  {
+    question: "ChatGPTのチャット全体を保存するには？",
+    answer:
+      "「Entire Chat」を選択します。Session Saverは画面に表示中の部分だけに頼らず、メッセージを集めながらChatGPTに過去の履歴を読み込ませます。結果はQ&Aの組として端末内に保存されます。ChatGPT側で全メッセージを表示できるとは限らないため、アーカイブとして使う前に内容が揃っているか確認してください。",
+  },
+  {
+    question: "ChatGPTからTXT形式でエクスポートできますか？",
+    answer:
+      "はい。抽出した質問と回答のペアを、検索、編集、アーカイブ、再利用しやすいローカルTXTファイルとしてエクスポートできます。列ごとに質問または回答を個別にコピーすることもできます。",
+  },
+  {
+    question: "ChatGPTの会話を保存する最適な方法は何ですか？",
+    answer:
+      "現在開いている会話を1つ、後で再利用できる形で保存するなら、構造化されたローカルテキストへのエクスポートは、スクリーンショットや手作業のコピー＆ペーストより実用的なことがよくあります。Q&Aの流れを保ったまま検索できるためです。",
+  },
+  {
+    question: "ChatGPTでは個別のチャットをエクスポートできますか？",
+    answer:
+      "ChatGPTにはアカウント単位のデータエクスポートと会話共有の機能があります。Session Saverはアクティブな会話1つを、構造化されたローカルTXTファイルとして直接保存するためのツールです。",
+  },
+  {
+    question: "保存中にポップアップを閉じてもよいですか？",
+    answer:
+      "元のChatGPTタブを開いたままにすれば、ポップアップを閉じたりタブを切り替えたりした後も抽出ジョブは続行できます。ポップアップを再度開くと進行状況を復元できます。パソコンがスリープ中は処理が一時停止し、復帰後に再開します。処理の続行や指定したペア数が、すべてのメッセージを取得した証拠になるわけではありません。履歴にあるv2.66のバックグラウンドタブQA実行では20ペアが返されましたが、元の会話との比較で途中の4ペアが欠落していることが分かりました。v2.67のフィクスチャスイートではバックグラウンドタブのタイミングを扱いましたが、2026年12月の調査では、現在のChatGPT画面でバックグラウンド時の完全性を確認する新たな長文ライブ実行は行われていません。長いスレッドでは、TXTを完全なアーカイブとして扱う前に、先頭、中間、末尾付近で見分けのつくQ&Aペアが含まれているか確認してください。3点チェックについてはサイトの長文エクスポートガイドをご覧ください。",
+  },
+  {
+    question: "複数のChatGPTタブから会話を保存できますか？",
+    answer:
+      "はい。ChatGPTの各タブで独立した抽出ジョブを実行できます。それぞれのタブで保存を開始し、該当タブのポップアップで進行状況を確認してください。ジョブの実行中は元のタブを開いたままにします。",
+  },
+  {
+    question: "以前の実行を復元できますか？",
+    answer:
+      "保存済みの実行が利用可能な場合、拡張機能で選択すると、保存されたQ&A内容を復元して確認し、TXTとしてエクスポートできます。中断された実行には、中断前に保存されたペアしか含まれない場合があります。復元しても会話全体が揃うとは限りません。",
+  },
+  {
+    question: "Session Saverは会話をサーバーに送信しますか？",
+    answer:
+      "いいえ。会話テキスト、質問、回答、タイトル、会話URL、会話IDはローカルで処理され、開発者のサーバーには送信されません。任意の利用状況・パフォーマンス分析は初期設定でオフになっており、明示的な同意を得た場合のみ有効となり、いつでも無効にできます。分析イベントに会話内容は含まれません。",
+  },
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      inLanguage: "ja",
+      name: "ChatGPT Session Saver",
+      applicationCategory: "BrowserApplication",
+      operatingSystem: "Chrome",
+      description,
+      url: "https://getmanov.com/ja/tools/session-saver/",
+      installUrl: storeUrl,
+      author: {
+        "@type": "Person",
+        name: "Ivan Getmanov",
+        url: "https://getmanov.com",
+      },
+    },
+    {
+      "@type": "FAQPage",
+      inLanguage: "ja",
+      mainEntity: faqItems.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical}>
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(structuredData)}
+  ></script>
+
+  <section class="session-saver-page">
+    <div class="hero-shell">
+      <div class="hero-copy">
+        <a class="store-status" href={storeUrl} target="_blank" rel="noreferrer" data-cta-location="hero_store_status">
+          <span aria-hidden="true">✓</span>
+          Chrome ウェブストアで公開中
+        </a>
+        <h1>長いChatGPTの会話を保存・エクスポート</h1>
+        <p class="lead">
+          長いChatGPTの会話を、見やすいQ&amp;A形式でエクスポートできます。
+          会話全体でも必要な部分だけでも保存し、検索・コピーして、
+          端末内のTXTファイルに書き出せます。
+        </p>
+        <div class="hero-actions">
+          <a
+            class="button button--primary"
+            href={storeUrl}
+            target="_blank"
+            rel="noreferrer"
+            data-cta-location="hero_install"
+          >
+            Chrome ウェブストアからインストール
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="button button--secondary" href="#features">機能を見る</a>
+        </div>
+        <p class="hero-note">
+          Chrome ウェブストアで配布している無料のChrome拡張機能です。ChatGPT APIキー、
+          外部アカウント、ZIPファイルの手動設定は必要ありません。
+        </p>
+      </div>
+
+      <div class="hero-visual">
+        <img
+          src="/images/tools/session-saver/session-saver-hero.webp"
+          alt="長い会話を見やすいQ&Aの組に整えるChatGPT Session Saver"
+          width="1800"
+          height="1132"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+
+    <section class="trust-strip" aria-label="製品に関する情報">
+      <a href={storeUrl} target="_blank" rel="noreferrer" data-cta-location="trust_strip_listing">
+        <span>公式ストア掲載</span>
+        <strong>Chrome ウェブストアで公開中</strong>
+      </a>
+      <div>
+        <span>プライバシーを重視</span>
+        <strong>会話は端末内で処理</strong>
+      </div>
+      <div>
+        <span>簡単に使える</span>
+        <strong>APIキーや追加アカウントは不要</strong>
+      </div>
+    </section>
+
+    <section id="features" class="section features-section">
+      <div class="section-heading">
+        <p class="eyebrow">機能リリース · 2026年9月 · v2.65</p>
+        <h2>長いChatGPTの会話に埋もれた知識を保存</h2>
+        <p>
+          v2.65では、ChatGPTが過去の履歴を読み込むときや、長い会話の一部ずつを表示するときの
+          安定性を改善しました。保存する範囲を選び、複数のタブで作業し、
+          保存の進行状況から再開できます。
+        </p>
+        <p>
+          2026年12月4日に確認したChrome ウェブストアの掲載情報では、2026年10月14日更新の
+          v2.67が表示されていました。ここで説明する機能は、それ以前の2026年9月リリース
+          v2.65の内容です。
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        {features.map((feature, index) => (
+          <article>
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <h3>{feature.title}</h3>
+            <p>{feature.text}</p>
+          </article>
+        ))}
+      </div>
+      <aside class="reliability-note" aria-label="長い会話でのテスト結果">
+        <p><strong>実際の手動テストで584組のQ&amp;Aをエクスポートしました。</strong></p>
+        <p>
+          非常に長い会話1件をテストし、584組を含むエクスポートが得られました。
+          これはテスト結果であり、どの長い会話でも過去のメッセージをすべて抽出できる保証ではありません。
+          保存結果が揃っているか確認してください。長い会話では、冒頭・中ほど・末尾近くにある
+          見分けやすいやり取りを確かめましょう。組数だけでは途中の欠落がないことを確認できません。
+        </p>
+      </aside>
+    </section>
+
+    <section id="workflow" class="section workflow-section">
+      <div class="section-heading">
+        <p class="eyebrow">使い方</p>
+        <h2>現在開いているChatGPTの会話をローカルTXTに保存</h2>
+        <p>
+          エクスポート範囲を選び、Questions（質問）とAnswers（回答）を別々の列で確認します。
+          検索して該当箇所へ移動したり、どちらかの列をコピーしたり、
+          結果をTXTとしてエクスポートしたりできます。
+        </p>
+      </div>
+      <div
+        class="case-gallery product-workflow-gallery"
+        aria-label="ChatGPT Session Saverのエクスポート手順"
+      >
+        <img src="/images/tools/session-saver/workflow/01-choose-export-scope.webp" alt="Entire Chat、Last 10, 20 or 30 pairs、Current Position Up or Downが表示されたエクスポート範囲メニュー" width="1280" height="765" loading="lazy" />
+        <img src="/images/tools/session-saver/workflow/02-extraction-in-progress.webp" alt="長い会話から質問と回答を抽出するChatGPT Session Saver" width="1280" height="768" loading="lazy" />
+        <img src="/images/tools/session-saver/workflow/03-review-qa-pairs.webp" alt="エクスポート前に抽出したChatGPTの質問と回答を検索・確認する画面" width="1280" height="768" loading="lazy" />
+        <img src="/images/tools/session-saver/workflow/04-export-txt.webp" alt="TXTファイルとしてエクスポートされ、ダウンロードされたChatGPTの会話" width="1230" height="800" loading="lazy" />
+        <img src="/images/tools/session-saver/workflow/05-open-local-txt.webp" alt="構造化されたローカルTXTファイルとして開いた保存済みChatGPT会話" width="1280" height="744" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="section use-cases-section">
+      <div class="section-heading">
+        <p class="eyebrow">こんな方に役立ちます</p>
+        <h2>1つのチャットの先まで続く作業に</h2>
+      </div>
+      <div class="use-cases-grid">
+        {useCases.map(([title, text]) => (
+          <article>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section split-card">
+      <div>
+        <p class="eyebrow">設計段階からプライバシーを重視</p>
+        <h2>会話データはお使いの端末内に保存</h2>
+        <p>
+          Session Saverはブラウザー内で会話の内容を処理します。
+          会話のテキスト、質問、回答、タイトル、会話URL、会話IDを
+          開発者のサーバーに送信しません。
+        </p>
+        <p>
+          任意の利用状況・パフォーマンス分析は<strong>初期設定でオフ</strong>です。
+          明示的に有効化した場合にのみ動作し、いつでも無効にできます。
+          分析データに会話の内容は含まれません。
+        </p>
+        <a class="text-link" href="/tools/session-saver/privacy-policy/">
+          プライバシーポリシーを読む
+        </a>
+      </div>
+      <img
+        src="/images/tools/session-saver/session-saver-ui.webp"
+        alt="エクスポートの進行状況とQuestions（質問）・Answers（回答）の列を表示したChatGPT Session Saverの画面"
+        width="1520"
+        height="1190"
+        loading="lazy"
+      />
+    </section>
+
+    <section class="section guide-card">
+      <p class="eyebrow">保存方法を比較しますか？</p>
+      <h2>長いChatGPTの会話に合った保存方法を選ぶ</h2>
+      <p>
+        公式のアカウントエクスポート、共有リンク、PDF、手動のコピー＆ペースト、
+        構造化されたローカルTXTエクスポートを比較できます。
+      </p>
+      <a class="text-link" href="/notes/export-long-chatgpt-chats/">
+        ChatGPTエクスポートの総合ガイドを読む
+      </a>
+      <a class="text-link" href="/notes/export-single-chatgpt-conversation/" data-cta-location="single_chat_export_guide">
+        ChatGPTの会話を1つエクスポートする方法
+      </a>
+    </section>
+
+    <section class="section faq">
+      <p class="eyebrow">よくある質問</p>
+      <h2>ChatGPTの会話を保存・エクスポートする</h2>
+      {faqItems.map((item, index) => (
+        <details open={index === 0}>
+          <summary>{item.question}</summary>
+          <p>{item.answer}</p>
+        </details>
+      ))}
+    </section>
+
+    <section class="section review-card">
+      <div class="review-icon" aria-hidden="true">★</div>
+      <div>
+        <p class="eyebrow">Session Saverが役に立ちましたか？</p>
+        <h2>ほかのChatGPTユーザーにも紹介してください</h2>
+        <p>
+          この拡張機能で会話を保存・エクスポートできた場合は、
+          Chrome ウェブストアに短いレビューをお寄せください。
+        </p>
+      </div>
+      <a
+        class="button button--primary"
+        href={reviewUrl}
+        target="_blank"
+        rel="noreferrer"
+        data-cta-location="review_request"
+      >
+        Chrome ウェブストアにレビューを書く
+      </a>
+    </section>
+
+    <section class="section support-card">
+      <span class="support-heart" aria-hidden="true">♥</span>
+      <div>
+        <p class="eyebrow">開発を応援</p>
+        <h2>プロジェクトの成長を応援しませんか？</h2>
+        <p>
+          インストール、共有、レビューを通じてSession Saverを応援できます。
+          直接支援する方法は、今後ここに追加する可能性があります。
+        </p>
+      </div>
+      <a class="text-link" href={reviewUrl} target="_blank" rel="noreferrer" data-cta-location="support_review">
+        レビューで応援する
+      </a>
+    </section>
+
+    <section class="creator-card">
+      <p><strong>Ivan Getmanovが開発</strong></p>
+      <p>
+        ChatGPTの会話を整理して保存するために開発された、
+        独立したプロダクトです。
+      </p>
+      <a href="https://getmanov.com">getmanov.com</a>
+    </section>
+  </section>
+
+  <style>
+    :global(.prose:has(.session-saver-page)) {
+      max-width: none;
+      padding: 0;
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .session-saver-page {
+      --ink: #091426;
+      --muted: #627085;
+      --line: #dce7f1;
+      --panel: rgba(255, 255, 255, 0.78);
+      --green: #36a873;
+      --green-dark: #147553;
+      --blue: #2f5eea;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 8%, rgba(54, 168, 115, 0.18), transparent 28%),
+        radial-gradient(circle at 90% 0%, rgba(47, 94, 234, 0.13), transparent 26%),
+        linear-gradient(180deg, #f7fbff 0%, #eef8f3 52%, #ffffff 100%);
+      margin: -34px 0;
+      padding: 48px 20px 72px;
+    }
+
+    .session-saver-page a {
+      color: inherit;
+    }
+
+    .hero-shell,
+    .trust-strip,
+    .section,
+    .creator-card {
+      max-width: 1180px;
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    .hero-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 0.98fr) minmax(420px, 1.02fr);
+      gap: 40px;
+      align-items: center;
+      padding: 34px 0 44px;
+    }
+
+    .hero-copy,
+    .hero-visual {
+      min-width: 0;
+    }
+
+    .store-status {
+      display: inline-flex;
+      gap: 9px;
+      align-items: center;
+      margin-bottom: 20px;
+      color: var(--green-dark);
+      font-size: 14px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .store-status span {
+      width: 25px;
+      height: 25px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green-dark);
+      color: #fff;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    .hero-copy h1 {
+      max-width: 650px;
+      margin-bottom: 20px;
+      font-size: clamp(44px, 4.9vw, 70px);
+      line-height: 0.94;
+      letter-spacing: -0.06em;
+      text-wrap: balance;
+    }
+
+    .lead {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: clamp(21px, 2.2vw, 29px);
+      line-height: 1.22;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .hero-note {
+      max-width: 680px;
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .button {
+      display: inline-flex;
+      gap: 9px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 850;
+      padding: 13px 19px;
+      text-decoration: none;
+      transition: transform 150ms ease, box-shadow 150ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      opacity: 1;
+    }
+
+    .session-saver-page .button--primary {
+      border-color: var(--green-dark);
+      background: var(--green-dark);
+      color: #fff;
+      box-shadow: 0 14px 34px rgba(20, 117, 83, 0.2);
+    }
+
+    .button--secondary {
+      border-color: #a9b5c2;
+      background: rgba(255, 255, 255, 0.68);
+    }
+
+    .hero-visual img,
+    .split-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 30px;
+      box-shadow: 0 30px 80px rgba(9, 20, 38, 0.15);
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--line);
+    }
+
+    .trust-strip > * {
+      background: var(--panel);
+      padding: 22px;
+      text-decoration: none;
+    }
+
+    .trust-strip a:hover {
+      background: #fff;
+      opacity: 1;
+    }
+
+    .trust-strip span {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .trust-strip strong {
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .section {
+      padding-top: 76px;
+    }
+
+    .section-heading {
+      max-width: 880px;
+    }
+
+    .section h2 {
+      margin-bottom: 18px;
+      font-size: clamp(36px, 5vw, 68px);
+      line-height: 0.98;
+      letter-spacing: -0.06em;
+      text-wrap: balance;
+    }
+
+    .section p {
+      color: var(--muted);
+      font-size: 19px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .feature-grid article,
+    .use-cases-grid article,
+    .guide-card,
+    .split-card,
+    .faq details,
+    .review-card,
+    .support-card {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--panel);
+      padding: 22px;
+    }
+
+    .feature-grid article > span {
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+    }
+
+    .feature-grid h3,
+    .use-cases-grid h3 {
+      margin: 16px 0 8px;
+      font-size: 22px;
+      line-height: 1.12;
+    }
+
+    .feature-grid p,
+    .use-cases-grid p {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .reliability-note {
+      margin-top: 20px;
+      padding: 20px 22px;
+      border-left: 3px solid var(--green-dark);
+      border-radius: 0 16px 16px 0;
+      background: var(--panel);
+    }
+
+    .reliability-note p {
+      max-width: 880px;
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .reliability-note p + p {
+      margin-top: 6px;
+    }
+
+    .reliability-note strong {
+      color: var(--ink);
+    }
+
+    .workflow-section .section-heading {
+      margin-bottom: 30px;
+    }
+
+    .workflow-section :global(.case-gallery-shell) {
+      width: 100%;
+      margin: 0;
+      transform: none;
+    }
+
+    .workflow-section :global(.case-gallery.case-gallery--carousel) {
+      background: #0b1019;
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .workflow-section :global(.case-gallery.case-gallery--carousel .case-gallery__image) {
+      height: min(72vh, 720px);
+      min-height: 460px;
+      padding: 18px;
+      object-fit: contain;
+    }
+
+    .use-cases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .split-card {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 34px;
+      align-items: center;
+      padding: 28px;
+    }
+
+    .guide-card,
+    .faq {
+      max-width: 900px;
+    }
+
+    .text-link {
+      color: var(--green-dark);
+      font-weight: 850;
+      text-decoration-thickness: 2px;
+    }
+
+    .faq details {
+      margin-top: 12px;
+    }
+
+    .faq summary {
+      cursor: pointer;
+      font-weight: 850;
+    }
+
+    .faq details p {
+      margin: 12px 0 0;
+      font-size: 17px;
+    }
+
+    .review-card {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 22px;
+      align-items: center;
+      background:
+        radial-gradient(circle at 0 0, rgba(54, 168, 115, 0.18), transparent 42%),
+        #fff;
+    }
+
+    .review-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: #e5f3ed;
+      color: var(--green-dark);
+      font-size: 27px;
+    }
+
+    .review-card h2,
+    .support-card h2 {
+      margin-bottom: 8px;
+      font-size: clamp(28px, 3vw, 42px);
+      line-height: 1.04;
+    }
+
+    .review-card p,
+    .support-card p {
+      margin-bottom: 0;
+      font-size: 17px;
+    }
+
+    .support-card {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+      max-width: 940px;
+      padding: 20px 22px;
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .support-heart {
+      color: #d65b75;
+      font-size: 30px;
+    }
+
+    .creator-card {
+      margin-top: 68px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .creator-card p {
+      max-width: 720px;
+      margin-bottom: 8px;
+    }
+
+    .creator-card strong,
+    .creator-card a {
+      color: var(--ink);
+    }
+
+    @media (max-width: 980px) {
+      .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .review-card,
+      .support-card {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+
+      .review-card .button,
+      .support-card .text-link {
+        grid-column: 2;
+        justify-self: start;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-shell,
+      .split-card,
+      .trust-strip,
+      .use-cases-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-shell {
+        padding-top: 18px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .session-saver-page {
+        padding-inline: 14px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions {
+        display: grid;
+      }
+
+      .hero-actions .button {
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .review-card,
+      .support-card {
+        grid-template-columns: 1fr;
+      }
+
+      .review-card .button,
+      .support-card .text-link {
+        grid-column: 1;
+        justify-self: stretch;
+      }
+
+      .hero-visual img,
+      .split-card img {
+        border-radius: 20px;
+      }
+    }
+  </style>
+</BaseLayout>

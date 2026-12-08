@@ -1,0 +1,39 @@
+{
+  "package": "E8 - Session Saver live export benchmark",
+  "research_date": "2026-12-06",
+  "researcher_disclosure": "Conducted by the Session Saver developer; not independent third-party validation.",
+  "live_export_runs": 18,
+  "capability_observations": 1,
+  "setup_observations": 8,
+  "scenario_count": 13,
+  "candidate_count": 6,
+  "scenario_product_records": 72,
+  "tested_products": [
+    {"name": "ChatGPT Session Saver", "store_id": "negkdfmbiophoipcalliiemalkghlidj", "version": "2.67"},
+    {"name": "ChatGPT Exporter - ChatGPT to PDF, MD, and more", "store_id": "ilmdofdhpnhffldihboadndccenlnfll", "listing_version": "6.18.0", "installed_version_verified": false}
+  ],
+  "purchase_count": 0,
+  "paid_api_call_count": 0,
+  "publication_status": "Private draft; not published.",
+  "production_changes": 0,
+  "initial_prompt_submission_state": "Unknown after the 2026-12-05 profile switch; later synthetic chat exports were directly verified.",
+  "measured_scenarios": [
+    "short_full_6",
+    "medium_full_30",
+    "recent_10_20_30",
+    "selective_contiguous_3",
+    "selective_nonadjacent_3",
+    "format_fidelity_last20",
+    "rich_content_fidelity"
+  ],
+  "not_completed_live": [
+    "long_dynamic_584",
+    "foreground_background",
+    "interrupted_recovery",
+    "systematic_export_timing"
+  ],
+  "current_browser_blocker": "After the requested five-minute cooldown, the isolated Session Saver E8 Benchmark window no longer appeared in the browser controller. The listed Ivan RED and User 1 profiles were not accessed; more live UI runs await restoration of the existing benchmark window.",
+  "copied_reference_directory": "references/",
+  "dataset_generator": "build_results.py for the original setup ledger; live-e8-2026-12-06/analyze_live_exports.py for the measured overlay. Do not use the original generator to replace the live overlay.",
+  "raw_export_run_records": 18
+}

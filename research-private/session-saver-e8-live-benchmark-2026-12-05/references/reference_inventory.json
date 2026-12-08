@@ -1,0 +1,170 @@
+{
+  "fixture_version": 1,
+  "synthetic_only": true,
+  "generation_is_deterministic": true,
+  "files": [
+    {
+      "file": "short_6_reference.jsonl",
+      "record_count": 12,
+      "sha256": "126e4870dd3c9e124b16902a17f9d9a2797ab5c5f1e14eddb943591c104aadca"
+    },
+    {
+      "file": "medium_30_reference.jsonl",
+      "record_count": 60,
+      "sha256": "e1b1e02bb40dbd702b7b8bf3509c8f5e235609e8a20585e81a9ea440f300826e"
+    },
+    {
+      "file": "long_584_reference.jsonl",
+      "record_count": 1168,
+      "sha256": "5997da7e40e9145792da8733c0414096d6474ebdc2ede030c1f93afa573e11dc"
+    },
+    {
+      "file": "rich_4_reference.jsonl",
+      "record_count": 8,
+      "sha256": "e7805a71bba2e0a1db1cc75215955fbfeff75b2cf6db47df753f04cf3142c537"
+    },
+    {
+      "file": "media_3_reference.jsonl",
+      "record_count": 6,
+      "sha256": "a6b2d45b6d5b180641144d93b2619c931d3cb40524bd5adaef95047383310401"
+    },
+    {
+      "file": "branches_regenerated_reference.jsonl",
+      "record_count": 5,
+      "sha256": "1b631e512bd001919b03de949da54a60718834b56c671e8488342b6bdc5b1154"
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "short-text",
+      "file": "short_6_reference.jsonl",
+      "expected_pairs": 6,
+      "expected_messages": 12
+    },
+    {
+      "scenario_id": "medium-text",
+      "file": "medium_30_reference.jsonl",
+      "expected_pairs": 30,
+      "expected_messages": 60
+    },
+    {
+      "scenario_id": "long-584",
+      "file": "long_584_reference.jsonl",
+      "expected_pairs": 584,
+      "expected_messages": 1168
+    },
+    {
+      "scenario_id": "virtualized-long-584",
+      "file": "long_584_reference.jsonl",
+      "expected_pairs": 584,
+      "expected_messages": 1168,
+      "initial_visible_pairs": 40,
+      "history_batch_pairs": 20,
+      "load_delay_ms": 250
+    },
+    {
+      "scenario_id": "rich-text",
+      "file": "rich_4_reference.jsonl",
+      "expected_pairs": 4,
+      "expected_messages": 8,
+      "features": [
+        "heading",
+        "list",
+        "code",
+        "table",
+        "link"
+      ]
+    },
+    {
+      "scenario_id": "mixed-media",
+      "file": "media_3_reference.jsonl",
+      "expected_pairs": 3,
+      "expected_messages": 6,
+      "contains_image_binaries": false
+    },
+    {
+      "scenario_id": "last-10",
+      "source": "long-584",
+      "expected_pairs": 10,
+      "expected_messages": 20,
+      "first_pair": 575,
+      "last_pair": 584
+    },
+    {
+      "scenario_id": "last-20",
+      "source": "long-584",
+      "expected_pairs": 20,
+      "expected_messages": 40,
+      "first_pair": 565,
+      "last_pair": 584
+    },
+    {
+      "scenario_id": "last-30",
+      "source": "long-584",
+      "expected_pairs": 30,
+      "expected_messages": 60,
+      "first_pair": 555,
+      "last_pair": 584
+    },
+    {
+      "scenario_id": "position-up",
+      "source": "long-584",
+      "expected_pairs": 292,
+      "expected_messages": 584,
+      "first_pair": 1,
+      "last_pair": 292,
+      "anchor_pair": 292
+    },
+    {
+      "scenario_id": "position-down",
+      "source": "long-584",
+      "expected_pairs": 293,
+      "expected_messages": 586,
+      "first_pair": 292,
+      "last_pair": 584,
+      "anchor_pair": 292
+    },
+    {
+      "scenario_id": "interrupted-prefix",
+      "source": "long-584",
+      "expected_pairs": 127,
+      "expected_messages": 254,
+      "first_pair": 1,
+      "last_pair": 127,
+      "expected_terminal_status": "incomplete"
+    },
+    {
+      "scenario_id": "recovered-full",
+      "source": "long-584",
+      "expected_pairs": 584,
+      "expected_messages": 1168,
+      "expected_terminal_status": "complete",
+      "duplicate_message_ids": 0
+    },
+    {
+      "scenario_id": "foreground-background",
+      "source": "long-584",
+      "expected_pairs": 584,
+      "expected_messages": 1168,
+      "run_foreground": true,
+      "run_background": true
+    },
+    {
+      "scenario_id": "branch-regeneration",
+      "file": "branches_regenerated_reference.jsonl",
+      "visible_branch_ids": [
+        "R6B-U1",
+        "R6B-A1-REGENERATED",
+        "R6B-U2",
+        "R6B-A2"
+      ],
+      "all_branch_ids": [
+        "R6B-U1",
+        "R6B-A1-ORIGINAL",
+        "R6B-A1-REGENERATED",
+        "R6B-U2",
+        "R6B-A2"
+      ]
+    }
+  ]
+}

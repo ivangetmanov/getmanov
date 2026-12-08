@@ -1,0 +1,994 @@
+{
+  "checkedAt": "2026-12-05",
+  "disclosure": "Este guia é mantido pelo desenvolvedor do ChatGPT Session Saver. As descrições de recursos resumem links para documentação oficial, listagens de lojas ou repositórios. Elas não são resultados de um teste comparativo atual de extensões. Salvo indicação explícita, nenhuma extensão concorrente foi instalada ou auditada de forma independente.",
+  "evidenceBoundary": "O estudo R5 avaliou o ajuste entre cenários documentados em experimentos controlados após a recuperação das fontes. Ele não estabeleceu o desempenho comparativo de extensões em uso real. Os resultados do Session Saver em fixtures são evidências de testes sintéticos, não uma garantia para conversas reais. Contagens da Store e declarações de privacidade dos fornecedores não são auditorias independentes de qualidade ou segurança.",
+  "sources": [
+    {
+      "id": "SS-STORE",
+      "title": "ChatGPT Session Saver on Chrome Web Store",
+      "url": "https://chromewebstore.google.com/detail/chatgpt-session-saver/negkdfmbiophoipcalliiemalkghlidj",
+      "kind": "Listagem oficial",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "id": "SS-SITE",
+      "title": "ChatGPT Session Saver product page",
+      "url": "https://getmanov.com/tools/session-saver/",
+      "kind": "Documentação do fornecedor",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "id": "SS-PRIVACY",
+      "title": "Session Saver privacy policy",
+      "url": "https://getmanov.com/tools/session-saver/privacy-policy/",
+      "kind": "Política de privacidade do fornecedor",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "id": "AIT-STORE",
+      "title": "AI Toolbox on Chrome Web Store",
+      "url": "https://chromewebstore.google.com/detail/ai-toolbox-folders-prompt/jlalnhjkfiogoeonamcnngdndjbneina",
+      "kind": "Listagem oficial",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "AIT-SITE",
+      "title": "AI Toolbox official site and plans",
+      "url": "https://www.ai-toolbox.co/",
+      "kind": "Documentação do fornecedor",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "AIT-PRIVACY",
+      "title": "AI Toolbox privacy policy",
+      "url": "https://www.ai-toolbox.co/privacy-policy",
+      "kind": "Política de privacidade do fornecedor",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "CARRY-STORE",
+      "title": "Carry on Chrome Web Store",
+      "url": "https://chromewebstore.google.com/detail/carry-ai-chat-exporter-fo/mlligjaffhiphbpkjejefoibcclbdfll",
+      "kind": "Listagem oficial",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "CARRY-SITE",
+      "title": "Carry official site",
+      "url": "https://carry.md/",
+      "kind": "Documentação do fornecedor",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "CARRY-FAQ",
+      "title": "Carry FAQ",
+      "url": "https://carry.md/faq/",
+      "kind": "Documentação do fornecedor",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "CARRY-PRIVACY",
+      "title": "Carry privacy policy",
+      "url": "https://carry.md/privacy/",
+      "kind": "Política de privacidade do fornecedor",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "EX-STORE",
+      "title": "ChatGPT Exporter by ChatGPT Extensions",
+      "url": "https://chromewebstore.google.com/detail/chatgpt-exporter-chatgpt/ioddojinokkfofhfcmenbodonlbkagii",
+      "kind": "Listagem oficial",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "MT-STORE",
+      "title": "ChatGPT Exporter by MicroToolsHQ",
+      "url": "https://chromewebstore.google.com/detail/chatgpt-exporter-save-dow/obkhbkkjfndlphjfmhddogjbdkobhddm",
+      "kind": "Listagem oficial",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "MT-HELP",
+      "title": "MicroToolsHQ exporter help",
+      "url": "https://chatgptexporterfree.com/help",
+      "kind": "Documentação do fornecedor",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "TG-STORE",
+      "title": "ChatGPT Exporter by Tailsgate",
+      "url": "https://chromewebstore.google.com/detail/chatgpt-exporter-save-cha/oklibpdnbjamgojhpplgpjcfcaolgoej",
+      "kind": "Listagem oficial",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "TG-SUPPORT",
+      "title": "Tailsgate exporter support",
+      "url": "https://tailsgate.com/chatgpt-exporter/support",
+      "kind": "Documentação do fornecedor",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "EG-STORE",
+      "title": "ExportGPT on Chrome Web Store",
+      "url": "https://chromewebstore.google.com/detail/exportgpt-export-chatgpt/jamcijfplmgbngnppdhmbbogjebgfimn",
+      "kind": "Listagem oficial",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "EG-SITE",
+      "title": "ExportGPT official site",
+      "url": "https://exportgpt.pro/",
+      "kind": "Documentação do fornecedor",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "FULLHISTORY-STORE",
+      "title": "ChatGPT Exporter for chat and Project history",
+      "url": "https://chromewebstore.google.com/detail/chatgpt-exporter/pfmeamhecfkghkikmedeebkihehfbkbi",
+      "kind": "Listagem oficial",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "AICE-NEO-STORE",
+      "title": "AI Chat Exporter by Neo Cortex LLC",
+      "url": "https://chromewebstore.google.com/detail/ai-chat-exporter-chatgpt/dhjbkabkopajddjinfdlooppcajoclag",
+      "kind": "Listagem oficial",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "AICE-LOCAL-STORE",
+      "title": "AI Chat Exporter: Save AI Chats to PDF, Markdown & JSON",
+      "url": "https://chromewebstore.google.com/detail/ai-chat-exporter-save-ai/pmccmopibnkjfmaddlloincblhcnmndd",
+      "kind": "Listagem oficial",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "SAVEAI-STORE",
+      "title": "AI Exporter by SaveAI on Chrome Web Store",
+      "url": "https://chromewebstore.google.com/detail/ai-exporter-save-chatgpt/kagjkiiecagemklhmhkabbalfpbianbe",
+      "kind": "Listagem oficial",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "SAVEAI-SITE",
+      "title": "SaveAI official site",
+      "url": "https://saveai.net/",
+      "kind": "Documentação do fornecedor",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "CHATEXPORTS",
+      "title": "ChatExports bulk ChatGPT export guide",
+      "url": "https://www.chatexports.com/bulk-chatgpt-export",
+      "kind": "Documentação do fornecedor",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "CGX-STORE",
+      "title": "ChatGPT Exporter by ChatGPTExporter.com",
+      "url": "https://chromewebstore.google.com/detail/chatgpt-exporter-chatgpt/ilmdofdhpnhffldihboadndccenlnfll",
+      "kind": "Listagem oficial",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "SAVE-STORE",
+      "title": "Save ChatGPT on Chrome Web Store",
+      "url": "https://chromewebstore.google.com/detail/save-chatgpt/egmmhlahomiohkoblfejlaifdngflgjl",
+      "kind": "Listagem oficial",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "SAVE-SITE",
+      "title": "Save ChatGPT official site",
+      "url": "https://savechatgpt.com/",
+      "kind": "Documentação do fornecedor",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "OAI-EXPORT",
+      "title": "Exporting your ChatGPT history and data",
+      "url": "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data",
+      "kind": "Documentação oficial da OpenAI",
+      "checkedAt": "2026-12-06"
+    },
+    {
+      "id": "OAI-SHARE",
+      "title": "Sharing conversations in ChatGPT",
+      "url": "https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt",
+      "kind": "Documentação oficial da OpenAI",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "OAI-TRANSFER",
+      "title": "Transfer exported conversations between ChatGPT accounts",
+      "url": "https://help.openai.com/en/articles/9106926-transfer-exported-conversations-between-chatgpt-accounts",
+      "kind": "Documentação oficial da OpenAI",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "GITHUB-BULK",
+      "title": "ChatGPT Bulk Exporter repository",
+      "url": "https://github.com/vrizo/chatgpt-bulk-exporter",
+      "kind": "Repositório de código aberto e README",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "PIONXZH-GITHUB",
+      "title": "pionxzh ChatGPT Exporter repository",
+      "url": "https://github.com/pionxzh/chatgpt-exporter",
+      "kind": "Repositório de código aberto e README",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "OAI-DELETE",
+      "title": "Deleting and archiving chats in ChatGPT",
+      "url": "https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt",
+      "kind": "Documentação oficial da OpenAI",
+      "checkedAt": "2026-12-05"
+    }
+  ],
+  "profiles": [
+    {
+      "slug": "ai-toolbox",
+      "type": "product",
+      "title": "AI Toolbox",
+      "subtitle": "Pastas, busca e exportação de conversas de vários serviços de IA",
+      "identity": "AI Toolbox: Folders & Prompt Library, ID da Chrome Web Store jlalnhjkfiogoeonamcnngdndjbneina.",
+      "publisher": "AI Toolbox",
+      "storeId": "jlalnhjkfiogoeonamcnngdndjbneina",
+      "sourceIds": [
+        "AIT-STORE",
+        "AIT-SITE",
+        "AIT-PRIVACY"
+      ],
+      "overview": "O AI Toolbox reúne recursos de organização e exportação de conversas. O site oficial e a listagem da Chrome Web Store descrevem suporte a ChatGPT, Gemini, Claude e Grok, além de pastas, busca e exportação em lote. Os formatos anunciados e os detalhes de privacidade variam conforme o recurso e o plano.",
+      "fit": [
+        "Vale investigar se você quer organizar conversas de vários serviços de IA em um só espaço, usar pastas e busca ou exportar em lote.",
+        "O site lista exportação grátis de uma conversa em TXT; os planos pagos incluem Markdown, JSON, PDF e ZIP."
+      ],
+      "facts": [
+        {
+          "label": "Formatos e planos",
+          "value": "O site oficial lista TXT para exportar gratuitamente uma conversa e Markdown, JSON, PDF e ZIP entre as opções pagas. Na consulta de 2026-12-05, os preços exibidos eram US$ 9,99 por mês por plataforma, US$ 49 por licença vitalícia por plataforma e US$ 99 pelo acesso vitalício All Access. Preços e condições podem mudar.",
+          "evidence": "Informação do fornecedor; sujeita a alterações"
+        },
+        {
+          "label": "Serviços compatíveis",
+          "value": "O fornecedor lista ChatGPT, Gemini, Claude e Grok. O título da Chrome Web Store destaca pastas e uma biblioteca de prompts; o site descreve busca e exportação em lote.",
+          "evidence": "Informação do fornecedor"
+        },
+        {
+          "label": "Diferenças no tratamento de dados",
+          "value": "O fornecedor afirma que, em geral, as conversas são processadas localmente. A política de privacidade diz que a exportação em PDF e alguns recursos de contexto/continuação enviam o texto selecionado para o servidor; recursos de resumo podem usar a API da OpenAI. Nomes de pastas, prompts e dados associados à sincronização ficam armazenados no servidor com criptografia que, segundo o fornecedor, não é ponta a ponta.",
+          "evidence": "Política de privacidade do fornecedor; sem auditoria independente"
+        }
+      ],
+      "limits": [
+        "Não foi feita auditoria independente do comportamento em execução nem do tráfego de rede.",
+        "O processamento local de um recurso não prova que todos funcionem apenas localmente.",
+        "A listagem e as páginas do fornecedor não demonstram a completude comparativa de conversas longas ou ramificações ocultas."
+      ],
+      "sourceNote": "Leia a política de privacidade para cada recurso: o tratamento documentado difere entre exportação, PDF, resumos e dados sincronizados do espaço de trabalho."
+    },
+    {
+      "slug": "carry",
+      "type": "product",
+      "title": "Carry",
+      "subtitle": "Arquivamento automático em Markdown de conversas em vários serviços de IA",
+      "identity": "Carry: AI Chat Exporter for Claude, ChatGPT, and Gemini, ID da Chrome Web Store mlligjaffhiphbpkjejefoibcclbdfll.",
+      "publisher": "Carry",
+      "storeId": "mlligjaffhiphbpkjejefoibcclbdfll",
+      "sourceIds": [
+        "CARRY-STORE",
+        "CARRY-SITE",
+        "CARRY-FAQ",
+        "CARRY-PRIVACY"
+      ],
+      "overview": "O Carry se apresenta como um arquivador automático, e não como uma ferramenta de exportação manual pontual. A extensão lista ChatGPT, Claude, Gemini e Grok e salva conversas em Markdown numa pasta local. Esse fluxo e a cobertura do arquivo são diferentes de uma ferramenta acionada para exportar somente a conversa ativa.",
+      "fit": [
+        "Vale investigar se você precisa arquivar conversas localmente em Markdown de forma recorrente, em vários serviços de IA.",
+        "Os materiais do fornecedor também mencionam projetos e arquivos; consulte o FAQ vinculado para confirmar o fluxo atualmente compatível."
+      ],
+      "facts": [
+        {
+          "label": "Comportamento do arquivo",
+          "value": "O fornecedor afirma que a extensão salva conversas e projetos em Markdown numa pasta local e verifica atualizações aproximadamente a cada duas horas, enquanto o navegador fica aberto para ChatGPT, Gemini ou Claude.",
+          "evidence": "Informação do fornecedor"
+        },
+        {
+          "label": "Teste e preço",
+          "value": "Na consulta de 2026-12-05, o fornecedor listava teste de 14 dias e licença única por US$ 79. O teste gratuito cobre as 25 conversas mais recentes por aplicativo e novas conversas; o fornecedor diz que a licença libera o histórico completo. Preços e condições podem mudar.",
+          "evidence": "Informação do fornecedor; sujeita a alterações"
+        },
+        {
+          "label": "Privacidade e rede",
+          "value": "O fornecedor afirma que o conteúdo das conversas permanece no dispositivo e não é enviado. A página de privacidade descreve separadamente uma solicitação de arquivo de compatibilidade que recebe IP e dados do navegador, contagens de uso opcionais (ativadas por padrão, mas desativáveis) e metadados da licença enviados à Polar durante a ativação.",
+          "evidence": "Declaração de privacidade do fornecedor; sem auditoria independente"
+        },
+        {
+          "label": "Fluxo de conversão separado",
+          "value": "O arquivo principal da extensão é em Markdown. Separadamente, o Carry documenta ferramentas locais para converter um ZIP de exportação da conta OpenAI em Markdown ou PDF; isso não é o mesmo que a captura automática de conversas pela extensão.",
+          "evidence": "Informação do fornecedor"
+        }
+      ],
+      "limits": [
+        "Não foi feita auditoria independente do comportamento em execução nem do tráfego de rede.",
+        "Não foi feito teste comparativo de completude em conversas longas.",
+        "O arquivamento automático depende do serviço compatível no navegador e de sua interface atual; o fornecedor descreve intervalos de atualização, mas não garante a captura de cada mensagem."
+      ],
+      "sourceNote": "Diferencie o arquivamento local contínuo da exportação pontual e a extensão das ferramentas separadas do fornecedor para converter ZIPs."
+    },
+    {
+      "slug": "chatgpt-exporter-microtoolshq",
+      "type": "product",
+      "title": "ChatGPT Exporter by MicroToolsHQ",
+      "subtitle": "Seleção de mensagens e intervalos, com opções de exportação em lote para ZIP",
+      "identity": "Listagem da MicroToolsHQ, ID da Chrome Web Store obkhbkkjfndlphjfmhddogjbdkobhddm. É uma das várias listagens sem relação entre si chamadas ChatGPT Exporter.",
+      "publisher": "MicroToolsHQ",
+      "storeId": "obkhbkkjfndlphjfmhddogjbdkobhddm",
+      "sourceIds": [
+        "MT-STORE",
+        "MT-HELP"
+      ],
+      "overview": "Esta listagem destaca a seleção de mensagens numa conversa, a exportação de intervalos e a exportação em lote. O ID exato da Chrome Web Store importa porque várias extensões sem relação entre si usam o nome ChatGPT Exporter.",
+      "fit": [
+        "Vale investigar se você precisa selecionar mensagens individuais ou intervalos, usar predefinições “somente perguntas”/“somente respostas” ou exportar vários itens para ZIP.",
+        "A listagem cita PDF, Word, Markdown, TXT, JSON e CSV; também menciona formatos web e de imagem sem enumerar todos."
+      ],
+      "facts": [
+        {
+          "label": "Seleção",
+          "value": "A listagem descreve exportação da conversa inteira ou de mensagens selecionadas, intervalos com Shift+clique, opções somente perguntas/somente respostas/todas/nenhuma/inverter seleção e exportação em lote para ZIP.",
+          "evidence": "Informação do fornecedor"
+        },
+        {
+          "label": "Conteúdo e formatos",
+          "value": "O fornecedor lista PDF, Word, Markdown, TXT, JSON, CSV e formatos adicionais para web e imagens. Afirma oferecer suporte a código, tabelas, matemática, imagens, links, fontes de busca na web e citações do Deep Research; a fidelidade desses recursos não foi testada independentemente aqui.",
+          "evidence": "Informação do fornecedor; saída não testada"
+        },
+        {
+          "label": "Privacidade e planos",
+          "value": "O fornecedor diz que a conversão ocorre no navegador e que as conversas não são enviadas aos servidores da empresa. A listagem da Store declara tratamento de informações de identificação pessoal e autenticação e informa compras no app. Os limites e preços atuais de cada plano não foram verificados.",
+          "evidence": "Declaração do fornecedor e divulgação da Store"
+        },
+        {
+          "label": "Registro da listagem",
+          "value": "Na consulta à Chrome Web Store de 2026-12-05, aparecia a versão 1.2.11, atualizada em 2026-12-01.",
+          "evidence": "Listagem oficial; sujeita a alterações"
+        }
+      ],
+      "limits": [
+        "Não foi informado um limite de tamanho nem um resultado de teste de completude em conversas longas.",
+        "Não houve teste independente do navegador, da rede ou dos arquivos exportados.",
+        "As solicitações exatas de permissão e todos os limites dos planos pagos não foram revisados."
+      ],
+      "sourceNote": "Confirme o editor e o ID da Store, não apenas o nome genérico do produto."
+    },
+    {
+      "slug": "chatgpt-exporter-tailsgate",
+      "type": "product",
+      "title": "ChatGPT Exporter by Tailsgate",
+      "subtitle": "Fluxos de exportação de uma conversa, projeto ou conta",
+      "identity": "ID da Chrome Web Store oklibpdnbjamgojhpplgpjcfcaolgoej; o site de suporte é da Tailsgate. Diferente de outras extensões chamadas ChatGPT Exporter.",
+      "publisher": "aarohan567 / Tailsgate support",
+      "storeId": "oklibpdnbjamgojhpplgpjcfcaolgoej",
+      "sourceIds": [
+        "TG-STORE",
+        "TG-SUPPORT"
+      ],
+      "overview": "A listagem da Tailsgate abrange vários escopos: uma conversa, um projeto ou a conta inteira. Também descreve arquivos e instruções de projetos, backup de toda a conta e continuação de uma conversa num novo chat. São fluxos descritos pelo fornecedor, e não uma exportação de conta testada de forma independente.",
+      "fit": [
+        "Vale investigar se o escopo de projeto ou de conta é mais importante que um arquivo de texto de uma única conversa.",
+        "A listagem cita PDF, Markdown, JSON e ZIP, além de arquivos do projeto e fluxos para continuar conversas."
+      ],
+      "facts": [
+        {
+          "label": "Escopo e saída",
+          "value": "A listagem descreve exportação de uma conversa, de um projeto inteiro ou de toda a conta, em PDF, Markdown, JSON e ZIP. Diz que a exportação de um projeto pode incluir instruções e arquivos.",
+          "evidence": "Informação do fornecedor"
+        },
+        {
+          "label": "Plano gratuito",
+          "value": "A listagem descreve cinco exportações de conversa por dia, uma exportação completa de projeto e uma amostra de Export Everything; o Pro remove os limites indicados. O preço exato do Pro não aparece nas fontes revisadas.",
+          "evidence": "Informação do fornecedor; preço desconhecido"
+        },
+        {
+          "label": "Privacidade",
+          "value": "O fornecedor afirma que backups e índice de busca são criados e armazenados localmente, que se usa a sessão existente do ChatGPT na web e que há uma verificação da licença Pro. A divulgação da Chrome Web Store lista identificação pessoal, autenticação, histórico de navegação e atividade do usuário.",
+          "evidence": "Declaração do fornecedor e divulgação da Store; sem auditoria independente"
+        },
+        {
+          "label": "Continuação",
+          "value": "O fornecedor descreve a continuação de uma conversa num novo chat e a retomada da exportação de toda a conta. Não foi feito teste independente de completude ou recuperação.",
+          "evidence": "Informação do fornecedor; não testada"
+        }
+      ],
+      "limits": [
+        "Não foi fornecido um teste de completude de conversas longas nem da exportação da conta inteira.",
+        "Não houve auditoria independente do comportamento, da rede ou da saída.",
+        "O preço exato da licença e o suporte a navegadores além do Chrome não foram estabelecidos."
+      ],
+      "sourceNote": "O escopo amplo de conta/projeto é um critério de escolha diferente; não infira que o produto restaura conversas excluídas ou mescla contas."
+    },
+    {
+      "slug": "chatgpt-exporter-chatgpt-extensions",
+      "type": "product",
+      "title": "ChatGPT Exporter by ChatGPT Extensions",
+      "subtitle": "Captura da ramificação atual com seleção de mensagens",
+      "identity": "ID da Chrome Web Store ioddojinokkfofhfcmenbodonlbkagii, editor ChatGPT Extensions. A listagem identifica esta versão como experimental.",
+      "publisher": "ChatGPT Extensions",
+      "storeId": "ioddojinokkfofhfcmenbodonlbkagii",
+      "sourceIds": [
+        "EX-STORE"
+      ],
+      "overview": "A extensão descreve exportação de mensagens individuais, da ramificação atual capturada ou somente das respostas. O escopo da ramificação importa: não se deve presumir que a exportação da conversa visível inclua ramificações ocultas, Canvas ou outras conversas.",
+      "fit": [
+        "Vale investigar se você quer criar no navegador um documento PDF, Word, Markdown, HTML, TXT ou JSON da ramificação atual.",
+        "A listagem descreve a seleção de mensagens individuais e o ajuste da prévia do documento."
+      ],
+      "facts": [
+        {
+          "label": "Escopo de captura",
+          "value": "A listagem diz que a captura percorre a ramificação atual da conversa. Ela exclui explicitamente ramificações ocultas e Canvas e recomenda conferir o começo e o fim do arquivo exportado.",
+          "evidence": "Listagem oficial; informação do fornecedor"
+        },
+        {
+          "label": "Formatos e conteúdo",
+          "value": "São listados PDF, Word, Markdown, HTML, TXT e JSON. O fornecedor diz que preserva estruturas comuns, como tabelas, código, listas e equações, quando o formato permite; imagens remotas podem não estar disponíveis.",
+          "evidence": "Listagem oficial; informação do fornecedor"
+        },
+        {
+          "label": "Privacidade e permissões",
+          "value": "A listagem afirma que os documentos são gerados no navegador, sem envio de conversas ou telemetria. Também declara acesso a todos os sites para a versão experimental, embora diga que a captura se restringe aos domínios de chat compatíveis.",
+          "evidence": "Declaração do fornecedor e divulgação da Store; sem auditoria independente"
+        },
+        {
+          "label": "Registro da listagem",
+          "value": "Na consulta de 2026-12-05, aparecia a versão 1.1.2, atualizada em 2026-12-03. Um registro anterior do R5 anotou a versão 1.1.1; as evidências permanecem vinculadas à versão e à data de observação.",
+          "evidence": "Listagem oficial e registro de pesquisa"
+        }
+      ],
+      "limits": [
+        "Não foi informado um tamanho máximo nem um teste de completude.",
+        "A listagem exclui ramificações ocultas e Canvas.",
+        "Não houve instalação, teste de rede, revisão do pedido de permissões ou teste da saída de forma independente."
+      ],
+      "sourceNote": "Não combine esta listagem com outros produtos que usam o nome ChatGPT Exporter."
+    },
+    {
+      "slug": "chatgpt-exporter-chatgpt-exporter-com",
+      "type": "product",
+      "title": "ChatGPT Exporter by ChatGPTExporter.com",
+      "subtitle": "Uma listagem distinta com vários formatos e etapa de servidor para PDF",
+      "identity": "ID da Chrome Web Store ilmdofdhpnhffldihboadndccenlnfll, site ChatGPTExporter.com. É uma identidade separada de outras extensões ChatGPT Exporter.",
+      "publisher": "ChatGPTExporter.com",
+      "storeId": "ilmdofdhpnhffldihboadndccenlnfll",
+      "sourceIds": [
+        "CGX-STORE"
+      ],
+      "overview": "A listagem descreve exportação da conversa atual ou de respostas selecionadas, com opções de intervalos e formatos. A descrição de privacidade diferencia formatos de texto gerados localmente no navegador do processamento de PDF que usa temporariamente um servidor.",
+      "fit": [
+        "Vale investigar se a seleção de respostas ou a exportação para PDF, Markdown, TXT, CSV, JSON ou área de transferência é importante.",
+        "Consulte a listagem atual para conferir quais formatos exigem login e quais são os limites do plano gratuito."
+      ],
+      "facts": [
+        {
+          "label": "Escopo e formatos",
+          "value": "A listagem descreve uma conversa atual, respostas/intervalos selecionados e exportação para PDF, Markdown, TXT, CSV, JSON ou área de transferência. Também afirma oferecer suporte a alguns conteúdos avançados do ChatGPT; a fidelidade não foi testada aqui.",
+          "evidence": "Informação do fornecedor; saída não testada"
+        },
+        {
+          "label": "Diferença no tratamento de dados",
+          "value": "A listagem diz que a maioria dos formatos de texto é gerada no navegador. O processamento de PDF é descrito como temporariamente feito no servidor e depois excluído. Segundo a listagem, o PDF exige login; a maioria dos outros formatos não.",
+          "evidence": "Declaração de privacidade do fornecedor; sem auditoria independente"
+        },
+        {
+          "label": "Plano gratuito e versão",
+          "value": "Na consulta de 2026-12-05, a Chrome Web Store exibia a versão 6.18.0, atualizada em 2026-11-27, e até três exportações PDF gratuitas por dia; os formatos de texto eram descritos como gratuitos.",
+          "evidence": "Listagem oficial; sujeita a alterações"
+        }
+      ],
+      "limits": [
+        "Não foi apresentado um teste de completude em conversas longas.",
+        "A declaração de exclusão no servidor é do fornecedor, não uma auditoria independente.",
+        "O número de avaliações e usuários da Store varia e não mede o desempenho do produto."
+      ],
+      "sourceNote": "O nome parecido não basta para identificar a ferramenta. Confira o ID da Store e o domínio antes de comparar."
+    },
+    {
+      "slug": "exportgpt",
+      "type": "product",
+      "title": "ExportGPT",
+      "subtitle": "Exportação do ChatGPT com seleção personalizada e vários formatos anunciados",
+      "identity": "ExportGPT: Export ChatGPT Conversation, ID da Chrome Web Store jamcijfplmgbngnppdhmbbogjebgfimn. A pesquisa R7 diferencia este produto de listagens ChatGPT Exporter com nomes semelhantes.",
+      "publisher": "ExportGPT / exportgpt.pro",
+      "storeId": "jamcijfplmgbngnppdhmbbogjebgfimn",
+      "sourceIds": [
+        "EG-STORE",
+        "EG-SITE"
+      ],
+      "overview": "A listagem do ExportGPT descreve uma janela de exportação personalizada e vários formatos. As fontes públicas revisadas não estabeleceram a lista completa e atual de formatos, o fluxo de processamento nem todos os limites; por isso, a página explicita o que permanece desconhecido.",
+      "fit": [
+        "Vale investigar se o fluxo de selecionar tudo/inverter/mostrar somente respostas ou a saída como captura de tela é útil.",
+        "A listagem anuncia Markdown, captura de tela, PDF, HTML e Excel entre os formatos."
+      ],
+      "facts": [
+        {
+          "label": "Seleção e conteúdo",
+          "value": "A listagem descreve opções selecionar tudo, inverter a seleção e somente respostas, além de suporte a links compartilhados e conteúdo de imagem. Ela não confirma todas as formas de selecionar mensagens não contíguas.",
+          "evidence": "Listagem oficial; informação do fornecedor"
+        },
+        {
+          "label": "Formatos",
+          "value": "São anunciados Markdown, captura de tela, PDF, HTML, Excel e outros formatos; a fonte consultada não enumera a lista completa e atual.",
+          "evidence": "Listagem oficial; lista incompleta"
+        },
+        {
+          "label": "Registro da versão",
+          "value": "Na consulta de 2026-12-05, a listagem mostrava a versão 2.4, atualizada em 2026-12-02. Ela informa compras no app; os limites gratuitos e o preço pago exatos não foram estabelecidos.",
+          "evidence": "Listagem oficial; sujeita a alterações"
+        },
+        {
+          "label": "Privacidade e desempenho",
+          "value": "Há um link para a política de privacidade. Os materiais revisados não esclareceram onde o processamento acontece, e não foram feitos testes de instalação, rede ou saída.",
+          "evidence": "Não estabelecido nas fontes públicas revisadas"
+        }
+      ],
+      "limits": [
+        "Não foi descrito método de captura nem resultado de completude de conversas longas.",
+        "O preço exato, a lista completa de formatos, as permissões atuais e o local de processamento permanecem desconhecidos nas fontes revisadas.",
+        "Uma lista ampla de formatos não garante fidelidade do conteúdo."
+      ],
+      "sourceNote": "Este é um produto distinto de várias extensões Chrome com a marca ChatGPT Exporter."
+    },
+    {
+      "slug": "chatgpt-exporter-full-history-projects",
+      "type": "product",
+      "title": "ChatGPT Exporter for full history and Projects",
+      "subtitle": "Backup amplo de conversas e Projects, com anexos opcionais",
+      "identity": "ID da Chrome Web Store pfmeamhecfkghkikmedeebkihehfbkbi; oferecido por TonyGayter. É distinto de outros produtos chamados ChatGPT Exporter.",
+      "publisher": "TonyGayter",
+      "storeId": "pfmeamhecfkghkikmedeebkihehfbkbi",
+      "sourceIds": [
+        "FULLHISTORY-STORE"
+      ],
+      "overview": "A listagem descreve o backup de todo o histórico e dos Projects, em vez da exportação seletiva de uma única conversa. Diz que os arquivos são salvos numa pasta no computador do usuário e que o processo pode ser retomado ou complementado. São declarações da listagem, não resultados de desempenho medidos de forma independente.",
+      "fit": [
+        "Vale investigar se você precisa de cobertura ampla de conversas e Projects em Markdown e JSON.",
+        "A listagem também diz que é possível baixar arquivos e imagens anexados às conversas."
+      ],
+      "facts": [
+        {
+          "label": "Escopo e formatos",
+          "value": "A listagem descreve exportação do histórico de conversas e Projects em Markdown legível e JSON, com anexos e imagens opcionais. Diz que contas pessoais e Teams/Business são compatíveis, conforme o acesso do usuário conectado.",
+          "evidence": "Listagem oficial; informação do fornecedor"
+        },
+        {
+          "label": "Retomada e atualização",
+          "value": "A listagem afirma que uma execução posterior pode acrescentar conversas novas e que o processo retoma automaticamente se for interrompido. Recomenda manter a aba aberta, pois históricos grandes demoram. Não foi feita uma execução independente.",
+          "evidence": "Listagem oficial; não testada"
+        },
+        {
+          "label": "Processamento e divulgação da Store",
+          "value": "A listagem diz que os arquivos são gravados numa pasta no computador do usuário e que nada é enviado ao desenvolvedor. A seção de privacidade da Chrome Web Store declara que o desenvolvedor afirma não coletar nem usar dados. As permissões concedidas e o tráfego em execução não foram inspecionados.",
+          "evidence": "Declarações do fornecedor e da Store; sem auditoria independente"
+        },
+        {
+          "label": "Versão e preço",
+          "value": "Na consulta de 2026-12-05, a listagem exibia a versão 1.5.1, atualizada em 2026-07-18. O preço não aparecia na listagem revisada.",
+          "evidence": "Listagem oficial; sujeita a alterações"
+        }
+      ],
+      "limits": [
+        "A listagem não descreve seleção de mensagens individuais nem de intervalos arbitrários; isso não prova que o recurso não exista.",
+        "Não foi realizado teste de completude nem de recuperação de exportação.",
+        "A visibilidade dos Projects depende do acesso do usuário; a listagem diz que os Projects inacessíveis são exibidos separadamente."
+      ],
+      "sourceNote": "É uma opção de arquivamento amplo. Não compare o escopo de conta/Projects como se fosse a mesma tarefa de selecionar uma conversa atual."
+    },
+    {
+      "slug": "ai-chat-exporter-neo-cortex",
+      "type": "product",
+      "title": "AI Chat Exporter by Neo Cortex LLC",
+      "subtitle": "Exportação em lote de várias plataformas, com formatos locais e opção de PDF renderizado no servidor",
+      "identity": "ID da Chrome Web Store dhjbkabkopajddjinfdlooppcajoclag; desenvolvedor Neo Cortex LLC. Esta listagem é distinta da AI Chat Exporter de ai-exporter.github.io.",
+      "publisher": "Neo Cortex LLC",
+      "storeId": "dhjbkabkopajddjinfdlooppcajoclag",
+      "sourceIds": [
+        "AICE-NEO-STORE"
+      ],
+      "overview": "A listagem da Chrome Web Store descreve exportação da conversa atual e em lote de vários serviços de IA. Anuncia PDF formatado, Markdown, JSON e texto simples, além de arquivo em lote e backup opcional na nuvem. A listagem também diz que, para gerar um PDF de alta qualidade, o HTML da conversa é enviado temporariamente a um servidor renderizador; essa distinção importa em fluxos com dados sensíveis.",
+      "fit": [
+        "Vale investigar se você precisa de várias plataformas, exportação em lote, JSON/Markdown ou PDF com uma etapa de renderização descrita explicitamente.",
+        "A listagem promete lidar com conversas longas e código, matemática, tabelas e imagens; esses recursos não foram testados de forma independente."
+      ],
+      "facts": [
+        {
+          "label": "Formatos e plataformas",
+          "value": "A listagem cita ChatGPT, Claude, Gemini, DeepSeek e Grok, além de PDF, Markdown, JSON e texto simples. Também anuncia exportação em lote e backup opcional na nuvem no Pro.",
+          "evidence": "Listagem oficial; informação do fornecedor"
+        },
+        {
+          "label": "Conversas longas e conteúdo avançado",
+          "value": "O fornecedor afirma que conversas muito longas são exportadas por completo e lista código, matemática, tabelas e imagens. Esta pesquisa não realizou teste com fixture de conversa longa nem comparação de arquivos.",
+          "evidence": "Informação do fornecedor; não testada"
+        },
+        {
+          "label": "Diferença de processamento",
+          "value": "A mesma descrição da Store diz que as exportações em Markdown, JSON, TXT e imagem são geradas no dispositivo; já o PDF de alta qualidade envia o HTML da conversa ao renderizador para processamento em memória. O fornecedor afirma que a solicitação não é armazenada. Não foi capturado tráfego de rede.",
+          "evidence": "Declaração de privacidade do fornecedor; sem auditoria independente"
+        },
+        {
+          "label": "Ambiguidade na divulgação de privacidade",
+          "value": "A listagem descreve uma solicitação a um servidor para gerar PDF e também exibe a declaração da Chrome Web Store de que o desenvolvedor não coleta nem usa dados. Essas declarações tratam de camadas diferentes; as evidências revisadas não esclarecem sua relação nem o comportamento real em execução.",
+          "evidence": "Listagem oficial; interpretação não resolvida"
+        },
+        {
+          "label": "Registro da versão",
+          "value": "Na consulta de 2026-12-05, aparecia a versão 1.1.7, atualizada em 2026-11-11. A listagem diz que o plano grátis limita exportações diárias e que o Pro acrescenta exportações ilimitadas e backup na nuvem; o preço não foi exibido.",
+          "evidence": "Listagem oficial; sujeita a alterações"
+        }
+      ],
+      "limits": [
+        "As afirmações de completude e de suporte a conteúdo avançado são do fornecedor, não resultados de benchmark.",
+        "O processamento do PDF e a declaração de privacidade da Store exigem interpretação específica por recurso; não foi feita captura de pacotes.",
+        "O preço exato do Pro e os limites atuais dos planos não foram estabelecidos."
+      ],
+      "sourceNote": "Mantenha separados os produtos com o nome AI Chat Exporter; atribua declarações de privacidade ao recurso e à fonte específicos."
+    },
+    {
+      "slug": "ai-chat-exporter-ai-exporter-github",
+      "type": "product",
+      "title": "AI Chat Exporter by ai-exporter.github.io",
+      "subtitle": "Uma listagem local distinta para ChatGPT, Gemini e Google AI Studio",
+      "identity": "ID da Chrome Web Store pmccmopibnkjfmaddlloincblhcnmndd; desenvolvedor Rajat Jain; site ai-exporter.github.io. Não é a listagem da Neo Cortex LLC.",
+      "publisher": "Rajat Jain / ai-exporter.github.io",
+      "storeId": "pmccmopibnkjfmaddlloincblhcnmndd",
+      "sourceIds": [
+        "AICE-LOCAL-STORE"
+      ],
+      "overview": "A listagem descreve um exportador da conversa atual para ChatGPT, Gemini e Google AI Studio. Anuncia PDF, Markdown, JSON, cópia para a área de transferência e rolagem automática de conversas longas. O fornecedor descreve processamento local; a Chrome Web Store lista atividade do usuário e conteúdo de sites como categorias de dados tratados.",
+      "fit": [
+        "Vale investigar se você quer uma conversa atual de um dos serviços listados em PDF, Markdown ou JSON.",
+        "A listagem descreve explicitamente a rolagem pela área de chat ativa antes da exportação."
+      ],
+      "facts": [
+        {
+          "label": "Escopo e formatos",
+          "value": "A listagem descreve conversas do ChatGPT, Gemini e Google AI Studio, com PDF, Markdown, JSON e cópia como Markdown. Diz que botões de exportação são adicionados aos sites compatíveis.",
+          "evidence": "Listagem oficial; informação do fornecedor"
+        },
+        {
+          "label": "Conversas longas",
+          "value": "O fornecedor diz que a extensão percorre automaticamente a área de chat ativa para capturar mensagens. Não informa tamanho máximo nem teste independente de completude.",
+          "evidence": "Informação do fornecedor; não testada"
+        },
+        {
+          "label": "Processamento local e divulgação da Store",
+          "value": "O fornecedor afirma que o processamento é local, sem processamento na nuvem nem rastreamento de dados. A seção de privacidade da Store lista atividade do usuário e conteúdo de sites. São divulgações diferentes; não houve inspeção de rede.",
+          "evidence": "Declaração do fornecedor e divulgação da Store; sem auditoria independente"
+        },
+        {
+          "label": "Registro da versão",
+          "value": "Na consulta de 2026-12-05, a versão era 2.2.0, atualizada em 2026-09-29. A listagem tinha 20 avaliações naquele momento; avaliações e contagem de usuários mudam e não medem a qualidade da exportação.",
+          "evidence": "Listagem oficial; sujeita a alterações"
+        }
+      ],
+      "limits": [
+        "Não foram feitos testes independentes de exportação ou rede.",
+        "A listagem não comprova seleção arbitrária de mensagens nem exportação de toda a conta.",
+        "A rolagem de conversas longas é um método descrito pelo fornecedor, não um resultado medido de completude."
+      ],
+      "sourceNote": "Vários editores usam o nome AI Chat Exporter; confira o ID exato da Store e o desenvolvedor."
+    },
+    {
+      "slug": "ai-exporter-saveai",
+      "type": "product",
+      "title": "AI Exporter by SaveAI",
+      "subtitle": "Exportador multiplataforma com recorte de mensagens e conexões na nuvem",
+      "identity": "ID da Chrome Web Store kagjkiiecagemklhmhkabbalfpbianbe; site oficial saveai.net. Não confunda com outras extensões que usam AI Exporter como nome genérico.",
+      "publisher": "SaveAI",
+      "storeId": "kagjkiiecagemklhmhkabbalfpbianbe",
+      "sourceIds": [
+        "SAVEAI-STORE",
+        "SAVEAI-SITE"
+      ],
+      "overview": "A listagem do AI Exporter da SaveAI descreve exportação de conversas do ChatGPT, Claude, Gemini e mais de 16 sites de IA. Oferece vários formatos, seleção de balões de mensagem e conexão opcional com Notion. O escopo é mais amplo que uma captura de texto de um único provedor.",
+      "fit": [
+        "Vale investigar se o uso em várias plataformas, a seleção precisa de mensagens ou vários formatos de saída é importante.",
+        "A listagem diz que Markdown, TXT, JSON e imagem longa são gratuitos e que há três exportações PDF grátis por dia; confirme os limites atuais antes de usar."
+      ],
+      "facts": [
+        {
+          "label": "Plataformas e seleção",
+          "value": "A listagem diz que oferece suporte a mais de 16 sites de IA e permite marcar os balões de mensagem que devem ser mantidos. Também descreve a combinação de conversas de modelos diferentes e sincronização direta com Notion mediante autorização.",
+          "evidence": "Listagem oficial; informação do fornecedor"
+        },
+        {
+          "label": "Formatos e limites gratuitos",
+          "value": "A listagem cita PDF, Word, Markdown, JSON, TXT e formatos de imagem. Descreve Markdown, TXT, JSON e imagem longa como gratuitos, e PDF com limite de três exportações grátis por dia; as condições podem mudar.",
+          "evidence": "Listagem oficial; sujeita a alterações"
+        },
+        {
+          "label": "Divulgação de privacidade",
+          "value": "A Chrome Web Store lista informações de identificação pessoal, atividade do usuário e conteúdo de sites como dados tratados pela extensão. O desenvolvedor declara que não vende os dados nem os usa para fins não relacionados. Essas declarações não mostram independentemente quais recursos enviam dados nem onde são processados.",
+          "evidence": "Listagem oficial; sem auditoria independente"
+        },
+        {
+          "label": "Registro da versão",
+          "value": "Na consulta de 2026-12-05, aparecia a versão 4.6.3, atualizada em 2026-11-16. A listagem também descreve formatos e serviços além do escopo principal; confirme o suporte atual antes de depender deles.",
+          "evidence": "Listagem oficial; sujeita a alterações"
+        }
+      ],
+      "limits": [
+        "As afirmações de exportação sem perdas e suporte a conversas longas são do fornecedor, não resultados medidos.",
+        "A listagem não fornece um mapa de tratamento de dados por recurso nem uma auditoria de fluxo em execução.",
+        "A disponibilidade e os limites de conexões na nuvem podem mudar."
+      ],
+      "sourceNote": "Use o ID da Store como chave de identidade: AI Exporter é um nome compartilhado; não transfira suporte ou detalhes de privacidade entre editores."
+    },
+    {
+      "slug": "chatexports-local-converter",
+      "type": "product",
+      "title": "ChatExports local account-export converter",
+      "subtitle": "Converta o ZIP oficial da OpenAI em documentos separados ou num arquivo combinado",
+      "identity": "Serviço e guia controlados pelo fornecedor em chatexports.com; conversor do arquivo oficial da conta, não uma extensão para capturar a conversa ativa.",
+      "publisher": "ChatExports",
+      "sourceIds": [
+        "OAI-EXPORT",
+        "CHATEXPORTS"
+      ],
+      "overview": "O ChatExports descreve um fluxo que começa com um ZIP da conta OpenAI e o converte no navegador em documentos individuais dentro de outro ZIP ou num arquivo combinado. Pode ser útil para pesquisar e converter um arquivo de escala maior, mas depende primeiro de solicitar a exportação nativa da conta.",
+      "fit": [
+        "Vale investigar se você já tem um ZIP de dados da OpenAI e quer converter várias conversas em arquivos mais legíveis.",
+        "O fornecedor afirma que a conversão é feita localmente no navegador; essa afirmação não foi confirmada por uma auditoria independente de rede."
+      ],
+      "facts": [
+        {
+          "label": "Entrada e escopo",
+          "value": "O fornecedor diz que primeiro é preciso solicitar a exportação oficial da OpenAI e, em seguida, converter milhares de conversas numa única operação. A saída pode ser composta por documentos separados num ZIP ou por um arquivo combinado; a escala não foi testada de forma independente.",
+          "evidence": "Informação do fornecedor; escala não testada"
+        },
+        {
+          "label": "Seleção e formatos",
+          "value": "A análise do guia feita no R2 registrou busca, ordenação, filtros por data e número de mensagens, seleção múltipla e individual e saída em Markdown, DOCX, PDF ou CSV, conforme descrito pelo fornecedor. Consulte a página atual para conferir formatos e limites dos planos.",
+          "evidence": "Revisão direta da fonte no R2 (2026-12-04); informação do fornecedor"
+        },
+        {
+          "label": "Declaração de processamento",
+          "value": "A página diz que a conversão ocorre localmente no navegador. Não houve inspeção de uploads ou tráfego de rede nesta revisão.",
+          "evidence": "Informação do fornecedor; sem auditoria independente"
+        },
+        {
+          "label": "Dependência e preço",
+          "value": "Este método exige obter primeiro o ZIP oficial da OpenAI. O R2 registrou planos pagos de pagamento único; os preços atuais não foram verificados para este guia.",
+          "evidence": "Revisão da fonte no R2; preço atual desconhecido"
+        }
+      ],
+      "limits": [
+        "Não é uma captura imediata de uma conversa: depende do fluxo de exportação da conta, dos critérios de elegibilidade e do prazo de entrega.",
+        "As afirmações do fornecedor sobre escala, processamento local e saída não foram testadas independentemente.",
+        "A lista atual de formatos, os preços e o tamanho máximo do arquivo precisam ser verificados novamente antes da compra ou do uso."
+      ],
+      "sourceNote": "Separe a solicitação do arquivo da OpenAI da etapa de conversão. Cada uma tem escopo, prazo, privacidade e critérios próprios."
+    },
+    {
+      "slug": "chatgpt-exporter-pionxzh",
+      "type": "product",
+      "title": "ChatGPT Exporter by pionxzh",
+      "subtitle": "Userscript de código aberto para exportar uma ou várias conversas",
+      "identity": "Repositório público github.com/pionxzh/chatgpt-exporter; o README descreve um userscript do GreasyFork que exige Tampermonkey. Não é uma extensão da Chrome Web Store.",
+      "publisher": "pionxzh",
+      "storeId": null,
+      "sourceIds": [
+        "PIONXZH-GITHUB"
+      ],
+      "overview": "O repositório descreve um userscript do ChatGPT para exportar e compartilhar histórico de conversas. O README lista vários formatos e um fluxo Export All para várias conversas. A configuração depende do Tampermonkey e das permissões de userscript do navegador, diferindo da instalação de uma extensão da Store.",
+      "fit": [
+        "Vale investigar se você prefere userscripts e quer copiar texto ou salvar capturas de tela, Markdown, HTML ou JSON.",
+        "O README diz que o formato JSON oferece compatibilidade com o formato oficial da OpenAI e várias interfaces de chat; também descreve exportação em lote de conversas."
+      ],
+      "facts": [
+        {
+          "label": "Instalação",
+          "value": "O README orienta instalar o Tampermonkey e ativar a opção Allow User Scripts nas configurações do navegador. Ele contém links para o script do GreasyFork e o repositório GitHub.",
+          "evidence": "README do repositório; informação do mantenedor"
+        },
+        {
+          "label": "Formatos e escopo",
+          "value": "O README lista copiar como texto, captura PNG, Markdown, HTML e JSON. Descreve Export All para várias conversas, mas não confirma seleção de intervalos de mensagens nem teste de completude.",
+          "evidence": "README do repositório; saída não testada"
+        },
+        {
+          "label": "Licença",
+          "value": "O repositório público identifica a licença MIT. Revise o código, as instruções de instalação e as dependências atuais antes de instalar um script executado numa página autenticada do ChatGPT.",
+          "evidence": "Metadados do repositório"
+        },
+        {
+          "label": "Versão e tratamento",
+          "value": "A página do repositório revisada não estabeleceu uma versão de lançamento nem uma declaração de privacidade/rede detalhada por recurso. Não foi feita auditoria de código ou rede para este guia.",
+          "evidence": "Não estabelecido nas evidências revisadas"
+        }
+      ],
+      "limits": [
+        "Não foram estabelecidos versão testada atual, navegadores compatíveis nem resultado de completude em conversas longas.",
+        "A existência do repositório e da licença não comprova segurança nem correção da saída.",
+        "Userscripts e extensões da Chrome Web Store usam modelos diferentes de instalação e permissões."
+      ],
+      "sourceNote": "Inspecione o userscript exato e seu código atual antes de executá-lo numa sessão autenticada do navegador."
+    },
+    {
+      "slug": "openai-account-data-export",
+      "type": "method",
+      "title": "OpenAI account data export",
+      "subtitle": "Arquivo oficial da conta, com conversas e outros dados",
+      "identity": "Fluxo nativo da conta do ChatGPT documentado pela OpenAI; não é uma extensão de navegador.",
+      "publisher": "OpenAI",
+      "sourceIds": [
+        "OAI-EXPORT",
+        "OAI-TRANSFER"
+      ],
+      "overview": "A exportação da conta OpenAI é a rota oficial mais direta para obter um arquivo mais amplo dos dados da conta. O escopo é a conta, o processo é assíncrono e ele não equivale a exportar uma conversa ativa ou selecionar mensagens individuais.",
+      "fit": [
+        "Use o procedimento oficial de ajuda quando precisar de uma cópia em nível de conta dos dados elegíveis do ChatGPT.",
+        "Use um método de conversa individual quando precisar de um único chat rapidamente ou quiser selecionar apenas parte dele; a exportação da conta não é descrita como seletor de conversa."
+      ],
+      "facts": [
+        {
+          "label": "Solicitação e elegibilidade",
+          "value": "A OpenAI documenta uma solicitação nas configurações do ChatGPT ou no Portal de Privacidade. A elegibilidade depende do tipo de conta/espaço de trabalho e das configurações. A página de ajuda lista Free, Go, Plus, Pro e contas Edu elegíveis; exclui o uso sem login e os espaços Business, Enterprise e Healthcare, com condições para Edu.",
+          "evidence": "Documentação oficial da OpenAI; confirme a elegibilidade atual"
+        },
+        {
+          "label": "Entrega e conteúdo",
+          "value": "A exportação pode levar até sete dias para chegar. Se solicitada pelas configurações do ChatGPT, o link expira 24 horas após o recebimento; para pedidos pelo Portal de Privacidade, siga o prazo indicado na notificação. O ZIP baixado contém o histórico de conversas e outros dados relevantes da conta. O guia atual da OpenAI informa que ele inclui o visualizador `index.html`, que permite pesquisar conversas, visualizar arquivos e ler explicações sobre os dados. O visualizador processa os arquivos localmente no navegador, sem enviá-los, e os arquivos originais permanecem inalterados. O arquivo também contém conversas em JSON; outros dados podem estar em CSV ou outros formatos. Exportações anteriores podem conter `chat.html` no lugar.",
+          "evidence": "Documentação oficial da OpenAI; sujeita a alterações"
+        },
+        {
+          "label": "Limites de transferência e recuperação",
+          "value": "A OpenAI documenta o envio do conversations.json como material de referência numa nova conta pessoal. Isso não mescla contas por completo, não restaura chats separados na barra lateral nem transfere assinaturas e configurações. A exportação não é descrita como forma de recuperar conversas excluídas.",
+          "evidence": "Documentação oficial da OpenAI"
+        },
+        {
+          "label": "Escopo de privacidade",
+          "value": "O titular da conta baixa o arquivo. Como ele pode conter mais dados do que uma conversa, armazene e compartilhe o ZIP com cuidado. Nenhuma exportação foi solicitada durante esta pesquisa.",
+          "evidence": "Limite do fluxo descrito; nenhuma ação na conta foi realizada"
+        }
+      ],
+      "limits": [
+        "Não exporta apenas uma conversa ou mensagens selecionadas.",
+        "A entrega não é imediata e o link de download tem prazo limitado.",
+        "A elegibilidade varia conforme a conta e a configuração do espaço de trabalho.",
+        "Não restaura conversas excluídas nem mescla contas."
+      ],
+      "sourceNote": "Se a dúvida é sobre uma conversa específica, compare este método com as opções de exportação individual e impressão na comparação."
+    },
+    {
+      "slug": "open-source-bulk-exporter",
+      "type": "method",
+      "title": "Open-source ChatGPT bulk export approach",
+      "subtitle": "Opção baseada num repositório que usa a sessão conectada do ChatGPT na web",
+      "identity": "ChatGPT Bulk Exporter, de Vitalii Rizo, repositório GitHub vrizo/chatgpt-bulk-exporter; não é uma listagem da Chrome Web Store.",
+      "publisher": "Vitalii Rizo",
+      "sourceIds": [
+        "GITHUB-BULK"
+      ],
+      "overview": "O README do repositório descreve um exportador em lote que funciona com uma sessão conectada do ChatGPT e endpoints da web. É uma opção técnica para quem quer inspecionar o código e executar um fluxo de código aberto; os riscos de manutenção e de mudanças nos endpoints diferem de uma exportação nativa compatível.",
+      "fit": [
+        "Vale investigar se você se sente à vontade para revisar e executar um repositório mantido pela comunidade e precisa filtrar projetos/conversas ou exportar vários arquivos.",
+        "O README descreve saída em Markdown, JSON e HTML, com anexos num ZIP."
+      ],
+      "facts": [
+        {
+          "label": "Fluxo do repositório",
+          "value": "O README descreve exportar todos os chats ou um projeto, filtrar por data, selecionar várias conversas e pausar, retomar ou repetir a operação. Também descreve Markdown, JSON, HTML e anexos num ZIP.",
+          "evidence": "README do repositório; informação do mantenedor"
+        },
+        {
+          "label": "Modelo de processamento",
+          "value": "O README diz que o script usa a sessão conectada do ChatGPT na web e não envia dados das conversas a um servidor do projeto. É uma declaração do repositório, não uma auditoria independente do código ou da rede.",
+          "evidence": "Declaração do repositório; sem auditoria independente"
+        },
+        {
+          "label": "Limites de manutenção",
+          "value": "O repositório observa que depende dos endpoints web do ChatGPT e do comportamento do navegador, que podem mudar. Também descreve consumo de memória em exportações grandes e possíveis falhas em anexos.",
+          "evidence": "README do repositório; informação do mantenedor"
+        },
+        {
+          "label": "Licença e atividade",
+          "value": "O README identifica a versão 1.0.0 e a licença MIT. Consulte o repositório para verificar lançamentos, atividade e instruções atuais antes de executá-lo.",
+          "evidence": "README do repositório; informação sujeita a alterações"
+        }
+      ],
+      "limits": [
+        "Não foi feita execução, auditoria de código nem auditoria de segurança para este guia.",
+        "A disponibilidade do código-fonte não comprova por si só segurança ou correção.",
+        "Mudanças nos endpoints podem interromper o fluxo; há limitações documentadas para exportações grandes e anexos."
+      ],
+      "sourceNote": "Antes de executar qualquer script numa conta autenticada, revise o código, as permissões, as dependências e a atividade atual do projeto."
+    }
+  ],
+  "directory": [
+    {
+      "name": "Save ChatGPT",
+      "identity": "ID da Chrome Web Store egmmhlahomiohkoblfejlaifdngflgjl; site savechatgpt.com.",
+      "summary": "A listagem cita exportação em TXT, PDF, Markdown e para a área de transferência. Seleção atual de mensagens, completude de conversas longas e verificação independente de privacidade não foram estabelecidas.",
+      "sourceIds": [
+        "SAVE-STORE",
+        "SAVE-SITE"
+      ],
+      "href": null
+    },
+    {
+      "name": "ChatGPT Exporter by ilkerstudiodev",
+      "identity": "Listagem distinta do editor ilkerstudiodev; ID da Chrome Web Store eokodifigngnlmaljomegebfcaaceini.",
+      "summary": "Listagem separada: exportação completa ou de mensagens selecionadas e limite gratuito informado de uma exportação concluída a cada 30 dias. A lista atual de formatos não foi detalhada por completo na listagem revisada.",
+      "sourceIds": [],
+      "externalUrl": "https://chromewebstore.google.com/detail/chatgpt-exporter/eokodifigngnlmaljomegebfcaaceini",
+      "href": null
+    },
+    {
+      "name": "ChatGPT to PDF",
+      "identity": "ID exato da listagem candidata em R7: poboebmiaakclneagfgfmbakpgcgdfii.",
+      "summary": "Este ID exato da Store apareceu nos registros de visibilidade do R7. Não há perfil adicional aqui; os recursos e detalhes atuais de privacidade não foram verificados novamente.",
+      "sourceIds": [],
+      "externalUrl": "https://chromewebstore.google.com/detail/chatgpt-to-pdf-export-cha/poboebmiaakclneagfgfmbakpgcgdfii",
+      "href": null
+    },
+    {
+      "name": "ChatGPT Exporter listing with unresolved identity",
+      "identity": "URL observada da Chrome Web Store com o ID bpmjglijpclggnppdhmbbogjebgfimn; editor não identificado.",
+      "summary": "Um URL observado da Chrome Web Store contém o ID bpmjglijpclggnppdhmbbogjebgfimn, mas o editor e a identidade atual da listagem não foram resolvidos nesta revisão.",
+      "sourceIds": [],
+      "externalUrl": "https://chromewebstore.google.com/detail/chatgpt-exporter-save-dow/bpmjglijpclggnppdhmbbogjebgfimn",
+      "href": null
+    },
+    {
+      "name": "ChatExport AI and ChatSave",
+      "identity": "Sites dos fornecedores chatexportai.com e chatsave.app, mencionados nas notas de fontes de busca por IA do R7.",
+      "summary": "Os sites chatexportai.com e chatsave.app apareceram nas notas de fontes de busca de IA do R7. Identidades exatas na Store e fluxos atuais não foram estabelecidos; não inferimos recursos a partir dos nomes.",
+      "sourceIds": [],
+      "externalUrl": "https://chatexportai.com/chatgpt-chrome-extension",
+      "href": null
+    },
+    {
+      "name": "GitHub ChatGPT Conversation Archiver",
+      "identity": "Repositório https://github.com/Momoko1556/chatgpt-conversation-archiver.",
+      "summary": "Um repositório foi citado como alternativa na amostra pequena do R7. Atividade atual, lançamentos, licença e segurança não foram inspecionados nesta implementação do E3.",
+      "sourceIds": [],
+      "externalUrl": "https://github.com/Momoko1556/chatgpt-conversation-archiver",
+      "href": null
+    },
+    {
+      "name": "ChatGPT Pro Tools",
+      "identity": "Página de recursos do fornecedor gptprotools.com/features/export; ID exato da Store não foi resolvido no R7.",
+      "summary": "Uma página do produto apareceu na pesquisa de descoberta. Ela não constitui um perfil atual de produto testado de forma independente.",
+      "sourceIds": [],
+      "externalUrl": "https://gptprotools.com/features/export",
+      "href": null
+    },
+    {
+      "name": "GPTAha",
+      "identity": "Site do produto GPTAha, gptaha.com; a identidade exata da extensão ou da listagem não foi capturada no R7.",
+      "summary": "O GPTAha apareceu num resultado orgânico com posicionamento de vários formatos. O escopo atual e os detalhes de privacidade não foram verificados novamente; fica como candidato de descoberta, não como perfil de recursos.",
+      "sourceIds": [],
+      "externalUrl": "https://www.gptaha.com/",
+      "href": null
+    },
+    {
+      "name": "Notion Web Clipper, Obsidian Web Clipper, and Readwise Reader",
+      "identity": "Ferramentas gerais para salvar páginas e gerenciar conhecimento, citadas na amostra exploratória de visibilidade R3.",
+      "summary": "Essas ferramentas de captura geral e gestão de conhecimento foram mencionadas na amostra exploratória de visibilidade do R3 como opções adjacentes. Não foram verificadas como ferramentas dedicadas à exportação completa do ChatGPT; consulte a documentação de cada serviço para confirmar o escopo.",
+      "sourceIds": [],
+      "href": null
+    },
+    {
+      "name": "Other names in R3 exploratory answers",
+      "identity": "Nomes observados nas respostas exploratórias R3: ChatCache, ChatExport, ChatGPT Power Exporter, ChatGPT to Markdown/Obsidian/Notion, ChatGPT to Notion, ChatShell, Kortex, NexoPad, Save GPT, Speed Booster Toolkit, Superpower ChatGPT, script de console, notas Markdown, salvar como texto, copiar por link compartilhado e Ollama.",
+      "summary": "Os nomes apareceram numa pequena amostra exploratória de respostas do R3. Algumas identidades não foram resolvidas ou colidem com nomes semelhantes; não inferimos recursos. As menções não indicam popularidade ou participação de mercado.",
+      "sourceIds": [],
+      "href": null
+    }
+  ]
+}

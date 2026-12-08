@@ -1,0 +1,161 @@
+---
+import CategoryReferenceLayout from "../../../../../components/CategoryReferenceLayout.astro";
+import reference from "../../../../../data/session-saver-category-reference.ja.json";
+
+const canonical = "/ja/tools/chatgpt-export-reference/compare/";
+const pageTitle = "対象範囲、選択方法、プライバシーでChatGPTエクスポートを比較";
+const pageDescription = "出典と確認できていない点を明示し、アカウントエクスポート、単一チャット、選択メッセージ、自動アーカイブ、オープンソースの方法を比較します。";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: pageTitle,
+  description: pageDescription,
+  inLanguage: "ja",
+  url: "https://getmanov.com" + canonical,
+};
+const routeFor = (profile) => "/ja/tools/chatgpt-export-reference/" + (profile.type === "product" ? "products/" : "methods/") + profile.slug + "/";
+const sessionSaver = {
+  name: "ChatGPT Session Saver",
+  href: "/ja/tools/session-saver/",
+  scope: "現在開いているChatGPT会話1つ。アカウント全体のアーカイブではありません。",
+  selection: "Entire Chat、Last 10, 20 or 30 pairs、Current Position Up or Down。これらの操作名は拡張機能の英語UIラベルです。",
+  formats: "構造化されたQ&A形式のローカルTXTファイル。",
+  privacy: "ベンダーによると会話テキストはローカルで処理され、任意の利用状況・性能分析は初期状態でオフです。",
+  caveat: "長い出力は冒頭・中間・末尾を確認してください。歴史的なv2.66のQA実行では20組が返り、比較元では途中の4組が欠けていました。v2.67のフィクスチャ試験は合成テストで、現行の実環境での完全性を証明しません。",
+};
+const scenarios = [
+  { task: "対象となるアカウントデータをすべて取得する", start: "OpenAIアカウントデータのエクスポート", href: "/ja/tools/chatgpt-export-reference/methods/openai-account-data-export/", caveat: "最大7日かかる場合があり、リンクは24時間で期限切れになります。削除済み会話の復元や会話1つの選択方法とは説明されていません。" },
+  { task: "現在開いている会話1つを読みやすいローカルテキストで保存する", start: "Session Saverを含む単一チャット方式を比較する", href: "/ja/notes/export-single-chatgpt-conversation/", caveat: "各ツールが読み込まれた古いメッセージ、選択範囲、出力確認をどう扱うか調べてください。信頼性の順位を支える現行の比較完全性テストはありません。" },
+  { task: "選んだメッセージまたは範囲だけを残す", start: "MicroToolsHQなど、選択機能を明記した掲載を調べる", href: "/ja/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/", caveat: "選択操作はベンダーが説明する機能です。正確な製品を確認し、生成ファイルを点検してください。" },
+  { task: "複数のAIサービスを自動でアーカイブする", start: "CarryまたはAI Toolbox", href: "/ja/tools/chatgpt-export-reference/products/carry/", caveat: "更新頻度、プラットフォーム対応、価格、ローカル処理とサーバー処理、後からアーカイブを取り出す方法を比較してください。" },
+  { task: "Projectの指示、ファイル、または広い範囲のChatGPTデータをバックアップする", start: "Tailsgateの掲載情報またはOpenAIアカウントエクスポート", href: "/ja/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/", caveat: "Project/アカウントのエクスポートに関する主張は完全性を独立テストしていません。OpenAIの対象条件はアカウントにより異なります。" },
+  { task: "会話を他の人と共有する", start: "OpenAIの会話共有リンク", href: "/ja/notes/chatgpt-shared-links-vs-local-export/", caveat: "共有リンクは閲覧手段であり、プライベートなローカルバックアップではありません。共有前にアクセス範囲と内容を確認してください。" },
+  { task: "スクリプトを実行し、実装を確認する", start: "オープンソースの一括エクスポートリポジトリ", href: "/ja/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/", caveat: "コードと現在の保守状況を確認してください。認証済みWebエンドポイントは変更される可能性があり、大規模なエクスポートや添付ファイルは失敗することがあります。" },
+  { task: "PDFを作成する", start: "ブラウザー印刷とPDFを明記するツールを比較する", href: "/ja/notes/save-chatgpt-conversation-as-pdf/", caveat: "PDF出力があることだけでは、画像、表、引用、長いスレッドの再現性は分かりません。一部のツールはPDF処理でサーバーを使うと説明しています。" },
+];
+const entities = [sessionSaver, ...reference.profiles.map((profile) => ({
+  name: profile.title,
+  href: routeFor(profile),
+  scope: profile.overview,
+  selection: profile.fit.join(" "),
+  formats: profile.facts.filter((fact) => /形式|出力|フォーマット|変換/.test(fact.label)).map((fact) => fact.label + ": " + fact.value).join("\n\n") || "確認した資料では形式の詳細を確定できませんでした。製品リファレンスの事実と制限を確認してください。",
+  privacy: profile.facts.filter((fact) => /プライバシー|処理|ネットワーク|権限|データ|開示/.test(fact.label)).map((fact) => fact.evidence + " — " + fact.value).join("\n\n") || "確認した公開資料では処理方法を確定できませんでした。",
+  caveat: [...profile.limits, profile.sourceNote].join(" "),
+  facts: profile.facts,
+}))];
+const formatRows = entities.map((item) => ({ name: item.name, href: item.href, formats: item.formats, evidence: item.facts?.map((fact) => fact.evidence).filter((value, index, all) => all.indexOf(value) === index).join(" · ") || "ベンダー資料と製品ページ。比較出力テストではありません。" }));
+const longChatRows = entities.map((item) => {
+  const relevant = item.facts?.filter((fact) => /長い|長文|完全|スクロール|会話全体|バックグラウンド|最大/.test(fact.label + fact.value)).map((fact) => fact.evidence + " — " + fact.value) || [];
+  const limits = item.facts ? item.caveat : item.caveat;
+  return { name: item.name, href: item.href, behavior: relevant.join("\n\n") || "確認した公開資料では長い会話の収集方法や完全性の結果を確認できませんでした。これは非対応だと確認した意味ではありません。", evidence: limits };
+});
+const privacyRows = entities.map((item) => ({ name: item.name, href: item.href, statement: item.privacy, limits: item.caveat }));
+---
+
+<CategoryReferenceLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonical}
+  breadcrumbs={{ ariaLabel: "パンくずリスト", tools: "ツール", toolsHref: "/tools/", category: "ChatGPTエクスポートの参考資料", categoryHref: "/ja/tools/chatgpt-export-reference/" }}
+  structuredData={structuredData}
+>
+  <div class="reference-content">
+    <header>
+      <p class="ref-eyebrow">用途別の比較 · 2026年12月5日確認</p>
+      <h1>対象範囲、選択方法、形式、データの扱いで比べる</h1>
+      <p class="ref-lede">すべての作業に適したエクスポート方法が一つあるわけではありません。確認した情報源が各方法について説明する用途と、実環境での性能が未確認の部分を分けて示します。</p>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/ja/tools/chatgpt-export-reference/">知識センターへ戻る</a>
+        <a class="ref-pill" href="#scenario-map">用途から選ぶ</a>
+        <a class="ref-pill" href="#capability-table">対象範囲の比較表</a>
+        <a class="ref-pill" href="#formats">形式の一覧</a>
+        <a class="ref-pill" href="#long-chat">長い会話への対応状況</a>
+        <a class="ref-pill" href="#privacy">プライバシーの比較</a>
+      </div>
+    </header>
+
+    <aside class="ref-callout">
+      <h2>証拠の限界</h2>
+      <p>{reference.disclosure}</p>
+      <p>{reference.evidenceBoundary}</p>
+      <p class="ref-meta">表は公式ドキュメント、ベンダーの主張、リポジトリの記載をまとめています。テスト済みの出力完全性や安全性を順位付けするものではありません。</p>
+    </aside>
+
+    <section class="ref-section" id="scenario-map">
+      <p class="ref-eyebrow">タスクから考える</p>
+      <h2>目的に合わせた出発点</h2>
+      <div class="ref-table-wrap"><table>
+        <thead><tr><th>目的</th><th>文書化された範囲に基づく出発点</th><th>確認すること</th></tr></thead>
+        <tbody>{scenarios.map((scenario) => <tr><td>{scenario.task}</td><td><a href={scenario.href}>{scenario.start}</a></td><td>{scenario.caveat}</td></tr>)}</tbody>
+      </table></div>
+    </section>
+
+    <section class="ref-section" id="capability-table">
+      <p class="ref-eyebrow">対象範囲のリファレンス</p>
+      <h2>各方法を情報源がどのように説明しているか</h2>
+      <div class="ref-table-wrap"><table>
+        <thead><tr><th>製品または方法</th><th>対象範囲</th><th>用途・選択</th><th>確認事項と証拠上の制限</th></tr></thead>
+        <tbody>{entities.map((item) => <tr><td><a href={item.href}>{item.name}</a></td><td>{item.scope}</td><td>{item.selection}</td><td>{item.caveat}</td></tr>)}</tbody>
+      </table></div>
+      <p class="ref-meta">「ベンダーの説明」は機能主張の出所を示すもので、独立検証を意味しません。「記載なし」や「不明」は「非対応」や「安全ではない」と読み替えないでください。</p>
+    </section>
+
+    <section class="ref-section" id="formats">
+      <p class="ref-eyebrow">形式の比較</p>
+      <h2>掲載されている出力形式と画像などの内容に関する主張</h2>
+      <div class="ref-table-wrap"><table>
+        <thead><tr><th>製品または方法</th><th>形式・出典に記載された内容</th><th>証拠の種類</th></tr></thead>
+        <tbody>{formatRows.map((row) => <tr><td><a href={row.href}>{row.name}</a></td><td>{row.formats}</td><td>{row.evidence}</td></tr>)}</tbody>
+      </table></div>
+      <p class="ref-meta">形式が掲載されていることは、内容が忠実に再現される証拠ではありません。画像、ファイル参照、数式、コード、表、引用、メッセージ順、途中の欠落を出力で確認してください。</p>
+    </section>
+
+    <section class="ref-section" id="long-chat">
+      <p class="ref-eyebrow">長い会話の比較</p>
+      <h2>長い会話について公開情報から分かること</h2>
+      <div class="ref-table-wrap"><table>
+        <thead><tr><th>製品または方法</th><th>文書に記載された動作</th><th>証拠の限界・制限</th></tr></thead>
+        <tbody>{longChatRows.map((row) => <tr><td><a href={row.href}>{row.name}</a></td><td>{row.behavior}</td><td>{row.evidence}</td></tr>)}</tbody>
+      </table></div>
+      <p class="ref-meta">スクロールや完全性に関するベンダーの説明は、既知の冒頭・中間・末尾の目印を使ったテストとは異なります。R6のSession Saverフィクスチャ結果は合成テストであり、現行の製品動作を競合と比較して検証したものではありません。</p>
+    </section>
+
+    <section class="ref-section" id="privacy">
+      <p class="ref-eyebrow">プライバシーと権限の比較</p>
+      <h2>ベンダーの説明とストア開示を分けて読む</h2>
+      <div class="ref-table-wrap"><table>
+        <thead><tr><th>製品または方法</th><th>プライバシーや処理についての出典記載</th><th>未確認の内容・制限</th></tr></thead>
+        <tbody>{privacyRows.map((row) => <tr><td><a href={row.href}>{row.name}</a></td><td>{row.statement}</td><td>{row.limits}</td></tr>)}</tbody>
+      </table></div>
+      <p class="ref-meta">ストアのデータ区分はパケット記録ではなく、ベンダーのローカル処理の説明も独立監査ではありません。利用予定の形式と機能を個別に確認してください。</p>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">プライバシーに配慮した使い方</p>
+      <h2>大まかなプライバシー表現だけでなく、個別の処理を確認する</h2>
+      <div class="ref-grid">
+        <article class="ref-card"><h3>ローカルでの生成</h3><p>ベンダーがエクスポートをブラウザー内で生成すると説明していても、PDF変換、要約、同期、ライセンス有効化、互換性確認が別の通信経路を使うか確認してください。</p></article>
+        <article class="ref-card"><h3>ストアの開示</h3><p>Chromeウェブストアのデータ開示は、拡張機能が扱う可能性のあるデータ区分を示します。パケットキャプチャ、ソースコード監査、すべての機能でコンテンツが送信される証明ではありません。</p></article>
+        <article class="ref-card"><h3>アカウントアーカイブ</h3><p>公式ZIPには必要な会話以外のデータも含まれる場合があります。アーカイブを非公開に保ち、どのアカウントから取得したか把握してください。自動的な復元ポイントとは考えないでください。</p></article>
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">確認用の情報源</p>
+      <h2>現在の制限を一次情報で確認する</h2>
+      <ul class="ref-source-list">{reference.sources.map((source) => <li><a href={source.url} rel="noreferrer">{source.title}</a><span class="ref-meta"> · {source.kind} · 確認日 {source.checkedAt}</span></li>)}</ul>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">既存の実用記事</p>
+      <h2>具体的な手順はワークフローガイドで確認する</h2>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/ja/notes/chatgpt-data-export-vs-single-chat-export/">アカウント全体と会話1つ</a>
+        <a class="ref-pill" href="/ja/notes/chatgpt-export-formats-txt-markdown-pdf-json/">形式の選び方</a>
+        <a class="ref-pill" href="/ja/notes/chatgpt-shared-links-vs-local-export/">共有リンクとローカルコピー</a>
+        <a class="ref-pill" href="/ja/notes/is-chatgpt-export-extension-safe/">拡張機能のプライバシー</a>
+        <a class="ref-pill" href="/ja/notes/export-long-chatgpt-chats/">長い会話のエクスポート</a>
+      </div>
+    </section>
+  </div>
+</CategoryReferenceLayout>

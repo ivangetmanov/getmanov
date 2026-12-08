@@ -1,0 +1,247 @@
+---
+import CategoryReferenceLayout from "../../../../../components/CategoryReferenceLayout.astro";
+import reference from "../../../../../data/session-saver-category-reference.zh-hans.json";
+
+const rows = [
+  { name: "OpenAI account data export", href: "/zh-hans/tools/chatgpt-export-reference/methods/openai-account-data-export/", scope: "符合条件的账户归档", selection: "账户级申请；无单条对话选择器", formats: "ZIP，含对话 JSON 和 HTML 查看器", privacy: "由用户下载账户归档；请谨慎处理", evidence: "OpenAI 官方文档" },
+  { name: "ChatGPT Session Saver", href: "/zh-hans/tools/session-saver/", scope: "当前打开的 ChatGPT 对话", selection: "整段聊天、最近问答对数量，或按位置选择范围", formats: "结构化问答 TXT", privacy: "供应商称在本地处理；请阅读隐私政策和商店披露", evidence: "供应商商店页面和产品页面；R5 受控场景适配研究，不是运行时对比测试" },
+  { name: "ChatGPT Exporter · ChatGPT Extensions", href: "/zh-hans/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-extensions/", scope: "当前捕获的分支", selection: "单条消息、当前分支或仅回答", formats: "PDF、Word、Markdown、HTML、TXT、JSON", privacy: "供应商称由浏览器生成；商店页面披露广泛的网站访问权限", evidence: "官方商店页面；未测试输出" },
+  { name: "ChatGPT Exporter · MicroToolsHQ", href: "/zh-hans/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/", scope: "单条对话和批量导出", selection: "消息、Shift 单击范围、问题/回答预设", formats: "PDF、Word、Markdown、TXT、JSON、CSV，以及其他格式", privacy: "供应商称在浏览器中转换；未经审计", evidence: "官方商店页面和帮助文档；未测试输出" },
+  { name: "ChatGPT Exporter · Tailsgate", href: "/zh-hans/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/", scope: "聊天、项目或账户", selection: "范围较广；未列出选定消息范围", formats: "PDF、Markdown、JSON、ZIP", privacy: "供应商称本地备份和索引；商店披露数据类别", evidence: "官方商店页面和供应商支持资料；未测试" },
+  { name: "ChatGPT Exporter · full history/Projects", href: "/zh-hans/tools/chatgpt-export-reference/products/chatgpt-exporter-full-history-projects/", scope: "聊天历史和 Projects，含 Teams/Business 支持声明", selection: "完整归档；未说明任意消息选择", formats: "Markdown 和 JSON；可选附件", privacy: "供应商称文件留在设备上；Chrome Web Store 称开发者声明不会收集或使用数据", evidence: "官方商店页面；未进行实时导出或权限审查" },
+  { name: "Carry", href: "/zh-hans/tools/chatgpt-export-reference/products/carry/", scope: "跨 AI 服务定期归档", selection: "自动归档；文档未说明消息选择器", formats: "Markdown 归档；另有本地 ZIP 转换工具", privacy: "供应商称聊天留在设备上；政策记录有限的元数据/网络流程", evidence: "官方商店页面、供应商文档和隐私政策；未经审计" },
+  { name: "AI Toolbox", href: "/zh-hans/tools/chatgpt-export-reference/products/ai-toolbox/", scope: "多个 AI 服务的聊天；整理和批量导出", selection: "介绍了批量导出；具体选择方式因工作流而异", formats: "TXT；付费套餐含 Markdown、JSON、PDF、ZIP 选项", privacy: "因功能而异：部分功能会将选定文本发送到供应商服务器", evidence: "官方商店页面、网站和隐私政策；未经审计" },
+  { name: "AI Chat Exporter · Neo Cortex", href: "/zh-hans/tools/chatgpt-export-reference/products/ai-chat-exporter-neo-cortex/", scope: "跨多个 AI 服务导出当前聊天或批次", selection: "当前聊天和批量归档", formats: "PDF、Markdown、JSON、纯文本", privacy: "供应商介绍本地格式，以及 PDF 的临时服务器渲染", evidence: "官方商店页面；供应商主张未经独立追踪" },
+  { name: "AI Chat Exporter · ai-exporter.github.io", href: "/zh-hans/tools/chatgpt-export-reference/products/ai-chat-exporter-ai-exporter-github/", scope: "ChatGPT、Gemini、AI Studio 的当前聊天", selection: "整个当前对话；未说明单条选择", formats: "PDF、Markdown、JSON、剪贴板", privacy: "供应商称在本地处理；Chrome Web Store 列出用户活动和网站内容", evidence: "官方商店页面；未进行网络测试" },
+  { name: "AI Exporter · SaveAI", href: "/zh-hans/tools/chatgpt-export-reference/products/ai-exporter-saveai/", scope: "声称支持 16 个以上 AI 网站", selection: "选择消息气泡", formats: "PDF、Word、Markdown、JSON、TXT、图片", privacy: "Chrome Web Store 列出个人身份信息、活动和网站内容；尚不清楚数据如何流转", evidence: "官方商店页面；供应商主张未经独立测试" },
+  { name: "ExportGPT", href: "/zh-hans/tools/chatgpt-export-reference/products/exportgpt/", scope: "ChatGPT 网页内容和共享链接", selection: "全选、反选或仅回答", formats: "宣传格式中包括 Markdown、截图、PDF、HTML、Excel", privacy: "已审查来源未确定处理路径", evidence: "官方商店页面；完整格式清单和输出均未测试" },
+  { name: "ChatGPT Exporter · ChatGPTExporter.com", href: "/zh-hans/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-exporter-com/", scope: "当前对话和选定回答", selection: "宣传可选回答和范围", formats: "PDF、Markdown、TXT、CSV、JSON、剪贴板", privacy: "商店页面区分浏览器本地文本与服务器处理的 PDF", evidence: "官方商店页面；未测试输出" },
+  { name: "ChatExports local converter", href: "/zh-hans/tools/chatgpt-export-reference/products/chatexports-local-converter/", scope: "现有官方账户 ZIP；批量转换", selection: "R2 记录了搜索、日期筛选和多选", formats: "R2 记录了 Markdown、DOCX、PDF、CSV", privacy: "供应商称在浏览器本地转换；未经审计", evidence: "当前供应商页面和 R2 直接审查；未测试转换" },
+  { name: "Open-source bulk exporter", href: "/zh-hans/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/", scope: "聊天或一个项目；可按日期筛选", selection: "介绍了多聊天选择", formats: "Markdown、JSON、HTML，附件打包在 ZIP 中", privacy: "代码仓库称使用已登录网页会话，不使用项目方的服务器", evidence: "代码仓库 README；未实时运行或审计" }
+];
+
+const scenarios = [
+  { task: "获取所有符合条件的账户数据副本", start: "OpenAI 账户数据导出", href: "/zh-hans/tools/chatgpt-export-reference/methods/openai-account-data-export/", caveat: "可能需要最多 7 天；链接在 24 小时后过期；文档未称其可恢复已删除聊天或选择单条聊天。" },
+  { task: "把一条当前对话保存为可读的本地文本", start: "比较单条对话导出工具，包括 Session Saver", href: "/zh-hans/notes/export-single-chatgpt-conversation/", caveat: "检查各工具如何处理已加载的较早消息、选定范围和输出审阅。目前没有对比完整度测试可支持可靠性排名。" },
+  { task: "只保留选定消息或一个范围", start: "MicroToolsHQ 或明确说明选择功能的其他商店页面", href: "/zh-hans/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/", caveat: "消息选择功能由供应商描述。请确认准确的产品身份，并检查生成的文件。" },
+  { task: "自动归档多个 AI 服务", start: "Carry 或 AI Toolbox", href: "/zh-hans/tools/chatgpt-export-reference/products/carry/", caveat: "比较更新频率、平台支持、价格、本地/服务器处理方式，以及日后如何导出归档。" },
+  { task: "备份项目说明、文件或更大范围的 ChatGPT 数据", start: "Tailsgate 商店页面或 OpenAI 账户导出", href: "/zh-hans/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/", caveat: "项目和账户导出主张未经独立的完整度测试；OpenAI 账户导出的资格因账户而异。" },
+  { task: "与他人分享对话", start: "OpenAI 对话共享链接", href: "/zh-hans/notes/chatgpt-shared-links-vs-local-export/", caveat: "共享链接用于查看，不是私密的本地备份。分享前请检查访问权限和内容。" },
+  { task: "运行脚本并检查实现方式", start: "开源批量导出代码仓库", href: "/zh-hans/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/", caveat: "审查代码和当前维护状态。需要身份验证的网页端点可能变化；大型导出或附件可能失败。" },
+  { task: "制作 PDF", start: "比较浏览器打印与明确列出 PDF 的工具", href: "/zh-hans/notes/save-chatgpt-conversation-as-pdf/", caveat: "提供 PDF 输出选项并不能证明图片、表格、引用或长对话的保真度。部分工具说明 PDF 会经过服务器处理。" }
+];
+
+const referenceRoutes = new Map([
+  ["Session Saver", "/zh-hans/tools/session-saver/"],
+  ["ChatGPT Extensions experimental exporter", "/zh-hans/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-extensions/"],
+  ["MicroToolsHQ ChatGPT Exporter", "/zh-hans/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/"],
+  ["Tailsgate ChatGPT Exporter", "/zh-hans/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/"],
+  ["Full-history/Projects ChatGPT Exporter", "/zh-hans/tools/chatgpt-export-reference/products/chatgpt-exporter-full-history-projects/"],
+  ["ExportGPT", "/zh-hans/tools/chatgpt-export-reference/products/exportgpt/"],
+  ["ChatGPTExporter.com ChatGPT Exporter", "/zh-hans/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-exporter-com/"],
+  ["Carry", "/zh-hans/tools/chatgpt-export-reference/products/carry/"],
+  ["AI Toolbox", "/zh-hans/tools/chatgpt-export-reference/products/ai-toolbox/"],
+  ["Neo Cortex AI Chat Exporter", "/zh-hans/tools/chatgpt-export-reference/products/ai-chat-exporter-neo-cortex/"],
+  ["ai-exporter.github.io AI Chat Exporter", "/zh-hans/tools/chatgpt-export-reference/products/ai-chat-exporter-ai-exporter-github/"],
+  ["SaveAI AI Exporter", "/zh-hans/tools/chatgpt-export-reference/products/ai-exporter-saveai/"],
+  ["ChatExports", "/zh-hans/tools/chatgpt-export-reference/products/chatexports-local-converter/"],
+  ["pionxzh ChatGPT Exporter userscript", "/zh-hans/tools/chatgpt-export-reference/products/chatgpt-exporter-pionxzh/"],
+  ["Open-source ChatGPT Bulk Exporter", "/zh-hans/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/"],
+  ["OpenAI native export", "/zh-hans/tools/chatgpt-export-reference/methods/openai-account-data-export/"],
+  ["OpenAI account export", "/zh-hans/tools/chatgpt-export-reference/methods/openai-account-data-export/"],
+  ["Other profiled extensions", "/zh-hans/tools/chatgpt-export-reference/compare/#capability-table"]
+]);
+const referenceRoute = (name) => referenceRoutes.get(name) || "/zh-hans/tools/chatgpt-export-reference/";
+
+const formatRows = [
+  { name: "Session Saver", outputs: "TXT", rich: "问答文本；附件、Canvas、引用和远程图片的准确保真情况未说明", evidence: "供应商文档；未进行实时对比测试" },
+  { name: "ChatGPT Extensions experimental exporter", outputs: "PDF、Word、Markdown、HTML、TXT、JSON", rich: "列出常见结构；远程图片不可用；排除隐藏分支和 Canvas", evidence: "商店页面主张" },
+  { name: "MicroToolsHQ ChatGPT Exporter", outputs: "PDF、Word、Markdown、TXT、JSON、CSV，以及其他网页/图片格式", rich: "声称支持代码、表格、数学公式、图片、链接、来源和引用", evidence: "商店页面/帮助文档主张；未检查输出" },
+  { name: "Tailsgate ChatGPT Exporter", outputs: "PDF、Markdown、JSON、ZIP", rich: "声称支持项目文件、上传内容、生成的图片、代码、表格和来源", evidence: "商店页面主张" },
+  { name: "Full-history/Projects ChatGPT Exporter", outputs: "Markdown 和 JSON；可选文件/图片", rich: "介绍了附件下载；未测量格式保真度", evidence: "商店页面主张" },
+  { name: "ExportGPT", outputs: "列明的格式包括 Markdown、截图、PDF、HTML、Excel", rich: "声称支持图片内容和共享链接；未测试保真度", evidence: "商店页面主张；完整格式清单未知" },
+  { name: "ChatGPTExporter.com ChatGPT Exporter", outputs: "PDF、Markdown、TXT、CSV、JSON、剪贴板", rich: "声称支持代码、表格、数学公式和引用；PDF 使用服务器渲染步骤", evidence: "商店页面主张" },
+  { name: "Carry", outputs: "Markdown 归档；另有工具可将 OpenAI ZIP 转为 PDF/Markdown", rich: "介绍了聊天、项目和文件；转换属于不同工作流", evidence: "供应商页面" },
+  { name: "AI Toolbox", outputs: "TXT；付费套餐含 Markdown、JSON、PDF、ZIP 选项", rich: "介绍了多种 AI 服务和批量导出；各格式的保真度未知", evidence: "供应商页面" },
+  { name: "Neo Cortex AI Chat Exporter", outputs: "PDF、Markdown、JSON、纯文本", rich: "声称支持代码、数学公式、表格、图片、长聊天和批量归档", evidence: "商店页面主张；披露了 PDF 渲染器" },
+  { name: "ai-exporter.github.io AI Chat Exporter", outputs: "PDF、Markdown、JSON、剪贴板", rich: "声称支持滚动当前对话和保留格式；未测试输出", evidence: "商店页面主张" },
+  { name: "SaveAI AI Exporter", outputs: "PDF、Word、Markdown、JSON、TXT、图片", rich: "声称支持数学公式、代码、表格、混合图片/文本、深度研究和共享链接", evidence: "商店页面主张" },
+  { name: "ChatExports", outputs: "R2 审查记录了 Markdown、DOCX、PDF、CSV", rich: "可从账户 ZIP 导出单独文档或一个合并文件；实时页面可能变化", evidence: "先前 R2 直接审查和供应商页面" },
+  { name: "pionxzh ChatGPT Exporter userscript", outputs: "文本、PNG 截图、Markdown、HTML、JSON", rich: "针对多条聊天提供 Export All；未说明长聊天准确限制", evidence: "代码仓库 README；未审计代码或输出" },
+  { name: "Open-source ChatGPT Bulk Exporter", outputs: "Markdown、JSON、HTML，附件打包在 ZIP 中", rich: "介绍项目/聊天/日期筛选；提到大型导出和附件限制", evidence: "代码仓库 README；未实时运行" },
+  { name: "OpenAI native export", outputs: "ZIP，内含对话 JSON 和 HTML 查看器", rich: "账户数据归档；包内容详情可能变化", evidence: "OpenAI 官方文档" }
+];
+
+const longChatRows = [
+  { name: "Session Saver", behavior: "供应商称会主动收集动态加载的较早对话内容；仍需检查结果是否有遗漏。产品页面报告了一次人工导出的 584 个问答对，不构成保证。", evidence: "供应商报告的示例；R6 的 2.67 夹具为合成数据，不是实时可靠性测试" },
+  { name: "ChatGPT Extensions experimental exporter", behavior: "商店页面称它会滚动浏览当前分支，并建议检查开头和结尾；没有完整度基准。", evidence: "供应商描述的捕获方式；未测试输出" },
+  { name: "Neo Cortex AI Chat Exporter", behavior: "商店页面声称很长的聊天也能完整导出，并称扩展会自动处理。", evidence: "仅为供应商主张；无对比测试" },
+  { name: "ai-exporter.github.io AI Chat Exporter", behavior: "商店页面称会自动滚动当前聊天容器；没有最大长度或完整度结果。", evidence: "仅为供应商主张；未测试" },
+  { name: "SaveAI AI Exporter", behavior: "商店页面声称可以完整导出很长的对话；未提供测量结果。", evidence: "仅为供应商主张；未测试" },
+  { name: "OpenAI account export", behavior: "这是账户归档，不是捕获当前可见聊天；交付可能最多需要 7 天。", evidence: "官方文档；未申请账户导出" },
+  { name: "Other profiled extensions", behavior: "已审查的公开来源未能确认其长聊天处理方法或完整度结果。", evidence: "已审查来源未说明；这不等于确认存在限制" }
+];
+
+const privacyRows = [
+  { name: "Session Saver", href: "/zh-hans/tools/session-saver/", statement: "供应商称聊天在本地处理；可选的、基于同意的遥测需要主机权限。", store: "R6 manifest 列出 activeTab、scripting、storage、unlimitedStorage；商店声明涉及用户活动和网站内容。", limit: "未进行实时网络追踪；R6 代码/单元测试审查显示可选遥测不含对话内容。" },
+  { name: "AI Toolbox", href: "/zh-hans/tools/chatgpt-export-reference/products/ai-toolbox/", statement: "按功能而异：供应商称大多数聊天处理在本地进行；PDF 导出和选定上下文/摘要功能则可能把文本发送到服务端。", store: "商店披露包含个人信息、通信和网站相关数据类别。", limit: "未进行独立的逐功能网络审计。" },
+  { name: "Carry", href: "/zh-hans/tools/chatgpt-export-reference/products/carry/", statement: "供应商称聊天内容留在本地；另行记录了兼容性、使用次数和授权流程。", store: "商店开发者披露称不会收集或使用数据。", limit: "未独立审计本地处理或可选遥测行为。" },
+  { name: "MicroToolsHQ", href: "/zh-hans/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/", statement: "供应商称转换在浏览器中进行，聊天文本不会发送到其服务器。", store: "商店列出个人身份信息和身份验证信息。", limit: "未检查准确权限和网络行为。" },
+  { name: "Tailsgate", href: "/zh-hans/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/", statement: "供应商称备份和搜索索引保存在本地；商店页面介绍了授权检查。", store: "商店列出个人身份信息、身份验证信息、浏览历史和用户活动。", limit: "未经独立审计；未审查准确权限。" },
+  { name: "Full-history/Projects ChatGPT Exporter", href: "/zh-hans/tools/chatgpt-export-reference/products/chatgpt-exporter-full-history-projects/", statement: "供应商称文件会写入本地文件夹，不会发送给开发者。", store: "Chrome Web Store 称开发者声明不会收集或使用数据。", limit: "未安装、授权或审查运行时网络。" },
+  { name: "ChatGPT Extensions experimental exporter", href: "/zh-hans/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-extensions/", statement: "供应商称不会上传对话或进行遥测。", store: "实验版本声明可访问所有网站，同时称捕获仅限受支持的聊天域名。", limit: "未安装、查看权限提示或测试网络。" },
+  { name: "ExportGPT", href: "/zh-hans/tools/chatgpt-export-reference/products/exportgpt/", statement: "已审查的产品来源未能确定处理位置。", store: "商店列出网站内容，并披露开发者声明不会出售或用于无关用途。", limit: "未审查准确权限集和按格式划分的数据路径。" },
+  { name: "Neo Cortex AI Chat Exporter", href: "/zh-hans/tools/chatgpt-export-reference/products/ai-chat-exporter-neo-cortex/", statement: "供应商称文本格式在本地生成；PDF HTML 会发送到服务器进行内存渲染，之后不保存。", store: "商店声明称开发者不会收集或使用数据。", limit: "这些说法需要按功能分别解读；未进行网络追踪。" },
+  { name: "ai-exporter.github.io AI Chat Exporter", href: "/zh-hans/tools/chatgpt-export-reference/products/ai-chat-exporter-ai-exporter-github/", statement: "供应商称在本地处理且不会上传数据。", store: "商店列出用户活动和网站内容。", limit: "商店类别不能证明存在网络传输；未进行追踪。" },
+  { name: "SaveAI AI Exporter", href: "/zh-hans/tools/chatgpt-export-reference/products/ai-exporter-saveai/", statement: "已审查的商店页面未逐项说明各功能的数据处理位置。", store: "商店列出个人身份信息、用户活动和网站内容。", limit: "未进行独立的数据流审计。" },
+  { name: "ChatGPTExporter.com exporter", href: "/zh-hans/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-exporter-com/", statement: "供应商称大多数文本格式在浏览器中运行；PDF 会临时由服务器处理，之后删除。", store: "商店列出个人身份信息。", limit: "删除和本地处理均为供应商主张；未审计。" },
+  { name: "ChatExports local converter", href: "/zh-hans/tools/chatgpt-export-reference/products/chatexports-local-converter/", statement: "供应商页面称提供 OpenAI ZIP 后，转换会在浏览器本地运行。", store: "不是浏览器扩展。", limit: "未审计网络；归档本身可能包含账户级个人内容。" },
+  { name: "pionxzh ChatGPT Exporter userscript", href: "/zh-hans/tools/chatgpt-export-reference/products/chatgpt-exporter-pionxzh/", statement: "已审查的 README 未能确定按功能说明的网络/隐私声明。", store: "不是商店扩展；需要在已登录页面使用用户脚本管理器。", limit: "未审计代码或网络；运行前请检查脚本源代码。" },
+  { name: "Open-source ChatGPT Bulk Exporter", href: "/zh-hans/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/", statement: "代码仓库称它使用已登录会话运行，不会把对话数据发到项目方的服务器。", store: "不是商店扩展。", limit: "只有 README 声明；未审计代码或网络。" },
+  { name: "OpenAI account export", href: "/zh-hans/tools/chatgpt-export-reference/methods/openai-account-data-export/", statement: "由用户下载的官方账户 ZIP。", store: "不是扩展；没有扩展权限集。", limit: "归档可能包含范围更广的账户数据；资格和内容取决于账户情境。" }
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "按范围、选择方式和隐私比较 ChatGPT 导出方法",
+  description: "根据来源主张和明确标出的未知项，比较原生账户导出、单条对话导出、选定消息工具、自动归档和开源方法。",
+  inLanguage: "zh-Hans",
+  url: "https://getmanov.com/zh-hans/tools/chatgpt-export-reference/compare/",
+};
+---
+
+<CategoryReferenceLayout
+  title="按范围、选择方式和隐私比较 ChatGPT 导出方法"
+  description="根据来源主张和明确标出的未知项，比较原生账户导出、单条对话导出、选定消息工具、自动归档和开源方法。"
+  canonical="/zh-hans/tools/chatgpt-export-reference/compare/"
+  breadcrumbs={{ ariaLabel: "面包屑导航", tools: "工具", toolsHref: "/tools/", category: "ChatGPT 导出参考", categoryHref: "/zh-hans/tools/chatgpt-export-reference/" }}
+  structuredData={structuredData}
+>
+  <div class="reference-content">
+    <header>
+      <p class="ref-eyebrow">场景比较 · 核查日期：2026 年 12 月 5 日</p>
+      <h1>按范围、选择方式、格式和处理方式比较导出方法</h1>
+      <p class="ref-lede">没有一种导出工作流适合所有任务。本比较说明已审查的来源称每种方法用于什么，并标出实时性能仍未知的部分。</p>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/zh-hans/tools/chatgpt-export-reference/">返回知识中心</a>
+        <a class="ref-pill" href="#scenario-map">按场景选择</a>
+        <a class="ref-pill" href="#capability-table">查看功能表</a>
+        <a class="ref-pill" href="#formats">格式矩阵</a>
+        <a class="ref-pill" href="#long-chat">长聊天证据</a>
+        <a class="ref-pill" href="#privacy">隐私矩阵</a>
+      </div>
+    </header>
+
+    <aside class="ref-callout">
+      <h2>证据边界</h2>
+      <p>{reference.disclosure}</p>
+      <p>{reference.evidenceBoundary}</p>
+      <p class="ref-meta">表格汇总官方文档、供应商主张和代码仓库声明；不对经过测试的导出完整性或安全性进行排名。</p>
+    </aside>
+
+    <section class="ref-section" id="scenario-map">
+      <p class="ref-eyebrow">先按任务选择</p>
+      <h2>根据用户需求选择合理的起点</h2>
+      <div class="ref-table-wrap">
+        <table>
+          <thead><tr><th>用户需求</th><th>根据文档范围推荐的起点</th><th>需要核实什么</th></tr></thead>
+          <tbody>
+            {scenarios.map((scenario) => <tr><td>{scenario.task}</td><td><a href={scenario.href}>{scenario.start}</a></td><td>{scenario.caveat}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ref-section" id="capability-table">
+      <p class="ref-eyebrow">功能参考</p>
+      <h2>各来源称相应方法涵盖什么</h2>
+      <div class="ref-table-wrap">
+        <table>
+          <thead><tr><th>产品或方法</th><th>范围</th><th>选择方式</th><th>格式</th><th>隐私或处理来源</th><th>证据状态</th></tr></thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr>
+                <td><a href={row.href}>{row.name}</a></td>
+                <td>{row.scope}</td>
+                <td>{row.selection}</td>
+                <td>{row.formats}</td>
+                <td>{row.privacy}</td>
+                <td>{row.evidence}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="ref-meta">“供应商自述”表示功能主张的来源，并非独立核实结果。“未说明”和“未知”不应被理解为“不支持”或“不安全”。</p>
+    </section>
+
+    <section class="ref-section" id="formats">
+      <p class="ref-eyebrow">格式兼容矩阵</p>
+      <h2>输出格式标签与复杂内容保留情况声明</h2>
+      <div class="ref-table-wrap">
+        <table>
+          <thead><tr><th>产品或方法</th><th>列明的格式</th><th>复杂内容与范围说明</th><th>证据</th></tr></thead>
+          <tbody>{formatRows.map((row) => <tr><td><a href={referenceRoute(row.name)}>{row.name}</a></td><td>{row.outputs}</td><td>{row.rich}</td><td>{row.evidence}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="ref-meta">列出某种格式并不能证明保真度。请检查输出中的图片、文件引用、数学公式、代码、表格、引用、消息顺序和中间内容缺失。</p>
+    </section>
+
+    <section class="ref-section" id="long-chat">
+      <p class="ref-eyebrow">长聊天兼容参考</p>
+      <h2>关于长对话，文档记录了什么</h2>
+      <div class="ref-table-wrap">
+        <table>
+          <thead><tr><th>产品或方法</th><th>文档说明的行为</th><th>证据边界</th></tr></thead>
+          <tbody>{longChatRows.map((row) => <tr><td><a href={referenceRoute(row.name)}>{row.name}</a></td><td>{row.behavior}</td><td>{row.evidence}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="ref-meta">供应商关于滚动或完整度的说法，不等同于使用已知开头、中间和结尾标记进行的测试。R6 的 Session Saver 夹具结果仍是合成数据，不能验证当前生产环境表现，也没有与竞品对比。</p>
+    </section>
+
+    <section class="ref-section" id="privacy">
+      <p class="ref-eyebrow">隐私和权限矩阵</p>
+      <h2>区分供应商的数据处理声明与商店披露</h2>
+      <div class="ref-table-wrap">
+        <table>
+          <thead><tr><th>产品或方法</th><th>供应商声明</th><th>商店披露或权限证据</th><th>仍然未知的事项</th></tr></thead>
+          <tbody>{privacyRows.map((row) => <tr><td><a href={row.href}>{row.name}</a></td><td>{row.statement}</td><td>{row.store}</td><td>{row.limit}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="ref-meta">商店数据处理类别不是数据包追踪记录；供应商称本地处理，也不是独立审计。请比较你打算使用的具体格式和功能。</p>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">涉及隐私的工作流</p>
+      <h2>检查具体操作，不要只看笼统的隐私宣传</h2>
+      <div class="ref-grid">
+        <article class="ref-card"><h3>本地生成</h3><p>供应商可能会称导出在浏览器中生成。请检查 PDF 转换、摘要、同步、激活或兼容性检查是否采用不同的网络路径。</p></article>
+        <article class="ref-card"><h3>商店披露</h3><p>Chrome Web Store 数据披露会列出扩展可能处理的数据类别；它不是数据包捕获、源代码审计，也不能证明每项功能都会发送内容。</p></article>
+        <article class="ref-card"><h3>账户归档</h3><p>官方 ZIP 可能包含超过你所需对话的内容。请将归档保密、确认它来自哪个账户，也不要把它当成自动恢复点。</p></article>
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">有用的来源页面</p>
+      <h2>通过主要来源核实当前限制</h2>
+      <ul class="ref-source-list">
+        {reference.sources.map((source) => (
+          <li><a href={source.url} rel="noreferrer">{source.title}</a><span class="ref-meta"> · {source.kind} · 核查日期：{source.checkedAt}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">现有操作指南</p>
+      <h2>使用现有工作流指南查看分步说明</h2>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/zh-hans/notes/chatgpt-data-export-vs-single-chat-export/">账户归档与单条聊天</a>
+        <a class="ref-pill" href="/zh-hans/notes/chatgpt-export-formats-txt-markdown-pdf-json/">选择格式</a>
+        <a class="ref-pill" href="/zh-hans/notes/chatgpt-shared-links-vs-local-export/">共享链接和本地副本</a>
+        <a class="ref-pill" href="/zh-hans/notes/is-chatgpt-export-extension-safe/">扩展隐私</a>
+        <a class="ref-pill" href="/zh-hans/notes/export-long-chatgpt-chats/">长聊天问题排查</a>
+      </div>
+    </section>
+  </div>
+</CategoryReferenceLayout>

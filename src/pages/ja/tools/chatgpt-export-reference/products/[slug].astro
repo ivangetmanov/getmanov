@@ -1,0 +1,100 @@
+---
+import CategoryReferenceLayout from "../../../../../components/CategoryReferenceLayout.astro";
+import reference from "../../../../../data/session-saver-category-reference.ja.json";
+
+export function getStaticPaths() {
+  return reference.profiles
+    .filter((profile) => profile.type === "product")
+    .map((profile) => ({ params: { slug: profile.slug }, props: { profile } }));
+}
+
+const { profile } = Astro.props;
+const sources = profile.sourceIds.map((id) => reference.sources.find((source) => source.id === id)).filter(Boolean);
+const canonical = "/ja/tools/chatgpt-export-reference/products/" + profile.slug + "/";
+const pageTitle = profile.title + "の製品リファレンス | ChatGPTエクスポート知識センター";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: pageTitle,
+  description: profile.overview,
+  inLanguage: "ja",
+  url: "https://getmanov.com" + canonical,
+};
+---
+
+<CategoryReferenceLayout
+  title={pageTitle}
+  description={profile.overview}
+  canonical={canonical}
+  breadcrumbs={{ ariaLabel: "パンくずリスト", tools: "ツール", toolsHref: "/tools/", category: "ChatGPTエクスポートの参考資料", categoryHref: "/ja/tools/chatgpt-export-reference/" }}
+  structuredData={structuredData}
+>
+  <article class="reference-content">
+    <header>
+      <p class="ref-eyebrow">製品リファレンス · 2026年12月5日確認</p>
+      <h1>{profile.title}</h1>
+      <p class="ref-lede">{profile.subtitle}</p>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/ja/tools/chatgpt-export-reference/">知識センター</a>
+        <a class="ref-pill" href="/ja/tools/chatgpt-export-reference/compare/">方法を比較</a>
+        {profile.storeId && <span class="ref-pill">ChromeウェブストアID: {profile.storeId}</span>}
+      </div>
+    </header>
+
+    <aside class="ref-callout">
+      <h2>製品の識別と証拠</h2>
+      <p>{profile.identity}</p>
+      <p>{reference.disclosure}</p>
+    </aside>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">製品について</p>
+      <h2>対象範囲と用途</h2>
+      <p>{profile.overview}</p>
+      <h3>調査する価値がある場面</h3>
+      <ul class="ref-list">{profile.fit.map((item) => <li>{item}</li>)}</ul>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">出典に基づく事実</p>
+      <h2>現在の情報源に記載された内容</h2>
+      <div class="ref-facts">
+        {profile.facts.map((fact) => (
+          <article class="ref-fact">
+            <span class="ref-evidence">{fact.evidence}</span>
+            <h3>{fact.label}</h3>
+            <p>{fact.value}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">確認できた制限</p>
+      <h2>この証拠だけでは分からないこと</h2>
+      <ul class="ref-list">{profile.limits.map((item) => <li>{item}</li>)}</ul>
+      <div class="ref-callout"><p>{profile.sourceNote}</p></div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">主な情報源</p>
+      <h2>情報源一覧</h2>
+      <ul class="ref-source-list">
+        {sources.map((source) => (
+          <li><a href={source.url} rel="noreferrer">{source.title}</a><span class="ref-meta"> · {source.kind} · 確認日 {source.checkedAt}</span></li>
+        ))}
+      </ul>
+      <p class="ref-meta">バージョン、価格、利用条件、機能に関する情報は変わる場合があります。最新の条件はリンク先の一次情報で確認してください。</p>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">関連するカテゴリ資料</p>
+      <h2>この製品をカテゴリ内のほかの方法と比較する</h2>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/ja/tools/chatgpt-export-reference/compare/">用途別に比較</a>
+        <a class="ref-pill" href="/ja/notes/chatgpt-data-export-vs-single-chat-export/">アカウント全体と会話1つのエクスポート</a>
+        <a class="ref-pill" href="/ja/notes/chatgpt-export-formats-txt-markdown-pdf-json/">形式ガイド</a>
+      </div>
+    </section>
+  </article>
+</CategoryReferenceLayout>

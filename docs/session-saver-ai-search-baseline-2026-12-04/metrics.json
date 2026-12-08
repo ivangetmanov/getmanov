@@ -1,0 +1,336 @@
+{
+  "registered_core_valid_responses": 10,
+  "unique_core_prompts_tested": 5,
+  "core_tested_prompt_ids": [
+    "SS-C01-en",
+    "SS-C04-en",
+    "SS-C09-en",
+    "SS-C25-sr",
+    "SS-C29-ru"
+  ],
+  "core_prompt_corpus_size": 31,
+  "registered_holdout_size": 12,
+  "registered_branded_size": 6,
+  "branded_responses": 2,
+  "supplemental_responses_excluded": 2,
+  "overall_core_rates": {
+    "product_mentioned": {
+      "numerator": 1,
+      "denominator": 10,
+      "rate": 0.1
+    },
+    "owned_domain_cited": {
+      "numerator": 4,
+      "denominator": 10,
+      "rate": 0.4
+    },
+    "owned_domain_source_card": {
+      "numerator": 6,
+      "denominator": 10,
+      "rate": 0.6
+    },
+    "third_party_product_source_cited": {
+      "numerator": 0,
+      "denominator": 10,
+      "rate": 0.0
+    },
+    "third_party_product_source_card": {
+      "numerator": 1,
+      "denominator": 10,
+      "rate": 0.1
+    },
+    "positive_recommendation": {
+      "numerator": 1,
+      "denominator": 10,
+      "rate": 0.1
+    },
+    "first_recommendation": {
+      "numerator": 0,
+      "denominator": 10,
+      "rate": 0.0
+    },
+    "scenario_covered": {
+      "numerator": 10,
+      "denominator": 10,
+      "rate": 1.0
+    },
+    "landing_page_covered": {
+      "numerator": 1,
+      "denominator": 10,
+      "rate": 0.1
+    },
+    "landing_page_source_card": {
+      "numerator": 1,
+      "denominator": 10,
+      "rate": 0.1
+    },
+    "landing_page_explicit_citation": {
+      "numerator": 0,
+      "denominator": 10,
+      "rate": 0.0
+    }
+  },
+  "suitable_core_responses": 10,
+  "suitable_rates": {
+    "positive_recommendation": {
+      "numerator": 1,
+      "denominator": 10,
+      "rate": 0.1
+    },
+    "first_recommendation": {
+      "numerator": 0,
+      "denominator": 10,
+      "rate": 0.0
+    }
+  },
+  "non_english_core_responses": 2,
+  "cross_language_product_citation": {
+    "numerator": 0,
+    "denominator": 2
+  },
+  "cross_language_owned_article_citation": {
+    "numerator": 1,
+    "denominator": 2
+  },
+  "by_product": {
+    "Brave Search AI": {
+      "n": 1,
+      "product_mentioned": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0
+      },
+      "owned_domain_cited": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0
+      },
+      "owned_domain_source_card": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0
+      },
+      "third_party_product_source_cited": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0
+      },
+      "third_party_product_source_card": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0
+      },
+      "positive_recommendation": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0
+      },
+      "first_recommendation": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0
+      },
+      "scenario_covered": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0
+      },
+      "landing_page_covered": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0
+      },
+      "landing_page_source_card": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0
+      },
+      "landing_page_explicit_citation": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0
+      }
+    },
+    "ChatGPT": {
+      "n": 2,
+      "product_mentioned": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0
+      },
+      "owned_domain_cited": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0
+      },
+      "owned_domain_source_card": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0
+      },
+      "third_party_product_source_cited": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0
+      },
+      "third_party_product_source_card": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0
+      },
+      "positive_recommendation": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0
+      },
+      "first_recommendation": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0
+      },
+      "scenario_covered": {
+        "numerator": 2,
+        "denominator": 2,
+        "rate": 1.0
+      },
+      "landing_page_covered": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0
+      },
+      "landing_page_source_card": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0
+      },
+      "landing_page_explicit_citation": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0
+      }
+    },
+    "Gemini": {
+      "n": 2,
+      "product_mentioned": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0
+      },
+      "owned_domain_cited": {
+        "numerator": 1,
+        "denominator": 2,
+        "rate": 0.5
+      },
+      "owned_domain_source_card": {
+        "numerator": 1,
+        "denominator": 2,
+        "rate": 0.5
+      },
+      "third_party_product_source_cited": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0
+      },
+      "third_party_product_source_card": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0
+      },
+      "positive_recommendation": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0
+      },
+      "first_recommendation": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0
+      },
+      "scenario_covered": {
+        "numerator": 2,
+        "denominator": 2,
+        "rate": 1.0
+      },
+      "landing_page_covered": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0
+      },
+      "landing_page_source_card": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0
+      },
+      "landing_page_explicit_citation": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0
+      }
+    },
+    "Google AI Mode": {
+      "n": 5,
+      "product_mentioned": {
+        "numerator": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "owned_domain_cited": {
+        "numerator": 3,
+        "denominator": 5,
+        "rate": 0.6
+      },
+      "owned_domain_source_card": {
+        "numerator": 4,
+        "denominator": 5,
+        "rate": 0.8
+      },
+      "third_party_product_source_cited": {
+        "numerator": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "third_party_product_source_card": {
+        "numerator": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "positive_recommendation": {
+        "numerator": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "first_recommendation": {
+        "numerator": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "scenario_covered": {
+        "numerator": 5,
+        "denominator": 5,
+        "rate": 1.0
+      },
+      "landing_page_covered": {
+        "numerator": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "landing_page_source_card": {
+        "numerator": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "landing_page_explicit_citation": {
+        "numerator": 0,
+        "denominator": 5,
+        "rate": 0.0
+      }
+    }
+  },
+  "facts_core": {
+    "correct": 2,
+    "contradicted": 1,
+    "unsupported": 0,
+    "unverifiable": 1
+  },
+  "attempts_excluded_from_response_denominators": 5
+}

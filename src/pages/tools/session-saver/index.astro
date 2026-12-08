@@ -30,7 +30,7 @@ const features = [
   },
   {
     title: "Close the popup, keep saving",
-    text: "Keep the original ChatGPT tab open while you work elsewhere. Reopen the popup to see the saved progress.",
+    text: "The popup can close while the job runs. Keep the original ChatGPT tab open, then check the beginning, middle, and end of a long result before relying on it.",
   },
   {
     title: "Recover a saved run",
@@ -84,7 +84,7 @@ const faqItems = [
   {
     question: "Can I close the popup while saving?",
     answer:
-      "Yes. The extraction job continues when you close the popup or switch tabs, as long as the original ChatGPT tab stays open. Reopen the popup to restore the progress view. Processing pauses while your computer sleeps and resumes after it wakes.",
+      "The extraction job can continue when you close the popup or switch tabs, as long as the original ChatGPT tab stays open. Reopen the popup to restore the progress view. Processing pauses while your computer sleeps and resumes after it wakes. Continued progress or a requested pair count does not prove that every message was captured: a historical v2.66 background-tab QA run returned 20 pairs even though a comparison with the source conversation found four intervening pairs missing. The v2.67 fixture suite covered background-tab timing, but the December 2026 research found no new live long-chat run to verify background completeness in the current ChatGPT interface. For a long thread, check recognizable Q&A pairs near the beginning, middle, and end before treating the TXT as a complete archive. Read the site's long-chat export guide for the three-point check.",
   },
   {
     question: "Can I save conversations from multiple ChatGPT tabs?",
@@ -105,9 +105,11 @@ const faqItems = [
 
 const structuredData = {
   "@context": "https://schema.org",
+  inLanguage: "en",
   "@graph": [
     {
       "@type": "SoftwareApplication",
+      inLanguage: "en",
       name: "ChatGPT Session Saver",
       applicationCategory: "BrowserApplication",
       operatingSystem: "Chrome",
@@ -122,6 +124,7 @@ const structuredData = {
     },
     {
       "@type": "FAQPage",
+      inLanguage: "en",
       mainEntity: faqItems.map((item) => ({
         "@type": "Question",
         name: item.question,
@@ -135,7 +138,7 @@ const structuredData = {
 };
 ---
 
-<BaseLayout title={title} description={description} canonical={canonical}>
+<BaseLayout title={title} description={description} canonical={canonical} structuredData={structuredData}>
   <script
     is:inline
     type="application/ld+json"
@@ -203,12 +206,17 @@ const structuredData = {
 
     <section id="features" class="section features-section">
       <div class="section-heading">
-        <p class="eyebrow">What's new · September 2026 · v2.65</p>
+        <p class="eyebrow">Feature release · September 2026 · v2.65</p>
         <h2>Save the knowledge hidden inside long ChatGPT chats</h2>
         <p>
           Version 2.65 improves reliability when ChatGPT loads older history or
           shows only part of a long conversation at a time. Choose how much to
           save, work across tabs, and return to your saved progress.
+        </p>
+        <p>
+          The Chrome Web Store listing observed on December 4, 2026 showed
+          version 2.67, updated October 14, 2026. The feature description here
+          refers to the earlier September 2026 release, v2.65.
         </p>
       </div>
 
@@ -227,6 +235,8 @@ const structuredData = {
           One very long conversation produced an export containing 584 pairs.
           This is a test result, not a guarantee that every historical message
           in every long chat can be extracted. Check your saved result for completeness.
+          For long threads, check a recognizable exchange near the beginning,
+          middle, and end; the pair count alone cannot confirm that no segment is missing.
         </p>
       </aside>
     </section>

@@ -1,0 +1,190 @@
+---
+import CategoryReferenceLayout from "../../../components/CategoryReferenceLayout.astro";
+import reference from "../../../data/session-saver-category-reference.json";
+
+const products = reference.profiles.filter((profile) => profile.type === "product");
+const methods = reference.profiles.filter((profile) => profile.type === "method");
+const sourceById = new Map(reference.sources.map((source) => [source.id, source]));
+const routeFor = (profile) => "/tools/chatgpt-export-reference/" + (profile.type === "product" ? "products/" : "methods/") + profile.slug + "/";
+const structuredData = { "@context": "https://schema.org", "@type": "CollectionPage", name: "ChatGPT Export Reference: Tools, Native Methods, and Tradeoffs", description: "A sourced guide to ChatGPT export tools and methods, their scope, formats, privacy statements, and known limits.", url: "https://getmanov.com/tools/chatgpt-export-reference/", inLanguage: "en" };
+---
+
+<CategoryReferenceLayout
+  structuredData={structuredData}
+  title="ChatGPT Export Reference: Tools, Native Methods, and Tradeoffs"
+  description="A sourced guide to ChatGPT export tools and methods, their scope, formats, privacy statements, and known limits."
+  canonical="/tools/chatgpt-export-reference/"
+>
+  <div class="reference-content">
+    <header>
+      <p class="ref-eyebrow">Category knowledge center · checked 5 December 2026</p>
+      <h1>Choose a ChatGPT export method by the job you need done</h1>
+      <p class="ref-lede">
+        A reference to native ChatGPT export, browser tools, automatic archives, and repository-based approaches. Compare scope and documented limits before choosing a workflow.
+      </p>
+      <div class="ref-pills">
+        <a class="ref-pill" href="#choose">Choose by task</a>
+        <a class="ref-pill" href="#products">Product references</a>
+        <a class="ref-pill" href="#methods">Native and technical methods</a>
+        <a class="ref-pill" href="/tools/chatgpt-export-reference/compare/">Open the comparison</a>
+        <a class="ref-pill" href="/tools/chatgpt-export-reference/methodology/">Research method</a>
+      </div>
+    </header>
+
+    <aside class="ref-callout">
+      <h2>How to read this reference</h2>
+      <p>{reference.disclosure}</p>
+      <p>{reference.evidenceBoundary}</p>
+      <p class="ref-meta">Research boundary: capability statements are tied to the source links below. They do not establish comparative reliability, safety, or completeness.</p>
+    </aside>
+
+    <section class="ref-section" id="choose">
+      <p class="ref-eyebrow">Start with your scenario</p>
+      <h2>What are you trying to preserve?</h2>
+      <div class="ref-grid">
+        <article class="ref-card">
+          <h3>One active conversation</h3>
+          <p>Compare current-chat exporters by output format, message selection, and how they describe collecting older content.</p>
+          <a href="/tools/chatgpt-export-reference/compare/">Compare one-chat options</a>
+          <p class="ref-meta"><a href="/notes/export-single-chatgpt-conversation/">Existing single-chat workflow guide</a></p>
+        </article>
+        <article class="ref-card">
+          <h3>All eligible account data</h3>
+          <p>OpenAI's native export provides an account-level ZIP. It is asynchronous and is not a one-chat selector or deleted-chat recovery tool.</p>
+          <a href="/tools/chatgpt-export-reference/methods/openai-account-data-export/">OpenAI account export reference</a>
+        </article>
+        <article class="ref-card">
+          <h3>Only selected messages</h3>
+          <p>Some listings describe message and range controls. Check the exact publisher and Store ID because product names collide.</p>
+          <a href="/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/">MicroToolsHQ reference</a>
+        </article>
+        <article class="ref-card">
+          <h3>Recurring archive across AI services</h3>
+          <p>Carry describes automatic Markdown archiving across several services. Its documented workflow differs from a one-time export.</p>
+          <a href="/tools/chatgpt-export-reference/products/carry/">Carry reference</a>
+        </article>
+        <article class="ref-card">
+          <h3>Projects or broad account scope</h3>
+          <p>Tailsgate's listing describes chat, project, and account workflows. These are vendor-described capabilities, not tested completeness results.</p>
+          <a href="/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/">Tailsgate reference</a>
+        </article>
+        <article class="ref-card">
+          <h3>Open-source bulk workflow</h3>
+          <p>A repository-based approach can expose more implementation detail but may depend on changing web endpoints and authenticated sessions.</p>
+          <a href="/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/">Bulk exporter reference</a>
+        </article>
+        <article class="ref-card">
+          <h3>Save a temporary conversation</h3>
+          <p>Read the existing workflow before ending the session. This category directory does not assume that a temporary or missing conversation can be restored later.</p>
+          <a href="/notes/save-export-chatgpt-temporary-chat/">Temporary Chat workflow guide</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="ref-section" id="products">
+      <p class="ref-eyebrow">Entity references</p>
+      <h2>Products with enough sourced detail for a standalone reference</h2>
+      <p>Each page identifies the product before describing its own stated scope, selection controls, formats, privacy language, and unresolved questions.</p>
+      <div class="ref-grid">
+        {products.map((profile) => (
+          <article class="ref-card">
+            <p class="ref-meta">{profile.publisher} · Store ID {profile.storeId}</p>
+            <h3><a href={routeFor(profile)}>{profile.title}</a></h3>
+            <p>{profile.subtitle}</p>
+            <p>{profile.overview}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="ref-section" id="methods">
+      <p class="ref-eyebrow">Methods and technical approaches</p>
+      <h2>Native export and repository-based alternatives</h2>
+      <div class="ref-grid">
+        {methods.map((profile) => (
+          <article class="ref-card">
+            <p class="ref-meta">{profile.publisher} · Method reference</p>
+            <h3><a href={routeFor(profile)}>{profile.title}</a></h3>
+            <p>{profile.subtitle}</p>
+            <p>{profile.overview}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Native and browser workflows</p>
+      <h2>Useful alternatives without a new product page</h2>
+      <div class="ref-grid">
+        <article class="ref-card">
+          <h3>Shared conversation links</h3>
+          <p>OpenAI sharing creates a viewable link. Personal-account links can be viewed by anyone who has the link; workspace links have different access rules. It is not a local file export.</p>
+          <p><a href="/notes/chatgpt-shared-links-vs-local-export/">Read the existing shared-link guide</a></p>
+          <p class="ref-meta"><a href="https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt" rel="noreferrer">OpenAI sharing documentation</a></p>
+        </article>
+        <article class="ref-card">
+          <h3>Browser print and manual copy</h3>
+          <p>These can be suitable for a short excerpt or a printable page. Long or dynamically rendered chats can require separate completeness checks.</p>
+          <p><a href="/notes/save-chatgpt-conversation-as-pdf/">PDF printing guide</a> · <a href="/notes/why-copy-paste-fails-long-chatgpt-conversations/">Copy and clipboard troubleshooting</a></p>
+        </article>
+        <article class="ref-card">
+          <h3>Archive and deletion are different</h3>
+          <p>OpenAI documents archived chats as still saved and searchable; deleting a chat is permanent and cannot be restored through ChatGPT or Support.</p>
+          <p class="ref-meta"><a href="https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt" rel="noreferrer">OpenAI deletion and archive documentation</a></p>
+        </article>
+        <article class="ref-card">
+          <h3>Transfer as reference material</h3>
+          <p>OpenAI describes uploading conversations.json to a new conversation in another personal account. This does not recreate the old sidebar, merge accounts, or move subscriptions and settings.</p>
+          <p class="ref-meta"><a href="https://help.openai.com/en/articles/9106926-transfer-exported-conversations-between-chatgpt-accounts" rel="noreferrer">OpenAI transfer documentation</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Additional entities</p>
+      <h2>Other named tools and adjacent options</h2>
+      <p>These entries have a useful identity or discovery note, but the evidence reviewed was not broad enough to support a full standalone profile.</p>
+      <div class="ref-grid">
+        {reference.directory.map((item) => (
+          <article class="ref-card">
+            <h3>{item.externalUrl ? <a href={item.externalUrl} rel="noreferrer">{item.name}</a> : item.name}</h3>
+            <p>{item.summary}</p>
+            <p class="ref-meta">{item.identity}</p>
+            {item.sourceIds.length > 0 && (
+              <p class="ref-meta">Sources: {item.sourceIds.map((id) => sourceById.get(id)?.title).filter(Boolean).join(" · ")}</p>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Related practical guides</p>
+      <h2>Continue with the guide for your next step</h2>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/notes/chatgpt-data-export-vs-single-chat-export/">Account export vs one-chat export</a>
+        <a class="ref-pill" href="/notes/chatgpt-export-formats-txt-markdown-pdf-json/">TXT, Markdown, PDF, and JSON formats</a>
+        <a class="ref-pill" href="/notes/chatgpt-shared-links-vs-local-export/">Shared links vs local export</a>
+        <a class="ref-pill" href="/notes/is-chatgpt-export-extension-safe/">Extension privacy and safety questions</a>
+        <a class="ref-pill" href="/notes/export-long-chatgpt-chats/">Long-chat export troubleshooting</a>
+        <a class="ref-pill" href="/tools/session-saver/">ChatGPT Session Saver product details</a>
+      </div>
+      <p class="ref-meta">The existing method and format guides remain the practical how-to resources. This directory adds entity references, source provenance, and explicit evidence limits.</p>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Update record</p>
+      <h2>Sources and maintenance</h2>
+      <p>Listings and vendor pages were checked on or near {reference.checkedAt}. Version, price, and eligibility statements can change; follow the linked primary source before relying on a current limit.</p>
+      <ul class="ref-source-list">
+        {reference.sources.map((source) => (
+          <li>
+            <a href={source.url} rel="noreferrer">{source.title}</a>
+            <span class="ref-meta"> · {source.kind} · checked {source.checkedAt}</span>
+          </li>
+        ))}
+      </ul>
+      <p><a href="/tools/chatgpt-export-reference/methodology/">Read the source and evidence methodology</a></p>
+    </section>
+  </div>
+</CategoryReferenceLayout>

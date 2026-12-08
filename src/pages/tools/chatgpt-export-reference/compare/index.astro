@@ -1,0 +1,238 @@
+---
+import CategoryReferenceLayout from "../../../../components/CategoryReferenceLayout.astro";
+import reference from "../../../../data/session-saver-category-reference.json";
+
+const rows = [
+  { name: "OpenAI account data export", href: "/tools/chatgpt-export-reference/methods/openai-account-data-export/", scope: "Eligible account archive", selection: "Account-level request; no one-chat selector", formats: "ZIP with conversation JSON and HTML viewer", privacy: "Downloaded account archive; handle carefully", evidence: "Official OpenAI documentation" },
+  { name: "ChatGPT Session Saver", href: "/tools/session-saver/", scope: "One active ChatGPT conversation", selection: "Whole chat, recent Q&A count, or position-based range", formats: "TXT with structured Q&A", privacy: "Vendor says local processing; consult policy and Store disclosure", evidence: "Vendor listing and product page; R5 controlled scenario-fit study, not comparative runtime test" },
+  { name: "ChatGPT Exporter · ChatGPT Extensions", href: "/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-extensions/", scope: "Current captured branch", selection: "Individual messages, current branch, or answers only", formats: "PDF, Word, Markdown, HTML, TXT, JSON", privacy: "Vendor says browser generated; Store listing discloses broad host access", evidence: "Official Store listing; output not tested" },
+  { name: "ChatGPT Exporter · MicroToolsHQ", href: "/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/", scope: "One chat and bulk export", selection: "Messages, Shift-click ranges, question/answer presets", formats: "PDF, Word, Markdown, TXT, JSON, CSV, plus other formats", privacy: "Vendor says browser conversion; not audited", evidence: "Official listing and help; output not tested" },
+  { name: "ChatGPT Exporter · Tailsgate", href: "/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/", scope: "Chat, project, or account", selection: "Broad scopes; selected-message ranges not listed", formats: "PDF, Markdown, JSON, ZIP", privacy: "Vendor says local backups/index; Store disclosure lists data categories", evidence: "Official listing and vendor support; not tested" },
+  { name: "ChatGPT Exporter · full history/Projects", href: "/tools/chatgpt-export-reference/products/chatgpt-exporter-full-history-projects/", scope: "Chat history and Projects, including Teams/Business claims", selection: "Full archive; arbitrary message selection not stated", formats: "Markdown and JSON; optional attachments", privacy: "Vendor says files stay on device; CWS says developer will not collect/use data", evidence: "Official listing; no live export or permission review" },
+  { name: "Carry", href: "/tools/chatgpt-export-reference/products/carry/", scope: "Recurring archive across AI services", selection: "Automatic archive, not a documented message picker", formats: "Markdown archive; separate local ZIP conversion tools", privacy: "Vendor says chats stay on device; policy documents limited metadata/network flows", evidence: "Official listing, vendor docs and privacy policy; not audited" },
+  { name: "AI Toolbox", href: "/tools/chatgpt-export-reference/products/ai-toolbox/", scope: "Chats from several AI services; organization and bulk export", selection: "Bulk export is described; exact selection behavior varies by workflow", formats: "TXT and paid Markdown, JSON, PDF, ZIP options", privacy: "Feature-specific: some functions send selected text to vendor server", evidence: "Official listing, site and privacy policy; not audited" },
+  { name: "AI Chat Exporter · Neo Cortex", href: "/tools/chatgpt-export-reference/products/ai-chat-exporter-neo-cortex/", scope: "Current chat and batch across several AI services", selection: "Current chat and batch archive", formats: "PDF, Markdown, JSON, plain text", privacy: "Vendor describes local formats and temporary server rendering for PDF", evidence: "Official Store listing; vendor claims not independently traced" },
+  { name: "AI Chat Exporter · ai-exporter.github.io", href: "/tools/chatgpt-export-reference/products/ai-chat-exporter-ai-exporter-github/", scope: "Current chat across ChatGPT, Gemini, AI Studio", selection: "Whole active conversation; individual selection not stated", formats: "PDF, Markdown, JSON, clipboard", privacy: "Vendor says local; CWS lists user activity and website content", evidence: "Official Store listing; no network test" },
+  { name: "AI Exporter · SaveAI", href: "/tools/chatgpt-export-reference/products/ai-exporter-saveai/", scope: "16+ AI sites claimed", selection: "Message-bubble selection", formats: "PDF, Word, Markdown, JSON, TXT, images", privacy: "CWS lists PII, activity, and website content; processing map unknown", evidence: "Official Store listing; vendor claims not independently tested" },
+  { name: "ExportGPT", href: "/tools/chatgpt-export-reference/products/exportgpt/", scope: "ChatGPT web content and shared links", selection: "Select all, invert, or answers only", formats: "Markdown, screenshot, PDF, HTML, Excel among advertised formats", privacy: "Processing path not established in reviewed sources", evidence: "Official listing; full format set and output not tested" },
+  { name: "ChatGPT Exporter · ChatGPTExporter.com", href: "/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-exporter-com/", scope: "Current conversation and selected responses", selection: "Selected responses and ranges advertised", formats: "PDF, Markdown, TXT, CSV, JSON, clipboard", privacy: "Listing distinguishes browser-local text from server-processed PDF", evidence: "Official Store listing; no output test" },
+  { name: "ChatExports local converter", href: "/tools/chatgpt-export-reference/products/chatexports-local-converter/", scope: "Existing official account ZIP; bulk conversion", selection: "Search, date filters, multi-select recorded in R2", formats: "Markdown, DOCX, PDF, CSV recorded in R2", privacy: "Vendor says browser-local conversion; not audited", evidence: "Current vendor page plus R2 direct review; no conversion test" },
+  { name: "Open-source bulk exporter", href: "/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/", scope: "Chats or a project; date filtering", selection: "Multi-chat selection described", formats: "Markdown, JSON, HTML, attachments in ZIP", privacy: "Repository says it uses the signed-in web session and no project server", evidence: "Repository README; no live run or audit" }
+];
+
+const scenarios = [
+  { task: "Get a copy of all eligible account data", start: "OpenAI account data export", href: "/tools/chatgpt-export-reference/methods/openai-account-data-export/", caveat: "It can take up to seven days, the link expires after 24 hours, and it is not documented as deleted-chat recovery or a one-chat selector." },
+  { task: "Save one active thread as readable local text", start: "Compare one-chat exporters, including Session Saver", href: "/notes/export-single-chatgpt-conversation/", caveat: "Check how each tool handles older loaded messages, selected ranges, and output review. No current comparative completeness test supports a reliability ranking." },
+  { task: "Keep only chosen messages or a range", start: "MicroToolsHQ or another listing that explicitly describes selection", href: "/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/", caveat: "Selection controls are vendor-described. Confirm the exact product identity and inspect the generated file." },
+  { task: "Automatically archive several AI services", start: "Carry or AI Toolbox", href: "/tools/chatgpt-export-reference/products/carry/", caveat: "Compare update cadence, platform support, pricing, local/server handling, and how to export your archive later." },
+  { task: "Back up project instructions, files, or broad ChatGPT scope", start: "Tailsgate listing or OpenAI account export", href: "/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/", caveat: "Project and account export claims have not been independently tested for completeness; OpenAI account export eligibility varies." },
+  { task: "Share a conversation with another person", start: "OpenAI shared conversation links", href: "/notes/chatgpt-shared-links-vs-local-export/", caveat: "A shared link is a viewing mechanism, not a private local backup. Review access and content before sharing." },
+  { task: "Run a script and inspect its implementation", start: "Open-source bulk exporter repository", href: "/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/", caveat: "Review the code and current maintenance state. Authenticated web endpoints can change, and large exports or attachments may fail." },
+  { task: "Make a PDF", start: "Compare browser print with tools that explicitly list PDF", href: "/notes/save-chatgpt-conversation-as-pdf/", caveat: "A PDF output option does not establish image, table, citation, or long-thread fidelity. Some tools document server processing for PDF." }
+];
+
+const referenceRoutes = new Map([
+  ["Session Saver", "/tools/session-saver/"],
+  ["ChatGPT Extensions experimental exporter", "/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-extensions/"],
+  ["MicroToolsHQ ChatGPT Exporter", "/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/"],
+  ["Tailsgate ChatGPT Exporter", "/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/"],
+  ["Full-history/Projects ChatGPT Exporter", "/tools/chatgpt-export-reference/products/chatgpt-exporter-full-history-projects/"],
+  ["ExportGPT", "/tools/chatgpt-export-reference/products/exportgpt/"],
+  ["ChatGPTExporter.com ChatGPT Exporter", "/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-exporter-com/"],
+  ["Carry", "/tools/chatgpt-export-reference/products/carry/"],
+  ["AI Toolbox", "/tools/chatgpt-export-reference/products/ai-toolbox/"],
+  ["Neo Cortex AI Chat Exporter", "/tools/chatgpt-export-reference/products/ai-chat-exporter-neo-cortex/"],
+  ["ai-exporter.github.io AI Chat Exporter", "/tools/chatgpt-export-reference/products/ai-chat-exporter-ai-exporter-github/"],
+  ["SaveAI AI Exporter", "/tools/chatgpt-export-reference/products/ai-exporter-saveai/"],
+  ["ChatExports", "/tools/chatgpt-export-reference/products/chatexports-local-converter/"],
+  ["pionxzh ChatGPT Exporter userscript", "/tools/chatgpt-export-reference/products/chatgpt-exporter-pionxzh/"],
+  ["Open-source ChatGPT Bulk Exporter", "/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/"],
+  ["OpenAI native export", "/tools/chatgpt-export-reference/methods/openai-account-data-export/"],
+  ["OpenAI account export", "/tools/chatgpt-export-reference/methods/openai-account-data-export/"],
+  ["Other profiled extensions", "/tools/chatgpt-export-reference/compare/#capability-table"]
+]);
+const referenceRoute = (name) => referenceRoutes.get(name) || "/tools/chatgpt-export-reference/";
+
+const formatRows = [
+  { name: "Session Saver", outputs: "TXT", rich: "Q&A text; exact attachment, canvas, citation, and remote-image fidelity is not specified", evidence: "Vendor documentation; no comparative live test" },
+  { name: "ChatGPT Extensions experimental exporter", outputs: "PDF, Word, Markdown, HTML, TXT, JSON", rich: "Common structures listed; remote images unavailable; hidden branches and Canvas excluded", evidence: "Store listing claims" },
+  { name: "MicroToolsHQ ChatGPT Exporter", outputs: "PDF, Word, Markdown, TXT, JSON, CSV, additional web/image formats", rich: "Code, tables, math, images, links, sources, and citations claimed", evidence: "Store/help claims; no output inspection" },
+  { name: "Tailsgate ChatGPT Exporter", outputs: "PDF, Markdown, JSON, ZIP", rich: "Project files, uploads, generated images, code, tables, and sources claimed", evidence: "Store listing claims" },
+  { name: "Full-history/Projects ChatGPT Exporter", outputs: "Markdown and JSON; optional files/images", rich: "Attachment downloads described; formatting fidelity not measured", evidence: "Store listing claims" },
+  { name: "ExportGPT", outputs: "Markdown, screenshot, PDF, HTML, Excel among listed formats", rich: "Image content and shared links claimed; fidelity not tested", evidence: "Store listing claims; full format list unknown" },
+  { name: "ChatGPTExporter.com ChatGPT Exporter", outputs: "PDF, Markdown, TXT, CSV, JSON, clipboard", rich: "Code, tables, math and citations claimed; PDF uses a server-rendering step", evidence: "Store listing claims" },
+  { name: "Carry", outputs: "Markdown archive; PDF/Markdown conversion of OpenAI ZIP in separate tools", rich: "Chats, projects, and files described; conversion is a distinct workflow", evidence: "Vendor pages" },
+  { name: "AI Toolbox", outputs: "TXT; paid Markdown, JSON, PDF, ZIP options", rich: "Multiple AI services and bulk exports described; format-by-format fidelity unknown", evidence: "Vendor pages" },
+  { name: "Neo Cortex AI Chat Exporter", outputs: "PDF, Markdown, JSON, plain text", rich: "Code, math, tables, images, long chats, and batch archive claimed", evidence: "Store listing claims; PDF renderer disclosed" },
+  { name: "ai-exporter.github.io AI Chat Exporter", outputs: "PDF, Markdown, JSON, clipboard", rich: "Active-conversation scroll and formatting claims; not output-tested", evidence: "Store listing claims" },
+  { name: "SaveAI AI Exporter", outputs: "PDF, Word, Markdown, JSON, TXT, images", rich: "Math, code, tables, mixed image/text, deep research, and share links claimed", evidence: "Store listing claims" },
+  { name: "ChatExports", outputs: "R2 review recorded Markdown, DOCX, PDF, CSV", rich: "Individual documents or one merged file from account ZIP; live page may change", evidence: "Prior R2 direct review and vendor page" },
+  { name: "pionxzh ChatGPT Exporter userscript", outputs: "Text, PNG screenshot, Markdown, HTML, JSON", rich: "Export All for many conversations; exact long-chat limits not stated", evidence: "Repository README; no code/output audit" },
+  { name: "Open-source ChatGPT Bulk Exporter", outputs: "Markdown, JSON, HTML, attachments in ZIP", rich: "Project/chat/date filtering described; large-export and attachment limits noted", evidence: "Repository README; no live run" },
+  { name: "OpenAI native export", outputs: "ZIP containing conversation JSON and HTML viewer", rich: "Account data archive; package details can change", evidence: "Official OpenAI documentation" }
+];
+
+const longChatRows = [
+  { name: "Session Saver", behavior: "Vendor says dynamically loaded older conversation content is actively collected; inspect the result for omissions. Product page reports one manual 584-pair export, not a guarantee.", evidence: "Vendor-reported example; R6 2.67 fixture is synthetic and not a live reliability test" },
+  { name: "ChatGPT Extensions experimental exporter", behavior: "Listing says it scrolls through the current branch and advises checking the beginning and end; no completeness benchmark.", evidence: "Vendor-stated capture method; no output test" },
+  { name: "Neo Cortex AI Chat Exporter", behavior: "Listing claims very long chats export completely and that the extension processes them automatically.", evidence: "Vendor claim only; no comparative test" },
+  { name: "ai-exporter.github.io AI Chat Exporter", behavior: "Listing says it automatically scrolls the active chat container; no maximum length or completeness result.", evidence: "Vendor claim only; no test" },
+  { name: "SaveAI AI Exporter", behavior: "Listing claims complete export of very long conversations; no measured result supplied.", evidence: "Vendor claim only; no test" },
+  { name: "OpenAI account export", behavior: "Account archive rather than current visible chat capture; delivery may take up to seven days.", evidence: "Official documentation; no account export requested" },
+  { name: "Other profiled extensions", behavior: "No long-chat method or completeness result was established in the reviewed public sources.", evidence: "Unknown from reviewed sources; not a confirmed limitation" }
+];
+
+const privacyRows = [
+  { name: "Session Saver", href: "/tools/session-saver/", statement: "Vendor says local chat processing; optional consent-based telemetry host permission.", store: "R6 manifest lists activeTab, scripting, storage, unlimitedStorage; Store declares user activity and website content.", limit: "No live network trace; optional telemetry is content-free by code/unit-test review in R6." },
+  { name: "AI Toolbox", href: "/tools/chatgpt-export-reference/products/ai-toolbox/", statement: "Feature-specific: vendor says most chat handling is local, while PDF export and selected context/summary functions can send text to services.", store: "Store disclosure includes personal/communication/site-related data categories.", limit: "No independent feature-level network audit." },
+  { name: "Carry", href: "/tools/chatgpt-export-reference/products/carry/", statement: "Vendor says chat content remains local; separate compatibility, usage-count, and license flows are documented.", store: "Store developer disclosure says it will not collect/use data.", limit: "No independent audit of local processing or optional telemetry behavior." },
+  { name: "MicroToolsHQ", href: "/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/", statement: "Vendor says conversion occurs in browser and chat text is not sent to its server.", store: "Store lists personally identifiable and authentication information.", limit: "Exact permissions and network behavior not inspected." },
+  { name: "Tailsgate", href: "/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/", statement: "Vendor says backup and search index are local; listing describes a license check.", store: "Store lists personal identification, authentication, web history, and activity.", limit: "No independent audit; exact permissions not reviewed." },
+  { name: "Full-history/Projects ChatGPT Exporter", href: "/tools/chatgpt-export-reference/products/chatgpt-exporter-full-history-projects/", statement: "Vendor says files are written to a local folder and nothing is sent to the developer.", store: "Chrome Web Store says the developer declares it will not collect or use data.", limit: "No install, permission grant, or runtime network review." },
+  { name: "ChatGPT Extensions experimental exporter", href: "/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-extensions/", statement: "Vendor says no conversation upload or telemetry.", store: "Listing declares all-sites host access for an experimental build and says capture is restricted to supported chat domains.", limit: "No install, permission prompt, or network test." },
+  { name: "ExportGPT", href: "/tools/chatgpt-export-reference/products/exportgpt/", statement: "Processing location was not established in reviewed product sources.", store: "Store lists website content and developer declarations against sale/unrelated use.", limit: "Exact permission set and format-specific data path not reviewed." },
+  { name: "Neo Cortex AI Chat Exporter", href: "/tools/chatgpt-export-reference/products/ai-chat-exporter-neo-cortex/", statement: "Vendor says text formats are local and PDF HTML is sent for in-memory server rendering, then not stored.", store: "Store declaration says developer will not collect/use data.", limit: "These statements need feature-specific interpretation; no network trace." },
+  { name: "ai-exporter.github.io AI Chat Exporter", href: "/tools/chatgpt-export-reference/products/ai-chat-exporter-ai-exporter-github/", statement: "Vendor says local processing and no data upload.", store: "Store lists user activity and website content.", limit: "Store categories do not establish network transfer; no trace performed." },
+  { name: "SaveAI AI Exporter", href: "/tools/chatgpt-export-reference/products/ai-exporter-saveai/", statement: "Reviewed listing does not map each feature to a processing location.", store: "Store lists personally identifiable information, user activity, and website content.", limit: "No independent data-flow audit." },
+  { name: "ChatGPTExporter.com exporter", href: "/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-exporter-com/", statement: "Vendor says most text formats run in browser; PDF uses temporary server processing and is then deleted.", store: "Store lists personal identification information.", limit: "Deletion and local processing are vendor claims; no audit." },
+  { name: "ChatExports local converter", href: "/tools/chatgpt-export-reference/products/chatexports-local-converter/", statement: "Vendor page says conversion runs locally in the browser after an OpenAI ZIP is provided.", store: "Not a browser extension.", limit: "No network audit; archive itself may contain account-level personal content." },
+  { name: "pionxzh ChatGPT Exporter userscript", href: "/tools/chatgpt-export-reference/products/chatgpt-exporter-pionxzh/", statement: "No feature-specific network/privacy statement was established from the reviewed README.", store: "Not a Store extension; requires a user-script manager on a signed-in page.", limit: "No code or network audit; inspect script source before running." },
+  { name: "Open-source ChatGPT Bulk Exporter", href: "/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/", statement: "Repository says it runs with the signed-in session and does not send conversation data to its project server.", store: "Not a Store extension.", limit: "README claim only; no code or network audit." },
+  { name: "OpenAI account export", href: "/tools/chatgpt-export-reference/methods/openai-account-data-export/", statement: "Official account ZIP downloaded by the user.", store: "Not an extension; no extension permission set.", limit: "Archive can include broader account data; eligibility and contents depend on account context." }
+];
+const structuredData = { "@context": "https://schema.org", "@type": "WebPage", name: "Compare ChatGPT Export Methods by Scope, Selection, and Privacy", description: "Compare native account export, single-chat exporters, selective-message tools, automatic archives, and open-source methods using sourced claims and explicit unknowns.", url: "https://getmanov.com/tools/chatgpt-export-reference/compare/", inLanguage: "en" };
+---
+
+<CategoryReferenceLayout
+  structuredData={structuredData}
+  title="Compare ChatGPT Export Methods by Scope, Selection, and Privacy"
+  description="Compare native account export, single-chat exporters, selective-message tools, automatic archives, and open-source methods using sourced claims and explicit unknowns."
+  canonical="/tools/chatgpt-export-reference/compare/"
+>
+  <div class="reference-content">
+    <header>
+      <p class="ref-eyebrow">Scenario comparison · checked 5 December 2026</p>
+      <h1>Compare export methods by scope, selection, format, and handling</h1>
+      <p class="ref-lede">There is no single best export workflow for every job. This comparison shows what the reviewed sources say each method is designed to do, then marks where live performance remains unknown.</p>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/tools/chatgpt-export-reference/">Back to the knowledge center</a>
+        <a class="ref-pill" href="#scenario-map">Choose by scenario</a>
+        <a class="ref-pill" href="#capability-table">Open capability table</a>
+        <a class="ref-pill" href="#formats">Format matrix</a>
+        <a class="ref-pill" href="#long-chat">Long-chat evidence</a>
+        <a class="ref-pill" href="#privacy">Privacy matrix</a>
+      </div>
+    </header>
+
+    <aside class="ref-callout">
+      <h2>Evidence boundary</h2>
+      <p>{reference.disclosure}</p>
+      <p>{reference.evidenceBoundary}</p>
+      <p class="ref-meta">The table summarizes official documentation, vendor claims, and repository statements. It does not rank tested export completeness or security.</p>
+    </aside>
+
+    <section class="ref-section" id="scenario-map">
+      <p class="ref-eyebrow">Task-first selection</p>
+      <h2>Reasonable starting points by user need</h2>
+      <div class="ref-table-wrap">
+        <table>
+          <thead><tr><th>User need</th><th>Starting point from documented scope</th><th>What to check</th></tr></thead>
+          <tbody>
+            {scenarios.map((scenario) => <tr><td>{scenario.task}</td><td><a href={scenario.href}>{scenario.start}</a></td><td>{scenario.caveat}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ref-section" id="capability-table">
+      <p class="ref-eyebrow">Capability reference</p>
+      <h2>What each source says the method covers</h2>
+      <div class="ref-table-wrap">
+        <table>
+          <thead><tr><th>Product or method</th><th>Scope</th><th>Selection</th><th>Formats</th><th>Privacy or handling source</th><th>Evidence status</th></tr></thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr>
+                <td><a href={row.href}>{row.name}</a></td>
+                <td>{row.scope}</td>
+                <td>{row.selection}</td>
+                <td>{row.formats}</td>
+                <td>{row.privacy}</td>
+                <td>{row.evidence}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="ref-meta">“Vendor-stated” describes the source of a capability claim, not independent verification. “Not stated” and “unknown” must not be read as “unsupported” or “unsafe.”</p>
+    </section>
+
+    <section class="ref-section" id="formats">
+      <p class="ref-eyebrow">Format compatibility matrix</p>
+      <h2>Output labels and rich-content claims</h2>
+      <div class="ref-table-wrap">
+        <table>
+          <thead><tr><th>Product or method</th><th>Formats listed</th><th>Rich content and scope notes</th><th>Evidence</th></tr></thead>
+          <tbody>{formatRows.map((row) => <tr><td><a href={referenceRoute(row.name)}>{row.name}</a></td><td>{row.outputs}</td><td>{row.rich}</td><td>{row.evidence}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="ref-meta">A format being listed does not establish fidelity. Inspect output for images, file references, math, code, tables, citations, message order, and missing middle content.</p>
+    </section>
+
+    <section class="ref-section" id="long-chat">
+      <p class="ref-eyebrow">Long-chat compatibility reference</p>
+      <h2>What is documented about long conversations</h2>
+      <div class="ref-table-wrap">
+        <table>
+          <thead><tr><th>Product or method</th><th>Documented behavior</th><th>Evidence boundary</th></tr></thead>
+          <tbody>{longChatRows.map((row) => <tr><td><a href={referenceRoute(row.name)}>{row.name}</a></td><td>{row.behavior}</td><td>{row.evidence}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="ref-meta">A vendor's scrolling or completeness statement is not equivalent to a test with known first, middle, and final markers. R6's Session Saver fixture result remains synthetic; it does not validate current production behavior against competitors.</p>
+    </section>
+
+    <section class="ref-section" id="privacy">
+      <p class="ref-eyebrow">Privacy and permissions matrix</p>
+      <h2>Separate vendor handling statements from Store disclosure</h2>
+      <div class="ref-table-wrap">
+        <table>
+          <thead><tr><th>Product or method</th><th>Vendor statement</th><th>Store disclosure or permission evidence</th><th>What remains unknown</th></tr></thead>
+          <tbody>{privacyRows.map((row) => <tr><td><a href={row.href}>{row.name}</a></td><td>{row.statement}</td><td>{row.store}</td><td>{row.limit}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="ref-meta">A Store handling category is not a packet trace, and a vendor local-processing statement is not an independent audit. Compare the specific format and feature you intend to use.</p>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Privacy-sensitive workflows</p>
+      <h2>Check the specific operation, not only a broad privacy slogan</h2>
+      <div class="ref-grid">
+        <article class="ref-card"><h3>Local generation</h3><p>A vendor may say an export is generated in-browser. Check whether PDF conversion, summaries, syncing, activation, or compatibility checks follow a different network path.</p></article>
+        <article class="ref-card"><h3>Store disclosures</h3><p>Chrome Web Store data disclosures identify categories an extension may handle. They are not a packet capture, source-code audit, or proof that every feature sends content.</p></article>
+        <article class="ref-card"><h3>Account archives</h3><p>An official ZIP can include more than the conversation you need. Keep the archive private, understand which account it came from, and do not treat it as an automatic restore point.</p></article>
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Useful source pages</p>
+      <h2>Verify current limits at the primary source</h2>
+      <ul class="ref-source-list">
+        {reference.sources.map((source) => (
+          <li><a href={source.url} rel="noreferrer">{source.title}</a><span class="ref-meta"> · {source.kind} · checked {source.checkedAt}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Existing how-to pages</p>
+      <h2>Use the established workflow guides for step-by-step instructions</h2>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/notes/chatgpt-data-export-vs-single-chat-export/">Account archive vs one chat</a>
+        <a class="ref-pill" href="/notes/chatgpt-export-formats-txt-markdown-pdf-json/">Choose a format</a>
+        <a class="ref-pill" href="/notes/chatgpt-shared-links-vs-local-export/">Shared links and local copies</a>
+        <a class="ref-pill" href="/notes/is-chatgpt-export-extension-safe/">Extension privacy</a>
+        <a class="ref-pill" href="/notes/export-long-chatgpt-chats/">Long-chat troubleshooting</a>
+      </div>
+    </section>
+  </div>
+</CategoryReferenceLayout>

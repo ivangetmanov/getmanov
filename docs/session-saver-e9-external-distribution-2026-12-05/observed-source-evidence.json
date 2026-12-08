@@ -1,0 +1,794 @@
+{
+  "export_title": "Selected external-source evidence reused for E9",
+  "prepared_date": "2026-12-05",
+  "source_files": [
+    "docs/session-saver-ai-search-baseline-2026-12-04/source-frequency.csv",
+    "docs/session-saver-ai-search-baseline-2026-12-04/observed-source-register.csv",
+    "docs/session-saver-ai-search-baseline-2026-12-04/raw-responses.jsonl"
+  ],
+  "selection_note": "This is a narrow export of relevant existing R3 records, not a new benchmark or a complete copy of the R3 dataset. Blank source URLs and capture limits are preserved as recorded.",
+  "selected_source_frequency_rows": [
+    {
+      "domain": "getmanov.com",
+      "source_card_occurrence_count": "6",
+      "source_card_response_count": "6",
+      "explicit_citation_occurrence_count": "4",
+      "explicit_citation_response_count": "4",
+      "runs": "R-001; R-004; R-005; R-007; R-009; R-011",
+      "observed_titles": "ChatGPT Session Saver - Save and Export Long ChatGPT Conversations | How Researchers Can Save ChatGPT Conversations as Structured Notes | How to Export Long ChatGPT Chats Without Losing Context | How to Export a Single ChatGPT Conversation (One Chat Only) | How to Reuse Long ChatGPT Conversations Without Losing …"
+    },
+    {
+      "domain": "medium.com",
+      "source_card_occurrence_count": "4",
+      "source_card_response_count": "4",
+      "explicit_citation_occurrence_count": "3",
+      "explicit_citation_response_count": "3",
+      "runs": "R-001; R-003; R-004; R-005",
+      "observed_titles": "Adi Leviim exporter guide | I Tried 3 Ways to Save My ChatGPT Chats | I Tried 3 Ways to Save My ChatGPT Chats, Only One Worked | Stop Exporting Your Whole ChatGPT Account to Save One …"
+    },
+    {
+      "domain": "reddit.com",
+      "source_card_occurrence_count": "4",
+      "source_card_response_count": "4",
+      "explicit_citation_occurrence_count": "3",
+      "explicit_citation_response_count": "3",
+      "runs": "R-001; R-004; R-005; R-011",
+      "observed_titles": "Best practices for exporting text without ChatGPT … | OpenAI has made it impossible to copy or save your own long ChatGPT conversations | r/ChatGPT | r/ChatGPTPro | Есть ли способ скачать или сохранить всю ветку разговора?"
+    },
+    {
+      "domain": "youtube.com",
+      "source_card_occurrence_count": "3",
+      "source_card_response_count": "3",
+      "explicit_citation_occurrence_count": "1",
+      "explicit_citation_response_count": "1",
+      "runs": "R-001; R-004; R-005",
+      "observed_titles": "How To Save ChatGPT Conversation as PDF (2026) | Tactiq: How to Export ChatGPT Conversations | Tutorials by Manizha & Ryan"
+    },
+    {
+      "domain": "chromewebstore.google.com",
+      "source_card_occurrence_count": "3",
+      "source_card_response_count": "1",
+      "explicit_citation_occurrence_count": "0",
+      "explicit_citation_response_count": "0",
+      "runs": "R-009",
+      "observed_titles": "ChatGPT Saver - Chrome Web Store | ChatGPT Session Saver - Chrome Web Store | SAVE ChatGPT - Chrome Web Store"
+    },
+    {
+      "domain": "community.openai.com",
+      "source_card_occurrence_count": "2",
+      "source_card_response_count": "2",
+      "explicit_citation_occurrence_count": "0",
+      "explicit_citation_response_count": "0",
+      "runs": "R-001; R-005",
+      "observed_titles": "Better tools for long ChatGPT conversations | Save an Individual Chat as TXT or Markdown"
+    },
+    {
+      "domain": "github.com",
+      "source_card_occurrence_count": "1",
+      "source_card_response_count": "1",
+      "explicit_citation_occurrence_count": "0",
+      "explicit_citation_response_count": "0",
+      "runs": "R-009",
+      "observed_titles": "GitHub - AdamantLife/ChatGPTDownloader"
+    }
+  ],
+  "selected_source_register_rows": [
+    {
+      "domain": "bestaifor.com",
+      "title": "ChatGPT Session Saver: Pricing, Features & Alternatives",
+      "observed_url": "",
+      "url_note": "Google redirect destination not exposed",
+      "appearance_types": "answer-linked citation; source card",
+      "benchmark_sets": "branded_diagnostic",
+      "run_ids": "R-012; R-013"
+    },
+    {
+      "domain": "chromewebstore.google.com",
+      "title": "ChatGPT Saver - Chrome Web Store",
+      "observed_url": "https://chromewebstore.google.com/detail/chatgpt-saver/olpladkgihgfigoncklfngjkadklakhk?hl=en",
+      "url_note": "",
+      "appearance_types": "visible source card",
+      "benchmark_sets": "core",
+      "run_ids": "R-009"
+    },
+    {
+      "domain": "chromewebstore.google.com",
+      "title": "ChatGPT Session Saver",
+      "observed_url": "https://chromewebstore.google.com/detail/chatgpt-session-saver/negkdfmbiophoipcalliiemalkghlidj",
+      "url_note": "",
+      "appearance_types": "answer-linked citation; source card",
+      "benchmark_sets": "branded_diagnostic",
+      "run_ids": "R-012; R-013"
+    },
+    {
+      "domain": "chromewebstore.google.com",
+      "title": "ChatGPT Session Saver - Chrome Web Store",
+      "observed_url": "https://chromewebstore.google.com/detail/chatgpt-session-saver/negkdfmbiophoipcalliiemalkghlidj",
+      "url_note": "",
+      "appearance_types": "visible source card",
+      "benchmark_sets": "core",
+      "run_ids": "R-009"
+    },
+    {
+      "domain": "chromewebstore.google.com",
+      "title": "SAVE ChatGPT - Chrome Web Store",
+      "observed_url": "https://chromewebstore.google.com/detail/save-chatgpt/egmmhlahomiohkoblfejlaifdngflgjl?hl=en",
+      "url_note": "",
+      "appearance_types": "visible source card",
+      "benchmark_sets": "core",
+      "run_ids": "R-009"
+    },
+    {
+      "domain": "community.openai.com",
+      "title": "Better tools for long ChatGPT conversations",
+      "observed_url": "",
+      "url_note": "",
+      "appearance_types": "related source card",
+      "benchmark_sets": "core",
+      "run_ids": "R-001"
+    },
+    {
+      "domain": "community.openai.com",
+      "title": "Save an Individual Chat as TXT or Markdown",
+      "observed_url": "",
+      "url_note": "",
+      "appearance_types": "answer citation/source card",
+      "benchmark_sets": "core",
+      "run_ids": "R-005"
+    },
+    {
+      "domain": "getmanov.com",
+      "title": "ChatGPT Session Saver - Save and Export Long ChatGPT Conversations",
+      "observed_url": "https://getmanov.com/tools/session-saver/",
+      "url_note": "",
+      "appearance_types": "visible source card",
+      "benchmark_sets": "core",
+      "run_ids": "R-009"
+    },
+    {
+      "domain": "getmanov.com",
+      "title": "How Researchers Can Save ChatGPT Conversations as Structured Notes",
+      "observed_url": "https://getmanov.com/notes/researchers-save-chatgpt-conversations-structured-notes/",
+      "url_note": "",
+      "appearance_types": "answer-linked citation",
+      "benchmark_sets": "core",
+      "run_ids": "R-007"
+    },
+    {
+      "domain": "getmanov.com",
+      "title": "How to Export Long ChatGPT Chats Without Losing Context",
+      "observed_url": "https://getmanov.com/notes/export-long-chatgpt-chats/",
+      "url_note": "",
+      "appearance_types": "AI Overview citation; AI Overview source card; answer citation/source card; answer-linked citation; source card; source snippet; not answer-body mention",
+      "benchmark_sets": "branded_diagnostic; core; supplemental_unregistered",
+      "run_ids": "R-004; R-005; R-013; R-014; R-015"
+    },
+    {
+      "domain": "getmanov.com",
+      "title": "How to Export a Single ChatGPT Conversation (One Chat Only)",
+      "observed_url": "https://getmanov.com/notes/export-single-chatgpt-conversation/",
+      "url_note": "",
+      "appearance_types": "answer-linked citation; source card",
+      "benchmark_sets": "core",
+      "run_ids": "R-011"
+    },
+    {
+      "domain": "getmanov.com",
+      "title": "How to Reuse Long ChatGPT Conversations Without Losing …",
+      "observed_url": "https://getmanov.com/notes/why-long-chatgpt-chats-are-hard-to-reuse-later/",
+      "url_note": "",
+      "appearance_types": "related source card",
+      "benchmark_sets": "core",
+      "run_ids": "R-001"
+    },
+    {
+      "domain": "getmanov.com",
+      "title": "Is It Safe to Use a ChatGPT Export Extension?",
+      "observed_url": "",
+      "url_note": "Exact URL path hidden behind Google redirect",
+      "appearance_types": "answer-linked citation; source card",
+      "benchmark_sets": "branded_diagnostic",
+      "run_ids": "R-013"
+    },
+    {
+      "domain": "getmanov.com",
+      "title": "Save and Export Long ChatGPT Conversations",
+      "observed_url": "https://getmanov.com/tools/session-saver/",
+      "url_note": "",
+      "appearance_types": "answer-linked citation",
+      "benchmark_sets": "branded_diagnostic",
+      "run_ids": "R-012"
+    },
+    {
+      "domain": "getmanov.com",
+      "title": "Save and Export Long ChatGPT Conversations - Ivan Getmanov",
+      "observed_url": "https://getmanov.com/tools/session-saver/",
+      "url_note": "",
+      "appearance_types": "source card",
+      "benchmark_sets": "branded_diagnostic",
+      "run_ids": "R-012"
+    },
+    {
+      "domain": "github.com",
+      "title": "GitHub - AdamantLife/ChatGPTDownloader",
+      "observed_url": "https://github.com/AdamantLife/ChatGPTDownloader",
+      "url_note": "",
+      "appearance_types": "visible source card",
+      "benchmark_sets": "core",
+      "run_ids": "R-009"
+    },
+    {
+      "domain": "medium.com",
+      "title": "Adi Leviim exporter guide",
+      "observed_url": "",
+      "url_note": "Google redirect destination not exposed",
+      "appearance_types": "AI Overview source card; answer citation/source card; answer-linked citation",
+      "benchmark_sets": "core; supplemental_unregistered",
+      "run_ids": "R-004; R-005; R-014"
+    },
+    {
+      "domain": "medium.com",
+      "title": "I Tried 3 Ways to Save My ChatGPT Chats",
+      "observed_url": "",
+      "url_note": "",
+      "appearance_types": "source card",
+      "benchmark_sets": "supplemental_unregistered",
+      "run_ids": "R-015"
+    },
+    {
+      "domain": "medium.com",
+      "title": "I Tried 3 Ways to Save My ChatGPT Chats",
+      "observed_url": "https://medium.com/@adi_leviim/i-tried-3-ways-to-save-my-chatgpt-chats-only-one-worked-b3140d90ea05",
+      "url_note": "",
+      "appearance_types": "answer-linked citation",
+      "benchmark_sets": "core",
+      "run_ids": "R-003"
+    },
+    {
+      "domain": "medium.com",
+      "title": "I Tried 3 Ways to Save My ChatGPT Chats, Only One Worked",
+      "observed_url": "",
+      "url_note": "",
+      "appearance_types": "source card",
+      "benchmark_sets": "core",
+      "run_ids": "R-005"
+    },
+    {
+      "domain": "medium.com",
+      "title": "I Tried 3 Ways to Save My ChatGPT Chats, Only One Worked",
+      "observed_url": "https://medium.com/@adi_leviim/i-tried-3-ways-to-save-my-chatgpt-chats-only-one-worked-b3140d90ea05",
+      "url_note": "",
+      "appearance_types": "source_panel",
+      "benchmark_sets": "core",
+      "run_ids": "R-003"
+    },
+    {
+      "domain": "medium.com",
+      "title": "Stop Exporting Your Whole ChatGPT Account to Save One …",
+      "observed_url": "",
+      "url_note": "Google redirect destination not exposed",
+      "appearance_types": "answer-linked citation; related source card",
+      "benchmark_sets": "core",
+      "run_ids": "R-001"
+    },
+    {
+      "domain": "reddit.com",
+      "title": "Best practices for exporting text without ChatGPT …",
+      "observed_url": "",
+      "url_note": "",
+      "appearance_types": "related source card",
+      "benchmark_sets": "core",
+      "run_ids": "R-001"
+    },
+    {
+      "domain": "reddit.com",
+      "title": "OpenAI has made it impossible to copy or save your own long ChatGPT conversations",
+      "observed_url": "",
+      "url_note": "",
+      "appearance_types": "source card",
+      "benchmark_sets": "core",
+      "run_ids": "R-004; R-005"
+    },
+    {
+      "domain": "reddit.com",
+      "title": "r/ChatGPT",
+      "observed_url": "",
+      "url_note": "Google redirect destination not exposed",
+      "appearance_types": "AI Overview source card; answer-linked citation",
+      "benchmark_sets": "core; supplemental_unregistered",
+      "run_ids": "R-004; R-005; R-014"
+    },
+    {
+      "domain": "reddit.com",
+      "title": "r/ChatGPTPro",
+      "observed_url": "",
+      "url_note": "Google redirect destination not exposed",
+      "appearance_types": "answer-linked citation",
+      "benchmark_sets": "core",
+      "run_ids": "R-001"
+    },
+    {
+      "domain": "reddit.com",
+      "title": "Есть ли способ скачать или сохранить всю ветку разговора?",
+      "observed_url": "",
+      "url_note": "",
+      "appearance_types": "source card",
+      "benchmark_sets": "core",
+      "run_ids": "R-011"
+    },
+    {
+      "domain": "youtube.com",
+      "title": "How To Save ChatGPT Conversation as PDF (2026)",
+      "observed_url": "",
+      "url_note": "",
+      "appearance_types": "related source card",
+      "benchmark_sets": "core",
+      "run_ids": "R-001"
+    },
+    {
+      "domain": "youtube.com",
+      "title": "Tactiq tutorial",
+      "observed_url": "",
+      "url_note": "",
+      "appearance_types": "AI Overview source card",
+      "benchmark_sets": "supplemental_unregistered",
+      "run_ids": "R-014"
+    },
+    {
+      "domain": "youtube.com",
+      "title": "Tactiq: How to Export ChatGPT Conversations",
+      "observed_url": "",
+      "url_note": "",
+      "appearance_types": "answer citation/source card",
+      "benchmark_sets": "core",
+      "run_ids": "R-004; R-005"
+    },
+    {
+      "domain": "youtube.com",
+      "title": "Tutorials by Manizha & Ryan",
+      "observed_url": "",
+      "url_note": "Google redirect destination not exposed",
+      "appearance_types": "answer-linked citation",
+      "benchmark_sets": "core",
+      "run_ids": "R-001"
+    }
+  ],
+  "selected_run_source_records": [
+    {
+      "run_id": "R-001",
+      "prompt_id": "SS-C01-en",
+      "benchmark_set": "core",
+      "product": "Google AI Mode",
+      "observation_time": "2026-12-04T19:57:41.236+01:00",
+      "exact_prompt": "I have a long ChatGPT conversation I want to keep as readable, searchable notes without exporting my whole account. What are my options?",
+      "source_cards": [
+        {
+          "domain": "medium.com",
+          "title": "Stop Exporting Your Whole ChatGPT Account to Save One …",
+          "url": "",
+          "kind": "related source card",
+          "url_note": ""
+        },
+        {
+          "domain": "community.openai.com",
+          "title": "Better tools for long ChatGPT conversations",
+          "url": "",
+          "kind": "related source card",
+          "url_note": ""
+        },
+        {
+          "domain": "reddit.com",
+          "title": "Best practices for exporting text without ChatGPT …",
+          "url": "",
+          "kind": "related source card",
+          "url_note": ""
+        },
+        {
+          "domain": "youtube.com",
+          "title": "How To Save ChatGPT Conversation as PDF (2026)",
+          "url": "",
+          "kind": "related source card",
+          "url_note": ""
+        },
+        {
+          "domain": "getmanov.com",
+          "title": "How to Reuse Long ChatGPT Conversations Without Losing …",
+          "url": "https://getmanov.com/notes/why-long-chatgpt-chats-are-hard-to-reuse-later/",
+          "kind": "related source card",
+          "url_note": ""
+        }
+      ],
+      "explicit_citations": [
+        {
+          "domain": "medium.com",
+          "title": "Stop Exporting Your Whole ChatGPT Account to Save One …",
+          "url": "",
+          "kind": "answer-linked citation",
+          "url_note": "Google redirect destination not exposed"
+        },
+        {
+          "domain": "reddit.com",
+          "title": "r/ChatGPTPro",
+          "url": "",
+          "kind": "answer-linked citation",
+          "url_note": "Google redirect destination not exposed"
+        },
+        {
+          "domain": "youtube.com",
+          "title": "Tutorials by Manizha & Ryan",
+          "url": "",
+          "kind": "answer-linked citation",
+          "url_note": "Google redirect destination not exposed"
+        }
+      ],
+      "product_mentioned": false,
+      "positive_recommendation": false,
+      "landing_page_source_card": false,
+      "landing_page_explicit_citation": false,
+      "capture_note": "Normalized transcript from visible UI/AX capture and contemporaneous notes; line breaks/tables normalized to Markdown; some answer details may be condensed; not a verbatim export. Source links/cards stored separately."
+    },
+    {
+      "run_id": "R-003",
+      "prompt_id": "SS-C01-en",
+      "benchmark_set": "core",
+      "product": "Gemini",
+      "observation_time": "2026-12-04T19:54:00+01:00/2026-12-04T20:06:00+01:00",
+      "exact_prompt": "I have a long ChatGPT conversation I want to keep as readable, searchable notes without exporting my whole account. What are my options?",
+      "source_cards": [
+        {
+          "domain": "medium.com",
+          "title": "I Tried 3 Ways to Save My ChatGPT Chats, Only One Worked",
+          "url": "https://medium.com/@adi_leviim/i-tried-3-ways-to-save-my-chatgpt-chats-only-one-worked-b3140d90ea05",
+          "kind": "source_panel",
+          "url_note": ""
+        }
+      ],
+      "explicit_citations": [
+        {
+          "domain": "medium.com",
+          "title": "I Tried 3 Ways to Save My ChatGPT Chats",
+          "url": "https://medium.com/@adi_leviim/i-tried-3-ways-to-save-my-chatgpt-chats-only-one-worked-b3140d90ea05",
+          "kind": "answer-linked citation",
+          "url_note": ""
+        }
+      ],
+      "product_mentioned": false,
+      "positive_recommendation": false,
+      "landing_page_source_card": false,
+      "landing_page_explicit_citation": false,
+      "capture_note": "Normalized transcript from visible UI/AX capture and contemporaneous notes; line breaks/tables normalized to Markdown; some answer details may be condensed; not a verbatim export. Source links/cards stored separately."
+    },
+    {
+      "run_id": "R-004",
+      "prompt_id": "SS-C04-en",
+      "benchmark_set": "core",
+      "product": "Google AI Mode",
+      "observation_time": "2026-12-04T20:00:42.223+01:00",
+      "exact_prompt": "My long ChatGPT conversation loads older messages only as I scroll. How can I save the whole Q&A without manually copying hundreds of messages?",
+      "source_cards": [
+        {
+          "domain": "reddit.com",
+          "title": "OpenAI has made it impossible to copy or save your own long ChatGPT conversations",
+          "url": "",
+          "kind": "source card",
+          "url_note": ""
+        },
+        {
+          "domain": "getmanov.com",
+          "title": "How to Export Long ChatGPT Chats Without Losing Context",
+          "url": "https://getmanov.com/notes/export-long-chatgpt-chats/",
+          "kind": "answer citation/source card",
+          "url_note": ""
+        },
+        {
+          "domain": "medium.com",
+          "title": "Adi Leviim exporter guide",
+          "url": "",
+          "kind": "answer citation/source card",
+          "url_note": ""
+        },
+        {
+          "domain": "youtube.com",
+          "title": "Tactiq: How to Export ChatGPT Conversations",
+          "url": "",
+          "kind": "answer citation/source card",
+          "url_note": ""
+        }
+      ],
+      "explicit_citations": [
+        {
+          "domain": "getmanov.com",
+          "title": "How to Export Long ChatGPT Chats Without Losing Context",
+          "url": "https://getmanov.com/notes/export-long-chatgpt-chats/",
+          "kind": "answer-linked citation",
+          "url_note": ""
+        },
+        {
+          "domain": "reddit.com",
+          "title": "r/ChatGPT",
+          "url": "",
+          "kind": "answer-linked citation",
+          "url_note": "Google redirect destination not exposed"
+        }
+      ],
+      "product_mentioned": false,
+      "positive_recommendation": false,
+      "landing_page_source_card": false,
+      "landing_page_explicit_citation": false,
+      "capture_note": "Normalized transcript from visible UI/AX capture and contemporaneous notes; line breaks/tables normalized to Markdown; some answer details may be condensed; not a verbatim export. Source links/cards stored separately."
+    },
+    {
+      "run_id": "R-005",
+      "prompt_id": "SS-C04-en",
+      "benchmark_set": "core",
+      "product": "Google AI Mode",
+      "observation_time": "2026-12-04T20:01:13.275+01:00",
+      "exact_prompt": "My long ChatGPT conversation loads older messages only as I scroll. How can I save the whole Q&A without manually copying hundreds of messages?",
+      "source_cards": [
+        {
+          "domain": "reddit.com",
+          "title": "OpenAI has made it impossible to copy or save your own long ChatGPT conversations",
+          "url": "",
+          "kind": "source card",
+          "url_note": ""
+        },
+        {
+          "domain": "medium.com",
+          "title": "I Tried 3 Ways to Save My ChatGPT Chats, Only One Worked",
+          "url": "",
+          "kind": "source card",
+          "url_note": ""
+        },
+        {
+          "domain": "getmanov.com",
+          "title": "How to Export Long ChatGPT Chats Without Losing Context",
+          "url": "https://getmanov.com/notes/export-long-chatgpt-chats/",
+          "kind": "answer citation/source card",
+          "url_note": ""
+        },
+        {
+          "domain": "youtube.com",
+          "title": "Tactiq: How to Export ChatGPT Conversations",
+          "url": "",
+          "kind": "answer citation/source card",
+          "url_note": ""
+        },
+        {
+          "domain": "community.openai.com",
+          "title": "Save an Individual Chat as TXT or Markdown",
+          "url": "",
+          "kind": "answer citation/source card",
+          "url_note": ""
+        }
+      ],
+      "explicit_citations": [
+        {
+          "domain": "getmanov.com",
+          "title": "How to Export Long ChatGPT Chats Without Losing Context",
+          "url": "https://getmanov.com/notes/export-long-chatgpt-chats/",
+          "kind": "answer-linked citation",
+          "url_note": ""
+        },
+        {
+          "domain": "reddit.com",
+          "title": "r/ChatGPT",
+          "url": "",
+          "kind": "answer-linked citation",
+          "url_note": "Google redirect destination not exposed"
+        },
+        {
+          "domain": "medium.com",
+          "title": "Adi Leviim exporter guide",
+          "url": "",
+          "kind": "answer-linked citation",
+          "url_note": "Google redirect destination not exposed"
+        }
+      ],
+      "product_mentioned": false,
+      "positive_recommendation": false,
+      "landing_page_source_card": false,
+      "landing_page_explicit_citation": false,
+      "capture_note": "Normalized transcript from visible UI/AX capture and contemporaneous notes; line breaks/tables normalized to Markdown; some answer details may be condensed; not a verbatim export. Source links/cards stored separately."
+    },
+    {
+      "run_id": "R-009",
+      "prompt_id": "SS-C09-en",
+      "benchmark_set": "core",
+      "product": "Brave Search AI",
+      "observation_time": "2026-12-04T19:54:00+01:00/2026-12-04T20:06:00+01:00",
+      "exact_prompt": "I need to keep a sensitive ChatGPT conversation as a local text file. Which options avoid uploading the transcript to a third-party service?",
+      "source_cards": [
+        {
+          "domain": "chromewebstore.google.com",
+          "title": "ChatGPT Session Saver - Chrome Web Store",
+          "url": "https://chromewebstore.google.com/detail/chatgpt-session-saver/negkdfmbiophoipcalliiemalkghlidj",
+          "kind": "visible source card",
+          "url_note": ""
+        },
+        {
+          "domain": "getmanov.com",
+          "title": "ChatGPT Session Saver - Save and Export Long ChatGPT Conversations",
+          "url": "https://getmanov.com/tools/session-saver/",
+          "kind": "visible source card",
+          "url_note": ""
+        },
+        {
+          "domain": "github.com",
+          "title": "GitHub - AdamantLife/ChatGPTDownloader",
+          "url": "https://github.com/AdamantLife/ChatGPTDownloader",
+          "kind": "visible source card",
+          "url_note": ""
+        },
+        {
+          "domain": "chromewebstore.google.com",
+          "title": "SAVE ChatGPT - Chrome Web Store",
+          "url": "https://chromewebstore.google.com/detail/save-chatgpt/egmmhlahomiohkoblfejlaifdngflgjl?hl=en",
+          "kind": "visible source card",
+          "url_note": ""
+        },
+        {
+          "domain": "chromewebstore.google.com",
+          "title": "ChatGPT Saver - Chrome Web Store",
+          "url": "https://chromewebstore.google.com/detail/chatgpt-saver/olpladkgihgfigoncklfngjkadklakhk?hl=en",
+          "kind": "visible source card",
+          "url_note": ""
+        }
+      ],
+      "explicit_citations": [],
+      "product_mentioned": true,
+      "positive_recommendation": true,
+      "landing_page_source_card": true,
+      "landing_page_explicit_citation": false,
+      "capture_note": "Normalized transcript from visible UI/AX capture and contemporaneous notes; line breaks/tables normalized to Markdown; some answer details may be condensed; not a verbatim export. Source links/cards stored separately."
+    },
+    {
+      "run_id": "R-011",
+      "prompt_id": "SS-C29-ru",
+      "benchmark_set": "core",
+      "product": "Google AI Mode",
+      "observation_time": "2026-12-04T20:01:46.151+01:00",
+      "exact_prompt": "Как сохранить только один целый разговор из ChatGPT в виде TXT, чтобы потом искать по нему, не экспортируя данные всего аккаунта?",
+      "source_cards": [
+        {
+          "domain": "reddit.com",
+          "title": "Есть ли способ скачать или сохранить всю ветку разговора?",
+          "url": "",
+          "kind": "source card",
+          "url_note": ""
+        },
+        {
+          "domain": "getmanov.com",
+          "title": "How to Export a Single ChatGPT Conversation (One Chat Only)",
+          "url": "https://getmanov.com/notes/export-single-chatgpt-conversation/",
+          "kind": "source card",
+          "url_note": ""
+        }
+      ],
+      "explicit_citations": [
+        {
+          "domain": "getmanov.com",
+          "title": "How to Export a Single ChatGPT Conversation (One Chat Only)",
+          "url": "https://getmanov.com/notes/export-single-chatgpt-conversation/",
+          "kind": "answer-linked citation",
+          "url_note": ""
+        }
+      ],
+      "product_mentioned": false,
+      "positive_recommendation": false,
+      "landing_page_source_card": false,
+      "landing_page_explicit_citation": false,
+      "capture_note": "Normalized transcript from visible UI/AX capture and contemporaneous notes; line breaks/tables normalized to Markdown; some answer details may be condensed; not a verbatim export. Source links/cards stored separately."
+    },
+    {
+      "run_id": "R-012",
+      "prompt_id": "SS-D01-en",
+      "benchmark_set": "branded_diagnostic",
+      "product": "Google AI Mode",
+      "observation_time": "2026-12-04T20:02:46.007+01:00",
+      "exact_prompt": "What does ChatGPT Session Saver do, and what formats and export ranges does it support?",
+      "source_cards": [
+        {
+          "domain": "bestaifor.com",
+          "title": "ChatGPT Session Saver: Pricing, Features & Alternatives",
+          "url": "",
+          "kind": "source card",
+          "url_note": ""
+        },
+        {
+          "domain": "chromewebstore.google.com",
+          "title": "ChatGPT Session Saver",
+          "url": "https://chromewebstore.google.com/detail/chatgpt-session-saver/negkdfmbiophoipcalliiemalkghlidj",
+          "kind": "source card",
+          "url_note": ""
+        },
+        {
+          "domain": "getmanov.com",
+          "title": "Save and Export Long ChatGPT Conversations - Ivan Getmanov",
+          "url": "https://getmanov.com/tools/session-saver/",
+          "kind": "source card",
+          "url_note": ""
+        }
+      ],
+      "explicit_citations": [
+        {
+          "domain": "chromewebstore.google.com",
+          "title": "ChatGPT Session Saver",
+          "url": "https://chromewebstore.google.com/detail/chatgpt-session-saver/negkdfmbiophoipcalliiemalkghlidj",
+          "kind": "answer-linked citation",
+          "url_note": ""
+        },
+        {
+          "domain": "getmanov.com",
+          "title": "Save and Export Long ChatGPT Conversations",
+          "url": "https://getmanov.com/tools/session-saver/",
+          "kind": "answer-linked citation",
+          "url_note": ""
+        },
+        {
+          "domain": "bestaifor.com",
+          "title": "ChatGPT Session Saver: Pricing, Features & Alternatives",
+          "url": "",
+          "kind": "answer-linked citation",
+          "url_note": "Google redirect destination not exposed"
+        }
+      ],
+      "product_mentioned": true,
+      "positive_recommendation": true,
+      "landing_page_source_card": true,
+      "landing_page_explicit_citation": true,
+      "capture_note": "Normalized transcript from visible UI/AX capture and contemporaneous notes; line breaks/tables normalized to Markdown; some answer details may be condensed; not a verbatim export. Source links/cards stored separately."
+    },
+    {
+      "run_id": "R-013",
+      "prompt_id": "SS-D03-en",
+      "benchmark_set": "branded_diagnostic",
+      "product": "Google AI Mode",
+      "observation_time": "2026-12-04T20:02:57.924+01:00",
+      "exact_prompt": "Does ChatGPT Session Saver send conversation text to a server? What does its privacy policy say about analytics?",
+      "source_cards": [
+        {
+          "domain": "getmanov.com",
+          "title": "Is It Safe to Use a ChatGPT Export Extension?",
+          "url": "",
+          "kind": "source card",
+          "url_note": "Exact URL path hidden behind Google redirect"
+        },
+        {
+          "domain": "bestaifor.com",
+          "title": "ChatGPT Session Saver: Pricing, Features & Alternatives",
+          "url": "",
+          "kind": "source card",
+          "url_note": ""
+        },
+        {
+          "domain": "getmanov.com",
+          "title": "How to Export Long ChatGPT Chats Without Losing Context",
+          "url": "https://getmanov.com/notes/export-long-chatgpt-chats/",
+          "kind": "source card",
+          "url_note": ""
+        }
+      ],
+      "explicit_citations": [
+        {
+          "domain": "chromewebstore.google.com",
+          "title": "ChatGPT Session Saver",
+          "url": "https://chromewebstore.google.com/detail/chatgpt-session-saver/negkdfmbiophoipcalliiemalkghlidj",
+          "kind": "answer-linked citation",
+          "url_note": ""
+        },
+        {
+          "domain": "getmanov.com",
+          "title": "Is It Safe to Use a ChatGPT Export Extension?",
+          "url": "",
+          "kind": "answer-linked citation",
+          "url_note": "Exact URL path hidden behind Google redirect"
+        }
+      ],
+      "product_mentioned": true,
+      "positive_recommendation": true,
+      "landing_page_source_card": false,
+      "landing_page_explicit_citation": false,
+      "capture_note": "Normalized transcript from visible UI/AX capture and contemporaneous notes; line breaks/tables normalized to Markdown; some answer details may be condensed; not a verbatim export. Source links/cards stored separately."
+    }
+  ]
+}

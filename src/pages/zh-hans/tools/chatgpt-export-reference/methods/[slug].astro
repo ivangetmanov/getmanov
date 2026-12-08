@@ -1,0 +1,100 @@
+---
+import CategoryReferenceLayout from "../../../../../components/CategoryReferenceLayout.astro";
+import reference from "../../../../../data/session-saver-category-reference.zh-hans.json";
+
+export function getStaticPaths() {
+  return reference.profiles
+    .filter((profile) => profile.type === "method")
+    .map((profile) => ({ params: { slug: profile.slug }, props: { profile } }));
+}
+
+const { profile } = Astro.props;
+const sources = profile.sourceIds.map((id) => reference.sources.find((source) => source.id === id)).filter(Boolean);
+const canonical = "/zh-hans/tools/chatgpt-export-reference/methods/" + profile.slug + "/";
+const pageTitle = profile.title + "参考资料｜ChatGPT 导出知识中心";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: pageTitle,
+  description: profile.overview,
+  inLanguage: "zh-Hans",
+  url: "https://getmanov.com" + canonical,
+};
+---
+
+<CategoryReferenceLayout
+  title={pageTitle}
+  description={profile.overview}
+  canonical={canonical}
+  breadcrumbs={{ ariaLabel: "面包屑导航", tools: "工具", toolsHref: "/tools/", category: "ChatGPT 导出参考", categoryHref: "/zh-hans/tools/chatgpt-export-reference/" }}
+  structuredData={structuredData}
+>
+  <article class="reference-content">
+    <header>
+      <p class="ref-eyebrow">方法参考 · 核查日期：2026 年 12 月 5 日</p>
+      <h1>{profile.title}</h1>
+      <p class="ref-lede">{profile.subtitle}</p>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/zh-hans/tools/chatgpt-export-reference/">知识中心</a>
+        <a class="ref-pill" href="/zh-hans/tools/chatgpt-export-reference/compare/">比较方法</a>
+        <span class="ref-pill">方法提供方：{profile.publisher}</span>
+      </div>
+    </header>
+
+    <aside class="ref-callout">
+      <h2>身份与证据</h2>
+      <p>{profile.identity}</p>
+      <p>{reference.disclosure}</p>
+    </aside>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">方法介绍</p>
+      <h2>适用范围与用途</h2>
+      <p>{profile.overview}</p>
+      <h3>这些场景值得了解</h3>
+      <ul class="ref-list">{profile.fit.map((item) => <li>{item}</li>)}</ul>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">有来源支持的事实</p>
+      <h2>当前来源所述内容</h2>
+      <div class="ref-facts">
+        {profile.facts.map((fact) => (
+          <article class="ref-fact">
+            <span class="ref-evidence">{fact.evidence}</span>
+            <h3>{fact.label}</h3>
+            <p>{fact.value}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">已知限制</p>
+      <h2>这些证据不能证明什么</h2>
+      <ul class="ref-list">{profile.limits.map((item) => <li>{item}</li>)}</ul>
+      <div class="ref-callout"><p>{profile.sourceNote}</p></div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">主要来源</p>
+      <h2>来源登记</h2>
+      <ul class="ref-source-list">
+        {sources.map((source) => (
+          <li><a href={source.url} rel="noreferrer">{source.title}</a><span class="ref-meta"> · {source.kind} · 核查日期：{source.checkedAt}</span></li>
+        ))}
+      </ul>
+      <p class="ref-meta">资格和工作流详情可能变化。请查看官方来源确认当前步骤。</p>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">相关类别参考</p>
+      <h2>将此方法与当前聊天选项比较</h2>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/zh-hans/tools/chatgpt-export-reference/compare/">场景比较</a>
+        <a class="ref-pill" href="/zh-hans/notes/chatgpt-data-export-vs-single-chat-export/">账户导出与单条聊天导出</a>
+        <a class="ref-pill" href="/zh-hans/notes/chatgpt-export-formats-txt-markdown-pdf-json/">格式指南</a>
+      </div>
+    </section>
+  </article>
+</CategoryReferenceLayout>

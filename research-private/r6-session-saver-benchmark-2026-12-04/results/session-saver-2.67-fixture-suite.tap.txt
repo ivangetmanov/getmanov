@@ -1,0 +1,1302 @@
+TAP version 13
+# Subtest: DOM adapter supports both ChatGPT DOM variants and transcript scrolling
+    # Subtest: image-only user is discovered without a text bubble and retains its stable message id
+    ok 1 - image-only user is discovered without a text bubble and retains its stable message id
+      ---
+      duration_ms: 1.320542
+      type: 'test'
+      ...
+    # Subtest: media-only user content container includes attachment siblings without heading or assistant text
+    ok 2 - media-only user content container includes attachment siblings without heading or assistant text
+      ---
+      duration_ms: 0.083875
+      type: 'test'
+      ...
+    # Subtest: semantic user units and nested text bubbles emit one user per turn in source order
+    ok 3 - semantic user units and nested text bubbles emit one user per turn in source order
+      ---
+      duration_ms: 0.059625
+      type: 'test'
+      ...
+    # Subtest: same-ID image placeholder can acquire its attachment count and shorter real question text
+    ok 4 - same-ID image placeholder can acquire its attachment count and shorter real question text
+      ---
+      duration_ms: 0.159542
+      type: 'test'
+      ...
+    # Subtest: later placeholder never replaces known real question text
+    ok 5 - later placeholder never replaces known real question text
+      ---
+      duration_ms: 0.174583
+      type: 'test'
+      ...
+    # Subtest: old DOM user and assistant extraction
+    ok 6 - old DOM user and assistant extraction
+      ---
+      duration_ms: 0.114
+      type: 'test'
+      ...
+    # Subtest: old DOM message ordering
+    ok 7 - old DOM message ordering
+      ---
+      duration_ms: 0.074708
+      type: 'test'
+      ...
+    # Subtest: old data-turn conversation-turn fallback
+    ok 8 - old data-turn conversation-turn fallback
+      ---
+      duration_ms: 0.201833
+      type: 'test'
+      ...
+    # Subtest: new DOM user and assistant extraction
+    ok 9 - new DOM user and assistant extraction
+      ---
+      duration_ms: 0.163041
+      type: 'test'
+      ...
+    # Subtest: new DOM message ordering
+    ok 10 - new DOM message ordering
+      ---
+      duration_ms: 0.154917
+      type: 'test'
+      ...
+    # Subtest: new assistant body excludes the h4 label
+    ok 11 - new assistant body excludes the h4 label
+      ---
+      duration_ms: 0.074125
+      type: 'test'
+      ...
+    # Subtest: new assistant stable id and canonical fields
+    ok 12 - new assistant stable id and canonical fields
+      ---
+      duration_ms: 0.072417
+      type: 'test'
+      ...
+    # Subtest: live nested assistant body is discovered with its stable identity
+    ok 13 - live nested assistant body is discovered with its stable identity
+      ---
+      duration_ms: 0.082375
+      type: 'test'
+      ...
+    # Subtest: maximum-length notice and h4 label are excluded from nested message content
+    ok 14 - maximum-length notice and h4 label are excluded from nested message content
+      ---
+      duration_ms: 0.043542
+      type: 'test'
+      ...
+    # Subtest: assistant mapping stays inside the marker-owned semantic unit
+    ok 15 - assistant mapping stays inside the marker-owned semantic unit
+      ---
+      duration_ms: 0.119833
+      type: 'test'
+      ...
+    # Subtest: genuine assistant quotes about maximum length are not stripped
+    ok 16 - genuine assistant quotes about maximum length are not stripped
+      ---
+      duration_ms: 0.134542
+      type: 'test'
+      ...
+    # Subtest: same-ID partial assistant is replaced by its complete observation
+    ok 17 - same-ID partial assistant is replaced by its complete observation
+      ---
+      duration_ms: 0.081208
+      type: 'test'
+      ...
+    # Subtest: same-ID merge dedupes identical snapshots and preserves message order
+    ok 18 - same-ID merge dedupes identical snapshots and preserves message order
+      ---
+      duration_ms: 0.164166
+      type: 'test'
+      ...
+    # Subtest: nested scrollable div selection
+    ok 19 - nested scrollable div selection
+      ---
+      duration_ms: 0.239375
+      type: 'test'
+      ...
+    # Subtest: document scroll fallback without a conversation
+    ok 20 - document scroll fallback without a conversation
+      ---
+      duration_ms: 0.094666
+      type: 'test'
+      ...
+    1..20
+ok 1 - DOM adapter supports both ChatGPT DOM variants and transcript scrolling
+  ---
+  duration_ms: 2558.104167
+  type: 'test'
+  ...
+# Subtest: original extraction modes and bounded completeness recovery remain stable
+    # Subtest: new DOM all_chat preserves exactly three aligned pairs around an image-only question
+    ok 1 - new DOM all_chat preserves exactly three aligned pairs around an image-only question
+      ---
+      duration_ms: 0.858333
+      type: 'test'
+      ...
+    # Subtest: new DOM last_10_pairs preserves exactly three aligned pairs around an image-only question
+    ok 2 - new DOM last_10_pairs preserves exactly three aligned pairs around an image-only question
+      ---
+      duration_ms: 0.131375
+      type: 'test'
+      ...
+    # Subtest: new DOM last_20_pairs preserves exactly three aligned pairs around an image-only question
+    ok 3 - new DOM last_20_pairs preserves exactly three aligned pairs around an image-only question
+      ---
+      duration_ms: 0.059916
+      type: 'test'
+      ...
+    # Subtest: new DOM last_30_pairs preserves exactly three aligned pairs around an image-only question
+    ok 4 - new DOM last_30_pairs preserves exactly three aligned pairs around an image-only question
+      ---
+      duration_ms: 0.07875
+      type: 'test'
+      ...
+    # Subtest: new DOM all_chat upgrades a temporary image placeholder to real question text without fetching image data
+    ok 5 - new DOM all_chat upgrades a temporary image placeholder to real question text without fetching image data
+      ---
+      duration_ms: 0.080708
+      type: 'test'
+      ...
+    # Subtest: new DOM last_10_pairs upgrades a temporary image placeholder to real question text without fetching image data
+    ok 6 - new DOM last_10_pairs upgrades a temporary image placeholder to real question text without fetching image data
+      ---
+      duration_ms: 0.041625
+      type: 'test'
+      ...
+    # Subtest: new DOM last_20_pairs upgrades a temporary image placeholder to real question text without fetching image data
+    ok 7 - new DOM last_20_pairs upgrades a temporary image placeholder to real question text without fetching image data
+      ---
+      duration_ms: 0.0335
+      type: 'test'
+      ...
+    # Subtest: new DOM last_30_pairs upgrades a temporary image placeholder to real question text without fetching image data
+    ok 8 - new DOM last_30_pairs upgrades a temporary image placeholder to real question text without fetching image data
+      ---
+      duration_ms: 0.034166
+      type: 'test'
+      ...
+    # Subtest: new DOM all_chat counts media turns and preserves exact mixed-media content and boundaries
+    ok 9 - new DOM all_chat counts media turns and preserves exact mixed-media content and boundaries
+      ---
+      duration_ms: 0.107541
+      type: 'test'
+      ...
+    # Subtest: new DOM last_10_pairs counts media turns and preserves exact mixed-media content and boundaries
+    ok 10 - new DOM last_10_pairs counts media turns and preserves exact mixed-media content and boundaries
+      ---
+      duration_ms: 0.072917
+      type: 'test'
+      ...
+    # Subtest: new DOM last_20_pairs counts media turns and preserves exact mixed-media content and boundaries
+    ok 11 - new DOM last_20_pairs counts media turns and preserves exact mixed-media content and boundaries
+      ---
+      duration_ms: 0.042625
+      type: 'test'
+      ...
+    # Subtest: new DOM last_30_pairs counts media turns and preserves exact mixed-media content and boundaries
+    ok 12 - new DOM last_30_pairs counts media turns and preserves exact mixed-media content and boundaries
+      ---
+      duration_ms: 0.035875
+      type: 'test'
+      ...
+    # Subtest: new DOM current_up counts media turns and preserves exact mixed-media content and boundaries
+    ok 13 - new DOM current_up counts media turns and preserves exact mixed-media content and boundaries
+      ---
+      duration_ms: 0.027708
+      type: 'test'
+      ...
+    # Subtest: new DOM current_down counts media turns and preserves exact mixed-media content and boundaries
+    ok 14 - new DOM current_down counts media turns and preserves exact mixed-media content and boundaries
+      ---
+      duration_ms: 0.045708
+      type: 'test'
+      ...
+    # Subtest: old DOM all_chat preserves exactly three aligned pairs around an image-only question
+    ok 15 - old DOM all_chat preserves exactly three aligned pairs around an image-only question
+      ---
+      duration_ms: 0.028042
+      type: 'test'
+      ...
+    # Subtest: old DOM last_10_pairs preserves exactly three aligned pairs around an image-only question
+    ok 16 - old DOM last_10_pairs preserves exactly three aligned pairs around an image-only question
+      ---
+      duration_ms: 0.0325
+      type: 'test'
+      ...
+    # Subtest: old DOM last_20_pairs preserves exactly three aligned pairs around an image-only question
+    ok 17 - old DOM last_20_pairs preserves exactly three aligned pairs around an image-only question
+      ---
+      duration_ms: 0.021875
+      type: 'test'
+      ...
+    # Subtest: old DOM last_30_pairs preserves exactly three aligned pairs around an image-only question
+    ok 18 - old DOM last_30_pairs preserves exactly three aligned pairs around an image-only question
+      ---
+      duration_ms: 0.032584
+      type: 'test'
+      ...
+    # Subtest: old DOM all_chat upgrades a temporary image placeholder to real question text without fetching image data
+    ok 19 - old DOM all_chat upgrades a temporary image placeholder to real question text without fetching image data
+      ---
+      duration_ms: 0.04375
+      type: 'test'
+      ...
+    # Subtest: old DOM last_10_pairs upgrades a temporary image placeholder to real question text without fetching image data
+    ok 20 - old DOM last_10_pairs upgrades a temporary image placeholder to real question text without fetching image data
+      ---
+      duration_ms: 0.01775
+      type: 'test'
+      ...
+    # Subtest: old DOM last_20_pairs upgrades a temporary image placeholder to real question text without fetching image data
+    ok 21 - old DOM last_20_pairs upgrades a temporary image placeholder to real question text without fetching image data
+      ---
+      duration_ms: 0.021375
+      type: 'test'
+      ...
+    # Subtest: old DOM last_30_pairs upgrades a temporary image placeholder to real question text without fetching image data
+    ok 22 - old DOM last_30_pairs upgrades a temporary image placeholder to real question text without fetching image data
+      ---
+      duration_ms: 0.023334
+      type: 'test'
+      ...
+    # Subtest: old DOM all_chat counts media turns and preserves exact mixed-media content and boundaries
+    ok 23 - old DOM all_chat counts media turns and preserves exact mixed-media content and boundaries
+      ---
+      duration_ms: 0.052792
+      type: 'test'
+      ...
+    # Subtest: old DOM last_10_pairs counts media turns and preserves exact mixed-media content and boundaries
+    ok 24 - old DOM last_10_pairs counts media turns and preserves exact mixed-media content and boundaries
+      ---
+      duration_ms: 0.019333
+      type: 'test'
+      ...
+    # Subtest: old DOM last_20_pairs counts media turns and preserves exact mixed-media content and boundaries
+    ok 25 - old DOM last_20_pairs counts media turns and preserves exact mixed-media content and boundaries
+      ---
+      duration_ms: 0.023708
+      type: 'test'
+      ...
+    # Subtest: old DOM last_30_pairs counts media turns and preserves exact mixed-media content and boundaries
+    ok 26 - old DOM last_30_pairs counts media turns and preserves exact mixed-media content and boundaries
+      ---
+      duration_ms: 0.02625
+      type: 'test'
+      ...
+    # Subtest: old DOM current_up counts media turns and preserves exact mixed-media content and boundaries
+    ok 27 - old DOM current_up counts media turns and preserves exact mixed-media content and boundaries
+      ---
+      duration_ms: 0.021834
+      type: 'test'
+      ...
+    # Subtest: old DOM current_down counts media turns and preserves exact mixed-media content and boundaries
+    ok 28 - old DOM current_down counts media turns and preserves exact mixed-media content and boundaries
+      ---
+      duration_ms: 0.025416
+      type: 'test'
+      ...
+    # Subtest: normal real adapter Last 10 preserves exact tail content and ordering without full-history traversal
+    ok 29 - normal real adapter Last 10 preserves exact tail content and ordering without full-history traversal
+      ---
+      duration_ms: 0.015083
+      type: 'test'
+      ...
+    # Subtest: normal real adapter Last 20 preserves exact tail content and ordering without full-history traversal
+    ok 30 - normal real adapter Last 20 preserves exact tail content and ordering without full-history traversal
+      ---
+      duration_ms: 0.014583
+      type: 'test'
+      ...
+    # Subtest: normal real adapter Last 30 preserves exact tail content and ordering without full-history traversal
+    ok 31 - normal real adapter Last 30 preserves exact tail content and ordering without full-history traversal
+      ---
+      duration_ms: 0.015375
+      type: 'test'
+      ...
+    # Subtest: normal real adapter Entire Chat preserves all 584 pairs including first middle and last content
+    ok 32 - normal real adapter Entire Chat preserves all 584 pairs including first middle and last content
+      ---
+      duration_ms: 0.031958
+      type: 'test'
+      ...
+    # Subtest: normal real adapter Current Position up preserves exact boundaries and content
+    ok 33 - normal real adapter Current Position up preserves exact boundaries and content
+      ---
+      duration_ms: 0.014792
+      type: 'test'
+      ...
+    # Subtest: normal real adapter Current Position down preserves exact boundaries and content
+    ok 34 - normal real adapter Current Position down preserves exact boundaries and content
+      ---
+      duration_ms: 0.0145
+      type: 'test'
+      ...
+    # Subtest: maximum-length real adapter Last 10 preserves exact tail content and ordering without full-history traversal
+    ok 35 - maximum-length real adapter Last 10 preserves exact tail content and ordering without full-history traversal
+      ---
+      duration_ms: 0.016292
+      type: 'test'
+      ...
+    # Subtest: maximum-length real adapter Last 20 preserves exact tail content and ordering without full-history traversal
+    ok 36 - maximum-length real adapter Last 20 preserves exact tail content and ordering without full-history traversal
+      ---
+      duration_ms: 0.015833
+      type: 'test'
+      ...
+    # Subtest: maximum-length real adapter Last 30 preserves exact tail content and ordering without full-history traversal
+    ok 37 - maximum-length real adapter Last 30 preserves exact tail content and ordering without full-history traversal
+      ---
+      duration_ms: 0.016292
+      type: 'test'
+      ...
+    # Subtest: maximum-length real adapter Entire Chat preserves all 584 pairs including first middle and last content
+    ok 38 - maximum-length real adapter Entire Chat preserves all 584 pairs including first middle and last content
+      ---
+      duration_ms: 0.03875
+      type: 'test'
+      ...
+    # Subtest: maximum-length real adapter Current Position up preserves exact boundaries and content
+    ok 39 - maximum-length real adapter Current Position up preserves exact boundaries and content
+      ---
+      duration_ms: 0.01475
+      type: 'test'
+      ...
+    # Subtest: maximum-length real adapter Current Position down preserves exact boundaries and content
+    ok 40 - maximum-length real adapter Current Position down preserves exact boundaries and content
+      ---
+      duration_ms: 0.017917
+      type: 'test'
+      ...
+    # Subtest: all_chat late user preserves exact content and source-neighbor order
+    ok 41 - all_chat late user preserves exact content and source-neighbor order
+      ---
+      duration_ms: 0.027
+      type: 'test'
+      ...
+    # Subtest: all_chat late assistant preserves exact content and source-neighbor order
+    ok 42 - all_chat late assistant preserves exact content and source-neighbor order
+      ---
+      duration_ms: 0.024834
+      type: 'test'
+      ...
+    # Subtest: current_up late user preserves exact content and source-neighbor order
+    ok 43 - current_up late user preserves exact content and source-neighbor order
+      ---
+      duration_ms: 0.0165
+      type: 'test'
+      ...
+    # Subtest: current_up late assistant preserves exact content and source-neighbor order
+    ok 44 - current_up late assistant preserves exact content and source-neighbor order
+      ---
+      duration_ms: 0.016625
+      type: 'test'
+      ...
+    # Subtest: current_down late user preserves exact content and source-neighbor order
+    ok 45 - current_down late user preserves exact content and source-neighbor order
+      ---
+      duration_ms: 0.016542
+      type: 'test'
+      ...
+    # Subtest: current_down late assistant preserves exact content and source-neighbor order
+    ok 46 - current_down late assistant preserves exact content and source-neighbor order
+      ---
+      duration_ms: 0.014208
+      type: 'test'
+      ...
+    # Subtest: last_20_pairs late user preserves exact content and source-neighbor order
+    ok 47 - last_20_pairs late user preserves exact content and source-neighbor order
+      ---
+      duration_ms: 0.014792
+      type: 'test'
+      ...
+    # Subtest: last_20_pairs late assistant preserves exact content and source-neighbor order
+    ok 48 - last_20_pairs late assistant preserves exact content and source-neighbor order
+      ---
+      duration_ms: 0.020833
+      type: 'test'
+      ...
+    # Subtest: last_30_pairs late user preserves exact content and source-neighbor order
+    ok 49 - last_30_pairs late user preserves exact content and source-neighbor order
+      ---
+      duration_ms: 0.025167
+      type: 'test'
+      ...
+    # Subtest: last_30_pairs late assistant preserves exact content and source-neighbor order
+    ok 50 - last_30_pairs late assistant preserves exact content and source-neighbor order
+      ---
+      duration_ms: 0.014125
+      type: 'test'
+      ...
+    # Subtest: Last N repeated-region movement without answers terminates incomplete rather than spinning at zero
+    ok 51 - Last N repeated-region movement without answers terminates incomplete rather than spinning at zero
+      ---
+      duration_ms: 0.014917
+      type: 'test'
+      ...
+    # Subtest: Last N stationary region without answers preserves explicit incomplete reporting after loading grace
+    ok 52 - Last N stationary region without answers preserves explicit incomplete reporting after loading grace
+      ---
+      duration_ms: 0.013084
+      type: 'test'
+      ...
+    # Subtest: Last N waits for slow legitimate loading instead of declaring the virtual top a short conversation
+    ok 53 - Last N waits for slow legitimate loading instead of declaring the virtual top a short conversation
+      ---
+      duration_ms: 0.014625
+      type: 'test'
+      ...
+    # Subtest: Last N history-load failure retains five saved pairs as incomplete without false short-chat success
+    ok 54 - Last N history-load failure retains five saved pairs as incomplete without false short-chat success
+      ---
+      duration_ms: 0.020083
+      type: 'test'
+      ...
+    # Subtest: Last N late-materialized user remains between its stable source neighbors instead of shifting the tail boundary
+    ok 55 - Last N late-materialized user remains between its stable source neighbors instead of shifting the tail boundary
+      ---
+      duration_ms: 0.014042
+      type: 'test'
+      ...
+    # Subtest: Last N late-materialized assistant remains attached to its original question
+    ok 56 - Last N late-materialized assistant remains attached to its original question
+      ---
+      duration_ms: 0.015292
+      type: 'test'
+      ...
+    # Subtest: Last N meaningful progress may continue beyond two minutes without a total-duration cutoff
+    ok 57 - Last N meaningful progress may continue beyond two minutes without a total-duration cutoff
+      ---
+      duration_ms: 0.016833
+      type: 'test'
+      ...
+    # Subtest: Last N preserves multi-part assistant content without creating an extra pair or shifting questions
+    ok 58 - Last N preserves multi-part assistant content without creating an extra pair or shifting questions
+      ---
+      duration_ms: 0.022833
+      type: 'test'
+      ...
+    # Subtest: Entire Chat preserves two-stage upward-load then top-down ordered collection
+    ok 59 - Entire Chat preserves two-stage upward-load then top-down ordered collection
+      ---
+      duration_ms: 0.020667
+      type: 'test'
+      ...
+    # Subtest: normal scroller keeps logical bottom at max and Stage 1 at zero
+    ok 60 - normal scroller keeps logical bottom at max and Stage 1 at zero
+      ---
+      duration_ms: 0.020625
+      type: 'test'
+      ...
+    # Subtest: normal Stage 2 starts at zero and moves toward positive bottom
+    ok 61 - normal Stage 2 starts at zero and moves toward positive bottom
+      ---
+      duration_ms: 0.014875
+      type: 'test'
+      ...
+    # Subtest: From Current Position upward collects from current window toward the top without Stage 1
+    ok 62 - From Current Position upward collects from current window toward the top without Stage 1
+      ---
+      duration_ms: 0.0175
+      type: 'test'
+      ...
+    # Subtest: From Current Position downward collects from current window toward the bottom without Stage 1
+    ok 63 - From Current Position downward collects from current window toward the bottom without Stage 1
+      ---
+      duration_ms: 0.0145
+      type: 'test'
+      ...
+    # Subtest: Recent N remains the last ten Q&A pairs in natural order
+    ok 64 - Recent N remains the last ten Q&A pairs in natural order
+      ---
+      duration_ms: 0.042042
+      type: 'test'
+      ...
+    # Subtest: Last 10, 20, and 30 each export exactly the requested complete pairs on a long virtualized reverse scroller
+    ok 65 - Last 10, 20, and 30 each export exactly the requested complete pairs on a long virtualized reverse scroller
+      ---
+      duration_ms: 0.030667
+      type: 'test'
+      ...
+    # Subtest: Recent 30 confirms a genuinely short twelve-pair conversation and distinguishes it from a miss
+    ok 66 - Recent 30 confirms a genuinely short twelve-pair conversation and distinguishes it from a miss
+      ---
+      duration_ms: 0.021291
+      type: 'test'
+      ...
+    # Subtest: Recent 30 keeps probing until asynchronously delayed older history materializes
+    ok 67 - Recent 30 keeps probing until asynchronously delayed older history materializes
+      ---
+      duration_ms: 0.018166
+      type: 'test'
+      ...
+    # Subtest: background Recent 30 with only five materialized pairs does not complete at the virtual boundary
+    ok 68 - background Recent 30 with only five materialized pairs does not complete at the virtual boundary
+      ---
+      duration_ms: 0.023459
+      type: 'test'
+      ...
+    # Subtest: reverse scrollTop zero is logical bottom, not logical top
+    ok 69 - reverse scrollTop zero is logical bottom, not logical top
+      ---
+      duration_ms: 0.020542
+      type: 'test'
+      ...
+    # Subtest: reverse Stage 1 moves from zero to increasingly negative logical top
+    ok 70 - reverse Stage 1 moves from zero to increasingly negative logical top
+      ---
+      duration_ms: 0.022208
+      type: 'test'
+      ...
+    # Subtest: reverse Stage 2 starts at negative top and moves back toward zero
+    ok 71 - reverse Stage 2 starts at negative top and moves back toward zero
+      ---
+      duration_ms: 0.016791
+      type: 'test'
+      ...
+    # Subtest: reverse Stage 1 traverses virtualized older batches as scroll range grows
+    ok 72 - reverse Stage 1 traverses virtualized older batches as scroll range grows
+      ---
+      duration_ms: 0.023
+      type: 'test'
+      ...
+    # Subtest: 2.53-confirmed reverse-scroll traversal preserves bottom-to-top discovery and top-to-bottom export
+    ok 73 - 2.53-confirmed reverse-scroll traversal preserves bottom-to-top discovery and top-to-bottom export
+      ---
+      duration_ms: 0.0155
+      type: 'test'
+      ...
+    # Subtest: long foreground virtual history confirms all three hundred messages at the true top
+    ok 74 - long foreground virtual history confirms all three hundred messages at the true top
+      ---
+      duration_ms: 0.015666
+      type: 'test'
+      ...
+    # Subtest: hidden-tab delay pauses virtualized boundary confirmation until foreground returns
+    ok 75 - hidden-tab delay pauses virtualized boundary confirmation until foreground returns
+      ---
+      duration_ms: 0.018625
+      type: 'test'
+      ...
+    # Subtest: reverse geometric top is not historical top; delayed history after eight probes is fully discovered
+    ok 76 - reverse geometric top is not historical top; delayed history after eight probes is fully discovered
+      ---
+      duration_ms: 0.027625
+      type: 'test'
+      ...
+    # Subtest: changed frontier IDs reset the boundary stability window even while scroll height stays stable
+    ok 77 - changed frontier IDs reset the boundary stability window even while scroll height stays stable
+      ---
+      duration_ms: 0.023042
+      type: 'test'
+      ...
+    # Subtest: visible-time confirmation excludes hidden time and resumes to discover delayed history
+    ok 78 - visible-time confirmation excludes hidden time and resumes to discover delayed history
+      ---
+      duration_ms: 0.022291
+      type: 'test'
+      ...
+    # Subtest: genuine short conversation still confirms after the full stable boundary window
+    ok 79 - genuine short conversation still confirms after the full stable boundary window
+      ---
+      duration_ms: 0.023458
+      type: 'test'
+      ...
+    # Subtest: equal Stage 1 and Stage 2 counts remain incomplete when the top was never confirmed
+    ok 80 - equal Stage 1 and Stage 2 counts remain incomplete when the top was never confirmed
+      ---
+      duration_ms: 0.015291
+      type: 'test'
+      ...
+    # Subtest: reverse Stage 2 continues after virtualization expands the range
+    ok 81 - reverse Stage 2 continues after virtualization expands the range
+      ---
+      duration_ms: 0.015459
+      type: 'test'
+      ...
+    # Subtest: From Current Position upward follows logical top on reverse scroller
+    ok 82 - From Current Position upward follows logical top on reverse scroller
+      ---
+      duration_ms: 0.032958
+      type: 'test'
+      ...
+    # Subtest: From Current Position downward follows logical bottom on reverse scroller
+    ok 83 - From Current Position downward follows logical bottom on reverse scroller
+      ---
+      duration_ms: 0.032834
+      type: 'test'
+      ...
+    # Subtest: Recent N still returns the latest ten pairs on reverse scroller
+    ok 84 - Recent N still returns the latest ten pairs on reverse scroller
+      ---
+      duration_ms: 0.022834
+      type: 'test'
+      ...
+    # Subtest: equal discovered/collected counts do not trigger recovery
+    ok 85 - equal discovered/collected counts do not trigger recovery
+      ---
+      duration_ms: 0.018333
+      type: 'test'
+      ...
+    # Subtest: a later same-ID assistant snapshot updates the collected message in place
+    ok 86 - a later same-ID assistant snapshot updates the collected message in place
+      ---
+      duration_ms: 0.020375
+      type: 'test'
+      ...
+    # Subtest: a single recovery pass reconciles a transiently missed user message
+    ok 87 - a single recovery pass reconciles a transiently missed user message
+      ---
+      duration_ms: 0.016416
+      type: 'test'
+      ...
+    # Subtest: a persistent count mismatch is retained as incomplete after exactly one recovery
+    ok 88 - a persistent count mismatch is retained as incomplete after exactly one recovery
+      ---
+      duration_ms: 0.014833
+      type: 'test'
+      ...
+    # Subtest: trusted top plus Stage 1 125 / Stage 2 127 completes once with actual final total
+    ok 89 - trusted top plus Stage 1 125 / Stage 2 127 completes once with actual final total
+      ---
+      duration_ms: 0.017792
+      type: 'test'
+      ...
+    # Subtest: virtualized Stage 2 collects all four hundred pairs despite delayed recycled chunks
+    ok 90 - virtualized Stage 2 collects all four hundred pairs despite delayed recycled chunks
+      ---
+      duration_ms: 0.024791
+      type: 'test'
+      ...
+    # Subtest: position changes with an initially empty ID sample wait until delayed IDs materialize
+    ok 91 - position changes with an initially empty ID sample wait until delayed IDs materialize
+      ---
+      duration_ms: 0.01575
+      type: 'test'
+      ...
+    # Subtest: recycled DOM is fully collected while scrollHeight and range remain stable
+    ok 92 - recycled DOM is fully collected while scrollHeight and range remain stable
+      ---
+      duration_ms: 0.015
+      type: 'test'
+      ...
+    # Subtest: different asynchronous materialization timing produces the same deterministic full set
+    ok 93 - different asynchronous materialization timing produces the same deterministic full set
+      ---
+      duration_ms: 0.059083
+      type: 'test'
+      ...
+    # Subtest: geometric bottom with unresolved materialization remains incomplete below Stage 1 count
+    ok 94 - geometric bottom with unresolved materialization remains incomplete below Stage 1 count
+      ---
+      duration_ms: 0.037042
+      type: 'test'
+      ...
+    # Subtest: a mismatch with no extracted messages is still reported as incomplete
+    ok 95 - a mismatch with no extracted messages is still reported as incomplete
+      ---
+      duration_ms: 0.022292
+      type: 'test'
+      ...
+    # Subtest: active Stage 1 never reports 100 and confirmed completion reports it exactly once
+    ok 96 - active Stage 1 never reports 100 and confirmed completion reports it exactly once
+      ---
+      duration_ms: 0.018
+      type: 'test'
+      ...
+    # Subtest: active Stage 1 progress retains fractional percentage precision
+    ok 97 - active Stage 1 progress retains fractional percentage precision
+      ---
+      duration_ms: 0.017
+      type: 'test'
+      ...
+    # Subtest: execution heartbeat reports only document visibility scalars
+    ok 98 - execution heartbeat reports only document visibility scalars
+      ---
+      duration_ms: 0.01625
+      type: 'test'
+      ...
+    # Subtest: Stage 1 boundary state is explicitly reported at 99
+    ok 99 - Stage 1 boundary state is explicitly reported at 99
+      ---
+      duration_ms: 0.015584
+      type: 'test'
+      ...
+    # Subtest: virtualized older history reports expansion and may lower the visible percentage
+    ok 100 - virtualized older history reports expansion and may lower the visible percentage
+      ---
+      duration_ms: 0.033916
+      type: 'test'
+      ...
+    # Subtest: completed extraction always sends the full final snapshot
+    ok 101 - completed extraction always sends the full final snapshot
+      ---
+      duration_ms: 0.016416
+      type: 'test'
+      ...
+    # Subtest: full checkpoints are separated by at least ten collected pairs
+    ok 102 - full checkpoints are separated by at least ten collected pairs
+      ---
+      duration_ms: 0.016917
+      type: 'test'
+      ...
+    # Subtest: 60-second checkpoint fallback saves slow progress before ten pairs
+    ok 103 - 60-second checkpoint fallback saves slow progress before ten pairs
+      ---
+      duration_ms: 0.01725
+      type: 'test'
+      ...
+    1..103
+ok 2 - original extraction modes and bounded completeness recovery remain stable
+  ---
+  duration_ms: 3970.824583
+  type: 'test'
+  ...
+# Subtest: matching Stage 1 and Stage 2 user counts complete without recovery
+ok 3 - matching Stage 1 and Stage 2 user counts complete without recovery
+  ---
+  duration_ms: 2.176458
+  type: 'test'
+  ...
+# Subtest: a Stage 2 user-count deficit allows one recovery and then stops
+ok 4 - a Stage 2 user-count deficit allows one recovery and then stops
+  ---
+  duration_ms: 0.116625
+  type: 'test'
+  ...
+# Subtest: trusted Stage 1 accepts Stage 2 surplus as authoritative without recovery
+ok 5 - trusted Stage 1 accepts Stage 2 surplus as authoritative without recovery
+  ---
+  duration_ms: 0.074083
+  type: 'test'
+  ...
+# Subtest: trusted equal counts complete and Stage 2 deficit still permits one recovery
+ok 6 - trusted equal counts complete and Stage 2 deficit still permits one recovery
+  ---
+  duration_ms: 0.055459
+  type: 'test'
+  ...
+# Subtest: Stage 2 surplus cannot complete Entire Chat without trusted Stage 1
+ok 7 - Stage 2 surplus cannot complete Entire Chat without trusted Stage 1
+  ---
+  duration_ms: 0.251625
+  type: 'test'
+  ...
+# Subtest: non-Entire count comparisons retain their existing exact-mismatch behavior
+ok 8 - non-Entire count comparisons retain their existing exact-mismatch behavior
+  ---
+  duration_ms: 0.070708
+  type: 'test'
+  ...
+# Subtest: matching counts pass numeric consistency; Entire Chat still separately requires trusted Stage 1
+ok 9 - matching counts pass numeric consistency; Entire Chat still separately requires trusted Stage 1
+  ---
+  duration_ms: 0.079958
+  type: 'test'
+  ...
+# Subtest: no Stage 1 count is treated as missing evidence, not as a mismatch
+ok 10 - no Stage 1 count is treated as missing evidence, not as a mismatch
+  ---
+  duration_ms: 1.140334
+  type: 'test'
+  ...
+# Subtest: actual count counts unique user messages by stable id
+ok 11 - actual count counts unique user messages by stable id
+  ---
+  duration_ms: 0.194958
+  type: 'test'
+  ...
+# Subtest: MV3 install lifecycle sends one approved install event only after consent
+ok 12 - MV3 install lifecycle sends one approved install event only after consent
+  ---
+  duration_ms: 18.962458
+  type: 'test'
+  ...
+# Subtest: background refuses telemetry consent unless optional host access is granted
+ok 13 - background refuses telemetry consent unless optional host access is granted
+  ---
+  duration_ms: 0.604916
+  type: 'test'
+  ...
+# Subtest: accepted job lifecycle events emit once and never include content or job identifiers
+ok 14 - accepted job lifecycle events emit once and never include content or job identifiers
+  ---
+  duration_ms: 2.71125
+  type: 'test'
+  ...
+# Subtest: failed, incomplete, and cancelled outcomes emit their matching approved events
+ok 15 - failed, incomplete, and cancelled outcomes emit their matching approved events
+  ---
+  duration_ms: 6.299208
+  type: 'test'
+  ...
+# Subtest: job recovery event is emitted only for a successfully resolved job
+ok 16 - job recovery event is emitted only for a successfully resolved job
+  ---
+  duration_ms: 9.404
+  type: 'test'
+  ...
+# Subtest: pending telemetry transport cannot block durable job completion
+ok 17 - pending telemetry transport cannot block durable job completion
+  ---
+  duration_ms: 1.337917
+  type: 'test'
+  ...
+# Subtest: job A and job B use independent storage keys
+ok 18 - job A and job B use independent storage keys
+  ---
+  duration_ms: 0.745583
+  type: 'test'
+  ...
+# Subtest: progress for job A does not mutate job B
+ok 19 - progress for job A does not mutate job B
+  ---
+  duration_ms: 0.836167
+  type: 'test'
+  ...
+# Subtest: Stage 1 active progress is capped at 99 and retains expansion state
+ok 20 - Stage 1 active progress is capped at 99 and retains expansion state
+  ---
+  duration_ms: 0.751708
+  type: 'test'
+  ...
+# Subtest: Stage 1 history expansion can lower progress and explains the change
+ok 21 - Stage 1 history expansion can lower progress and explains the change
+  ---
+  duration_ms: 1.73325
+  type: 'test'
+  ...
+# Subtest: current-position direction and pair progress are durable scalar metadata
+ok 22 - current-position direction and pair progress are durable scalar metadata
+  ---
+  duration_ms: 1.325875
+  type: 'test'
+  ...
+# Subtest: checkpoint stays independently recoverable and progress never copies it into meta
+ok 23 - checkpoint stays independently recoverable and progress never copies it into meta
+  ---
+  duration_ms: 1.285416
+  type: 'test'
+  ...
+# Subtest: lightweight progress updates do not write the heavy checkpoint key
+ok 24 - lightweight progress updates do not write the heavy checkpoint key
+  ---
+  duration_ms: 1.645541
+  type: 'test'
+  ...
+# Subtest: progress from the wrong tab is rejected even with a valid jobId
+ok 25 - progress from the wrong tab is rejected even with a valid jobId
+  ---
+  duration_ms: 0.840917
+  type: 'test'
+  ...
+# Subtest: five jobs can be created concurrently in different tabs
+ok 26 - five jobs can be created concurrently in different tabs
+  ---
+  duration_ms: 0.913459
+  type: 'test'
+  ...
+# Subtest: five checkpoint payloads remain isolated and none are duplicated in metadata
+ok 27 - five checkpoint payloads remain isolated and none are duplicated in metadata
+  ---
+  duration_ms: 1.868375
+  type: 'test'
+  ...
+# Subtest: same conversation in two tabs resolves to the current tab job
+ok 28 - same conversation in two tabs resolves to the current tab job
+  ---
+  duration_ms: 1.2405
+  type: 'test'
+  ...
+# Subtest: conversation URL can still identify a job when ChatGPT route IDs differ
+ok 29 - conversation URL can still identify a job when ChatGPT route IDs differ
+  ---
+  duration_ms: 0.173333
+  type: 'test'
+  ...
+# Subtest: popup recovery attaches to the matching running tab job
+ok 30 - popup recovery attaches to the matching running tab job
+  ---
+  duration_ms: 0.603917
+  type: 'test'
+  ...
+# Subtest: popup progress view rehydrates Stage 1 status and Stage 2 current-position direction
+ok 31 - popup progress view rehydrates Stage 1 status and Stage 2 current-position direction
+  ---
+  duration_ms: 0.367417
+  type: 'test'
+  ...
+# Subtest: popup resolves a same-tab job when browser omits the active tab URL
+ok 32 - popup resolves a same-tab job when browser omits the active tab URL
+  ---
+  duration_ms: 0.575042
+  type: 'test'
+  ...
+# Subtest: completed results for Entire, Current Position, and Recent N restore locally per tab
+ok 33 - completed results for Entire, Current Position, and Recent N restore locally per tab
+  ---
+  duration_ms: 2.721042
+  type: 'test'
+  ...
+# Subtest: terminal Recent-N result replaces a stale checkpoint with the exact completed pair set
+ok 34 - terminal Recent-N result replaces a stale checkpoint with the exact completed pair set
+  ---
+  duration_ms: 1.427125
+  type: 'test'
+  ...
+# Subtest: a tab reopens only its own result while another tab job keeps running
+ok 35 - a tab reopens only its own result while another tab job keeps running
+  ---
+  duration_ms: 2.286708
+  type: 'test'
+  ...
+# Subtest: unrelated tab does not recover a different conversation job
+ok 36 - unrelated tab does not recover a different conversation job
+  ---
+  duration_ms: 1.139
+  type: 'test'
+  ...
+# Subtest: Stop Job A only sets cancellation state on Job A
+ok 37 - Stop Job A only sets cancellation state on Job A
+  ---
+  duration_ms: 1.507333
+  type: 'test'
+  ...
+# Subtest: completion racing with Stop is recorded as cancelled, not complete
+ok 38 - completion racing with Stop is recorded as cancelled, not complete
+  ---
+  duration_ms: 0.9005
+  type: 'test'
+  ...
+# Subtest: an incomplete result racing with Stop remains cancelled
+ok 39 - an incomplete result racing with Stop remains cancelled
+  ---
+  duration_ms: 0.783834
+  type: 'test'
+  ...
+# Subtest: events with a stale or missing runId cannot mutate a job
+ok 40 - events with a stale or missing runId cannot mutate a job
+  ---
+  duration_ms: 1.011084
+  type: 'test'
+  ...
+# Subtest: a stop request does not allow deleting a still-running job
+ok 41 - a stop request does not allow deleting a still-running job
+  ---
+  duration_ms: 0.648167
+  type: 'test'
+  ...
+# Subtest: late older checkpoint cannot replace newer saved progress
+ok 42 - late older checkpoint cannot replace newer saved progress
+  ---
+  duration_ms: 0.696958
+  type: 'test'
+  ...
+# Subtest: completed job checkpoint remains available for recovery
+ok 43 - completed job checkpoint remains available for recovery
+  ---
+  duration_ms: 0.735208
+  type: 'test'
+  ...
+# Subtest: incomplete job retains useful checkpoint data with an explicit incomplete status
+ok 44 - incomplete job retains useful checkpoint data with an explicit incomplete status
+  ---
+  duration_ms: 0.737625
+  type: 'test'
+  ...
+# Subtest: terminal Stage 1 reason and scalar diagnostics survive worker restart
+ok 45 - terminal Stage 1 reason and scalar diagnostics survive worker restart
+  ---
+  duration_ms: 1.138375
+  type: 'test'
+  ...
+# Subtest: failed jobs retain their last checkpoint for recovery
+ok 46 - failed jobs retain their last checkpoint for recovery
+  ---
+  duration_ms: 0.876334
+  type: 'test'
+  ...
+# Subtest: service worker restart preserves jobs in extension storage
+ok 47 - service worker restart preserves jobs in extension storage
+  ---
+  duration_ms: 1.1285
+  type: 'test'
+  ...
+# Subtest: legacy meta checkpoint is readable and migrated without transcript duplication
+ok 48 - legacy meta checkpoint is readable and migrated without transcript duplication
+  ---
+  duration_ms: 0.620208
+  type: 'test'
+  ...
+# Subtest: browser startup converts running jobs to detached incomplete recovery records
+ok 49 - browser startup converts running jobs to detached incomplete recovery records
+  ---
+  duration_ms: 0.831833
+  type: 'test'
+  ...
+# Subtest: legacy global history is isolated from new job state
+ok 50 - legacy global history is isolated from new job state
+  ---
+  duration_ms: 1.185125
+  type: 'test'
+  ...
+# Subtest: closed tab detaches a running job as recoverable incomplete state
+ok 51 - closed tab detaches a running job as recoverable incomplete state
+  ---
+  duration_ms: 1.064542
+  type: 'test'
+  ...
+# Subtest: ambiguous detached runs require explicit selection instead of choosing newest
+ok 52 - ambiguous detached runs require explicit selection instead of choosing newest
+  ---
+  duration_ms: 1.486125
+  type: 'test'
+  ...
+# Subtest: registry normalizes conversation URLs and applies bounded terminal retention
+ok 53 - registry normalizes conversation URLs and applies bounded terminal retention
+  ---
+  duration_ms: 0.084917
+  type: 'test'
+  ...
+# Subtest: heartbeat and progress persist scalar lifecycle diagnostics without transcript content
+ok 54 - heartbeat and progress persist scalar lifecycle diagnostics without transcript content
+  ---
+  duration_ms: 1.660125
+  type: 'test'
+  ...
+# Subtest: same-tab running job survives a conversation URL mismatch; terminal mismatch is explicit
+ok 55 - same-tab running job survives a conversation URL mismatch; terminal mismatch is explicit
+  ---
+  duration_ms: 0.976041
+  type: 'test'
+  ...
+# Subtest: failed lookup exposes active tab, raw registry, index drift, and rejection reason
+ok 56 - failed lookup exposes active tab, raw registry, index drift, and rejection reason
+  ---
+  duration_ms: 0.806792
+  type: 'test'
+  ...
+# Subtest: lookup diagnostics distinguish an index entry whose job meta is missing
+ok 57 - lookup diagnostics distinguish an index entry whose job meta is missing
+  ---
+  duration_ms: 0.391667
+  type: 'test'
+  ...
+# Subtest: empty extension registry is reported independently of resolver output
+ok 58 - empty extension registry is reported independently of resolver output
+  ---
+  duration_ms: 0.327
+  type: 'test'
+  ...
+# Subtest: fresh service worker answers debug ping with its current storage namespace
+ok 59 - fresh service worker answers debug ping with its current storage namespace
+  ---
+  duration_ms: 0.290833
+  type: 'test'
+  ...
+# Subtest: fresh service worker resolves a persisted job without prior worker memory
+ok 60 - fresh service worker resolves a persisted job without prior worker memory
+  ---
+  duration_ms: 1.039
+  type: 'test'
+  ...
+# Subtest: registry read exception returns its controlled code, phase, name, and actual message
+ok 61 - registry read exception returns its controlled code, phase, name, and actual message
+  ---
+  duration_ms: 0.694583
+  type: 'test'
+  ...
+# Subtest: canonical message keys and Stage 1 diagnostics use the persistable registry schema
+ok 62 - canonical message keys and Stage 1 diagnostics use the persistable registry schema
+  ---
+  duration_ms: 0.334
+  type: 'test'
+  ...
+# Subtest: Stage 2 percentages always render exactly two decimal places
+ok 63 - Stage 2 percentages always render exactly two decimal places
+  ---
+  duration_ms: 3.340875
+  type: 'test'
+  ...
+# Subtest: temporary execution diagnostics are hidden by default and opt in with debug query
+ok 64 - temporary execution diagnostics are hidden by default and opt in with debug query
+  ---
+  duration_ms: 0.495459
+  type: 'test'
+  ...
+# Subtest: telemetry UI requests opt-in and emits only existing save/export/review actions
+ok 65 - telemetry UI requests opt-in and emits only existing save/export/review actions
+  ---
+  duration_ms: 2.799541
+  type: 'test'
+  ...
+# Subtest: popup rehydrates Stage 1 boundary, expansion, and confirmed completion honestly
+ok 66 - popup rehydrates Stage 1 boundary, expansion, and confirmed completion honestly
+  ---
+  duration_ms: 0.577958
+  type: 'test'
+  ...
+# Subtest: live Stage 1 progress preserves fractional display and uses boundary/completion labels
+ok 67 - live Stage 1 progress preserves fractional display and uses boundary/completion labels
+  ---
+  duration_ms: 0.458584
+  type: 'test'
+  ...
+# Subtest: popup rehydrates running Current Position Up and Down without inventing a total
+ok 68 - popup rehydrates running Current Position Up and Down without inventing a total
+  ---
+  duration_ms: 0.359834
+  type: 'test'
+  ...
+# Subtest: popup rehydrates running Entire Chat pair counts and percentage
+ok 69 - popup rehydrates running Entire Chat pair counts and percentage
+  ---
+  duration_ms: 0.306
+  type: 'test'
+  ...
+# Subtest: restored completed messages rebuild Q&A and existing Copy/Download actions remain present
+ok 70 - restored completed messages rebuild Q&A and existing Copy/Download actions remain present
+  ---
+  duration_ms: 0.517167
+  type: 'test'
+  ...
+# Subtest: running and terminal jobs render immediately with content-free lifecycle diagnostics
+ok 71 - running and terminal jobs render immediately with content-free lifecycle diagnostics
+  ---
+  duration_ms: 1.793125
+  type: 'test'
+  ...
+# Subtest: restored Recent-N completion displays exactly the checkpoint pair count and labels a confirmed short chat
+ok 72 - restored Recent-N completion displays exactly the checkpoint pair count and labels a confirmed short chat
+  ---
+  duration_ms: 0.811833
+  type: 'test'
+  ...
+# Subtest: running Stage 2 reopen renders the durable checkpoint without fabricating newer meta pairs
+ok 73 - running Stage 2 reopen renders the durable checkpoint without fabricating newer meta pairs
+  ---
+  duration_ms: 0.925875
+  type: 'test'
+  ...
+# Subtest: popup keeps raw lookup diagnostics visible when no job matched
+ok 74 - popup keeps raw lookup diagnostics visible when no job matched
+  ---
+  duration_ms: 0.447042
+  type: 'test'
+  ...
+# Subtest: popup preserves exact runtime transport errors and their phase
+ok 75 - popup preserves exact runtime transport errors and their phase
+  ---
+  duration_ms: 1.139208
+  type: 'test'
+  ...
+# Subtest: popup distinguishes undefined response, malformed envelope, handler error, and resolver no-match
+ok 76 - popup distinguishes undefined response, malformed envelope, handler error, and resolver no-match
+  ---
+  duration_ms: 0.492292
+  type: 'test'
+  ...
+# Subtest: popup accepts the direct job_debug_ping response and renders its worker identity
+ok 77 - popup accepts the direct job_debug_ping response and renders its worker identity
+  ---
+  duration_ms: 0.52875
+  type: 'test'
+  ...
+# Subtest: legacy payload parsing treats malformed/stale data as absent without throwing
+ok 78 - legacy payload parsing treats malformed/stale data as absent without throwing
+  ---
+  duration_ms: 0.595
+  type: 'test'
+  ...
+# Subtest: a running modern job rehydrates through ten popup opens for every legacy migration outcome
+ok 79 - a running modern job rehydrates through ten popup opens for every legacy migration outcome
+  ---
+  duration_ms: 32.697625
+  type: 'test'
+  ...
+# Subtest: legacy localStorage read failure is diagnostic-only and preserves modern rehydration
+ok 80 - legacy localStorage read failure is diagnostic-only and preserves modern rehydration
+  ---
+  duration_ms: 0.875084
+  type: 'test'
+  ...
+# Subtest: successful legacy import does not remove a newer payload written during the request
+ok 81 - successful legacy import does not remove a newer payload written during the request
+  ---
+  duration_ms: 0.665834
+  type: 'test'
+  ...
+# Subtest: non-fatal debug-ping and open-tabs failures remain diagnostic and do not block modern recovery
+ok 82 - non-fatal debug-ping and open-tabs failures remain diagnostic and do not block modern recovery
+  ---
+  duration_ms: 2.289292
+  type: 'test'
+  ...
+# Subtest: popup startup reports the exact failing phase without erasing facts already collected
+ok 83 - popup startup reports the exact failing phase without erasing facts already collected
+  ---
+  duration_ms: 4.752083
+  type: 'test'
+  ...
+# Subtest: installation UUID v4 is generated once, persisted, and reused by later clients/events
+ok 84 - installation UUID v4 is generated once, persisted, and reused by later clients/events
+  ---
+  duration_ms: 2.188791
+  type: 'test'
+  ...
+# Subtest: telemetry is silent until opt-in and decline prevents all requests
+ok 85 - telemetry is silent until opt-in and decline prevents all requests
+  ---
+  duration_ms: 0.440083
+  type: 'test'
+  ...
+# Subtest: opt-out aborts an active telemetry request and blocks subsequent events
+ok 86 - opt-out aborts an active telemetry request and blocks subsequent events
+  ---
+  duration_ms: 2.007708
+  type: 'test'
+  ...
+# Subtest: payload contains only endpoint-approved events and property keys
+ok 87 - payload contains only endpoint-approved events and property keys
+  ---
+  duration_ms: 0.653709
+  type: 'test'
+  ...
+# Subtest: unsupported event names and property values are dropped instead of forwarded
+ok 88 - unsupported event names and property values are dropped instead of forwarded
+  ---
+  duration_ms: 0.159375
+  type: 'test'
+  ...
+# Subtest: network failures are swallowed and timed-out requests are aborted once without retry
+ok 89 - network failures are swallowed and timed-out requests are aborted once without retry
+  ---
+  duration_ms: 43.118125
+  type: 'test'
+  ...
+# Subtest: delivery failures are logged only for development extension IDs
+ok 90 - delivery failures are logged only for development extension IDs
+  ---
+  duration_ms: 0.371625
+  type: 'test'
+  ...
+# Subtest: denied optional host permission keeps consent false and prevents telemetry requests
+ok 91 - denied optional host permission keeps consent false and prevents telemetry requests
+  ---
+  duration_ms: 0.112166
+  type: 'test'
+  ...
+# Subtest: manifest keeps getmanov.com out of required access and declares it as the only optional host
+ok 92 - manifest keeps getmanov.com out of required access and declares it as the only optional host
+  ---
+  duration_ms: 0.064333
+  type: 'test'
+  ...
+1..92
+# tests 215
+# suites 0
+# pass 215
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4044.585875

@@ -1,0 +1,44 @@
+[
+  {
+    "locale": "de",
+    "localized_file": "src/pages/de/notes/writers-archive-chatgpt-brainstorming-sessions/index.md",
+    "source_text": "ten headline options;",
+    "localized_text": "zehn Überschriftenideen;",
+    "reason": "Manual target-language correction after the local model changed numeric-token inventory."
+  },
+  {
+    "locale": "fr",
+    "localized_file": "src/pages/fr/notes/export-chatgpt-chats-as-txt/index.md",
+    "source_text": "Example filename:",
+    "localized_text": "Exemple de nom de fichier :",
+    "reason": "Manual target-language correction after the local model changed numeric-token inventory."
+  },
+  {
+    "locale": "fr",
+    "localized_file": "src/pages/fr/notes/export-chatgpt-chats-as-txt/index.md",
+    "source_text": "A messy TXT file usually becomes a messy PDF, DOCX, or HTML file.",
+    "localized_text": "Un fichier TXT mal structuré devient généralement un fichier PDF, DOCX ou HTML mal structuré.",
+    "reason": "Manual target-language correction after the local model changed numeric-token inventory."
+  },
+  {
+    "locale": "fr",
+    "localized_file": "src/pages/fr/notes/export-long-chatgpt-chats/index.md",
+    "source_text": "a polished PDF for formal sharing;",
+    "localized_text": "un PDF soigné pour un partage formel ;",
+    "reason": "Manual target-language correction after the local model changed numeric-token inventory."
+  },
+  {
+    "locale": "fr",
+    "localized_file": "src/pages/fr/notes/export-single-chatgpt-conversation/index.md",
+    "source_text": "a polished PDF for formal sharing;",
+    "localized_text": "un PDF soigné pour un partage formel ;",
+    "reason": "Manual target-language correction after the local model changed numeric-token inventory."
+  },
+  {
+    "locale": "fr",
+    "localized_file": "src/pages/fr/notes/export-single-chatgpt-conversation/index.md",
+    "source_text": "a polished PDF;",
+    "localized_text": "un PDF soigné ;",
+    "reason": "Manual target-language correction after the local model changed numeric-token inventory."
+  }
+]

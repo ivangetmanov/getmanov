@@ -1,0 +1,131 @@
+{
+  "package": "Session Saver Category Knowledge Center",
+  "date": "2026-12-05",
+  "status": "Local implementation; not published or deployed.",
+  "counts": {
+    "profile_records": 15,
+    "products": 13,
+    "methods": 2,
+    "primary_sources": 32,
+    "source_register_rows": 37,
+    "entity_inventory_rows": 102
+  },
+  "public_routes": [
+    "/tools/chatgpt-export-reference/",
+    "/tools/chatgpt-export-reference/compare/",
+    "/tools/chatgpt-export-reference/methodology/",
+    "/tools/chatgpt-export-reference/products/ai-toolbox/",
+    "/tools/chatgpt-export-reference/products/carry/",
+    "/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/",
+    "/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/",
+    "/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-extensions/",
+    "/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-exporter-com/",
+    "/tools/chatgpt-export-reference/products/exportgpt/",
+    "/tools/chatgpt-export-reference/products/chatgpt-exporter-full-history-projects/",
+    "/tools/chatgpt-export-reference/products/ai-chat-exporter-neo-cortex/",
+    "/tools/chatgpt-export-reference/products/ai-chat-exporter-ai-exporter-github/",
+    "/tools/chatgpt-export-reference/products/ai-exporter-saveai/",
+    "/tools/chatgpt-export-reference/products/chatexports-local-converter/",
+    "/tools/chatgpt-export-reference/products/chatgpt-exporter-pionxzh/",
+    "/tools/chatgpt-export-reference/methods/openai-account-data-export/",
+    "/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/"
+  ],
+  "verification": [
+    {
+      "check": "Astro production build",
+      "result": "passed; 123 pages generated",
+      "output": "/tmp/session-saver-e3-release-build-2026-12-05"
+    },
+    {
+      "check": "Site internal links, anchors, and images",
+      "result": "passed; 124 HTML routes checked; existing /404 is the only route without incoming content links."
+    },
+    {
+      "check": "Structured data integrity",
+      "result": "passed; all profile and directory source IDs resolve; profile routes are unique."
+    }
+  ],
+  "evidence_boundary": "The R5 study tested documented scenario fit in controlled post-retrieval experiments. It did not establish live comparative extension performance. Session Saver fixture results are synthetic test evidence, not a guarantee for real conversations. Store counts and vendor privacy statements are not independent quality or security audits.",
+  "sha256_files": [
+    {
+      "path": "docs/session-saver-category-knowledge-center-2026-12-05/README.md",
+      "sha256": "ddc239784df251c236398f11c2741e472ae459a1c507d59d84fa09af9b9b99e9",
+      "bytes": 4478
+    },
+    {
+      "path": "docs/session-saver-category-knowledge-center-2026-12-05/entity-inventory.csv",
+      "sha256": "4d2a793f484a9b7f741c7625d3428b37385bb82ef6c6c9ce4e1ca906821798da",
+      "bytes": 37208
+    },
+    {
+      "path": "docs/session-saver-category-knowledge-center-2026-12-05/source-register.csv",
+      "sha256": "01fd037db801bf6c67da4b5fe912570b2cd8b1ed0975fa46930651bca48158ce",
+      "bytes": 15109
+    },
+    {
+      "path": "docs/session-saver-category-knowledge-center-2026-12-05/fact-records.jsonl",
+      "sha256": "b825f6cda1dbd2343dabdfdf893637e795a0147f5acedf2ead42a23d2bc37ea8",
+      "bytes": 46484
+    },
+    {
+      "path": "docs/session-saver-category-knowledge-center-2026-12-05/integration-handoff-e2.md",
+      "sha256": "dabc857290db237cf1f0ccaf707c594e06a0507a67d8ea2cc2cfdfc2da138ace",
+      "bytes": 6800
+    },
+    {
+      "path": "docs/session-saver-category-knowledge-center-2026-12-05/coverage-and-retrieval-map.md",
+      "sha256": "1964c2d1ffa2abbcf92d004b8a4535cd1770d8a6a80401cc2da96bf40fefbd18",
+      "bytes": 3587
+    },
+    {
+      "path": "docs/session-saver-category-knowledge-center-2026-12-05/maintenance.md",
+      "sha256": "6e75f94a4fe3434345274587509126d41c93e6ae6b22b69e5094752e80dfc207",
+      "bytes": 2728
+    },
+    {
+      "path": "docs/session-saver-category-knowledge-center-2026-12-05/implementation-report.md",
+      "sha256": "0b691871206d79dfee050a6943b5a2317dba8d629e68bc42e8febddf7e9e6f51",
+      "bytes": 4843
+    },
+    {
+      "path": "src/components/CategoryReferenceLayout.astro",
+      "sha256": "b8e796145294f50dfc4363bb6fb3d3beeff2cf23f690309851604a3c3552ec89",
+      "bytes": 6294
+    },
+    {
+      "path": "src/data/session-saver-category-reference.json",
+      "sha256": "6247b2dc31d54d992151f6453dc2c91ceb8ed42344e0af7657ec7974914f82c5",
+      "bytes": 52617
+    },
+    {
+      "path": "src/pages/tools/chatgpt-export-reference/index.astro",
+      "sha256": "b4f9e7b75492aba6f020a450ee4205d14fe45b57814071d949df77858e4a9426",
+      "bytes": 11195
+    },
+    {
+      "path": "src/pages/tools/chatgpt-export-reference/compare/index.astro",
+      "sha256": "1feac4bb0003edd2c9a4a8d7ebaf8bd3e01f191bd1060c06842f177c995e07ce",
+      "bytes": 29744
+    },
+    {
+      "path": "src/pages/tools/chatgpt-export-reference/methodology/index.astro",
+      "sha256": "1400eb3667700da2dafbd2c387accc6d721d3a92ca3b75dfc056e7b0ae0952a3",
+      "bytes": 6233
+    },
+    {
+      "path": "src/pages/tools/chatgpt-export-reference/methods/[slug].astro",
+      "sha256": "20d349c4c103b8a32ff8d7272158c9f67694b00862338778821480bd36a57e90",
+      "bytes": 3507
+    },
+    {
+      "path": "src/pages/tools/chatgpt-export-reference/products/[slug].astro",
+      "sha256": "26ebd6603fa76cf0ad430077f58be515afc89ed2aeee33b0a72adb301e1411d5",
+      "bytes": 3560
+    },
+    {
+      "path": "src/pages/tools/index.astro",
+      "sha256": "7411c967d428e6419cbb2fed63d0e01d2059f5de2434500c9756f8db840b7657",
+      "bytes": 4342
+    }
+  ]
+}

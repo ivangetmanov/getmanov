@@ -1,0 +1,88 @@
+---
+import CategoryReferenceLayout from "../../../../../components/CategoryReferenceLayout.astro";
+import reference from "../../../../../data/session-saver-category-reference.it.json";
+
+export function getStaticPaths() {
+  return reference.profiles
+    .filter((profile) => profile.type === "product")
+    .map((profile) => ({ params: { slug: profile.slug }, props: { profile } }));
+}
+
+const { profile } = Astro.props;
+const sources = profile.sourceIds.map((id) => reference.sources.find((source) => source.id === id)).filter(Boolean);
+const canonical = "/it/tools/chatgpt-export-reference/products/" + profile.slug + "/";
+const pageUrl = "https://getmanov.com/it/tools/chatgpt-export-reference/products/" + profile.slug + "/";
+const structuredData = { "@context": "https://schema.org", "@type": "WebPage", name: profile.title + " · Scheda prodotto", description: profile.overview, url: pageUrl, inLanguage: "it" };
+
+---
+
+<CategoryReferenceLayout structuredData={structuredData} breadcrumbs={{ tools: "Strumenti", category: "Riferimento per l’esportazione di ChatGPT", ariaLabel: "Riferimento per l’esportazione di ChatGPT", toolsHref: "/tools/", categoryHref: "/it/tools/chatgpt-export-reference/" }} title={profile.title + " Riferimento | ChatGPT Centro di conoscenza dell'esportazione"} description={profile.overview} canonical={canonical}>
+  <article class="reference-content">
+    <header>
+      <p class="ref-eyebrow">Riferimento del prodotto · controllato 5 Dicembre 2026</p>
+      <h1>{profile.title}</h1>
+      <p class="ref-lede">{profile.subtitle}</p>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/it/tools/chatgpt-export-reference/">Centro di conoscenza</a>
+        <a class="ref-pill" href="/it/tools/chatgpt-export-reference/compare/">Confronta i metodi</a>
+        {profile.storeId && <span class="ref-pill">Chrome Web Store ID: {profile.storeId}</span>}
+      </div>
+    </header>
+
+    <aside class="ref-callout">
+      <h2>Identità e prove</h2>
+      <p>{profile.identity}</p>
+      <p>{reference.disclosure}</p>
+    </aside>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Che cosa è</p>
+      <h2>Ambito e uso previsto</h2>
+      <p>{profile.overview}</p>
+      <h3>Peggiore indagare quando</h3>
+      <ul class="ref-list">{profile.fit.map((item) => <li>{item}</li>)}</ul>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Fatti di base</p>
+      <h2>Cosa dicono le fonti attuali</h2>
+      <div class="ref-facts">
+        {profile.facts.map((fact) => (
+          <article class="ref-fact">
+            <span class="ref-evidence">{fact.evidence}</span>
+            <h3>{fact.label}</h3>
+            <p>{fact.value}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Limiti noti</p>
+      <h2>Che cosa questa prova non stabilisce</h2>
+      <ul class="ref-list">{profile.limits.map((item) => <li>{item}</li>)}</ul>
+      <div class="ref-callout"><p>{profile.sourceNote}</p></div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Fonti primarie</p>
+      <h2>Registro delle fonti</h2>
+      <ul class="ref-source-list">
+        {sources.map((source) => (
+          <li><a href={source.url} rel="noreferrer">{source.title}</a><span class="ref-meta"> · {source.kind} · checked {source.checkedAt}</span></li>
+        ))}
+      </ul>
+      <p class="ref-meta">Versione, prezzi, ammissibilità e caratteristiche possono cambiare. Seguire la fonte primaria per i termini attuali.</p>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Riferimenti di categoria correlati</p>
+      <h2>Confronta questa opzione con il resto della categoria</h2>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/it/tools/chatgpt-export-reference/compare/">Confronto tra gli scenari</a>
+        <a class="ref-pill" href="/it/notes/chatgpt-data-export-vs-single-chat-export/">Esportazione account vs chat</a>
+        <a class="ref-pill" href="/it/notes/chatgpt-export-formats-txt-markdown-pdf-json/">Guida al formato</a>
+      </div>
+    </section>
+  </article>
+</CategoryReferenceLayout>

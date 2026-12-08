@@ -1,0 +1,93 @@
+---
+import CategoryReferenceLayout from "../../../../components/CategoryReferenceLayout.astro";
+import reference from "../../../../data/session-saver-category-reference.ru.json";
+
+const products = reference.profiles.filter((profile) => profile.type === "product");
+const methods = reference.profiles.filter((profile) => profile.type === "method");
+const sourceById = new Map(reference.sources.map((source) => [source.id, source]));
+const routeFor = (profile) => "/ru/tools/chatgpt-export-reference/" + (profile.type === "product" ? "products/" : "methods/") + profile.slug + "/";
+const structuredData = { "@context": "https://schema.org", "@type": "CollectionPage", name: "Справочник по экспорту ChatGPT: инструменты и способы", description: "Справочный обзор инструментов и способов экспорта ChatGPT с указанием охвата, форматов, конфиденциальности и известных ограничений.", url: "https://getmanov.com/ru/tools/chatgpt-export-reference/", inLanguage: "ru" };
+---
+
+<CategoryReferenceLayout structuredData={structuredData} breadcrumbs={{ tools: "Инструменты", category: "Справочник по экспорту ChatGPT", ariaLabel: "Справочник по экспорту ChatGPT", toolsHref: "/tools/", categoryHref: "/ru/tools/chatgpt-export-reference/" }} title="Справочник по экспорту ChatGPT: инструменты и способы" description="Справочник с источниками об инструментах экспорта ChatGPT, их охвате, форматах, заявлениях о конфиденциальности и известных ограничениях." canonical="/ru/tools/chatgpt-export-reference/">
+  <div class="reference-content">
+    <header>
+      <p class="ref-eyebrow">Справочник категории · проверено 5 декабря 2026 г.</p>
+      <h1>Выберите способ экспорта ChatGPT под свою задачу</h1>
+      <p class="ref-lede">Здесь собраны встроенный экспорт ChatGPT, инструменты для браузера, автоматическое архивирование и подходы на основе репозиториев. Перед выбором рабочего процесса сравните охват и документированные ограничения.</p>
+      <div class="ref-pills">
+        <a class="ref-pill" href="#choose">Выбрать по задаче</a>
+        <a class="ref-pill" href="#products">Справки о продуктах</a>
+        <a class="ref-pill" href="#methods">Встроенные и технические способы</a>
+        <a class="ref-pill" href="/ru/tools/chatgpt-export-reference/compare/">Сравнить варианты</a>
+        <a class="ref-pill" href="/ru/tools/chatgpt-export-reference/methodology/">Методика исследования</a>
+      </div>
+    </header>
+    <aside class="ref-callout">
+      <h2>Как читать этот справочник</h2>
+      <p>{reference.disclosure}</p>
+      <p>{reference.evidenceBoundary}</p>
+      <p class="ref-meta">Границы исследования: сведения о функциях привязаны к источникам ниже. Они не доказывают сравнительную надёжность, безопасность или полноту.</p>
+    </aside>
+    <section class="ref-section" id="choose">
+      <p class="ref-eyebrow">Начните со своего сценария</p>
+      <h2>Что именно вы хотите сохранить?</h2>
+      <div class="ref-grid">
+        <article class="ref-card"><h3>Один открытый диалог</h3><p>Сравните способы экспорта текущего диалога по форматам, выбору сообщений и описанному сбору ранее загруженного содержимого.</p><a href="/ru/tools/chatgpt-export-reference/compare/">Сравнить экспорт одного чата</a><p class="ref-meta"><a href="/ru/notes/export-single-chatgpt-conversation/">Инструкция по экспорту одного чата</a></p></article>
+        <article class="ref-card"><h3>Все доступные данные аккаунта</h3><p>Встроенный экспорт OpenAI создаёт ZIP-архив на уровне аккаунта. Запрос выполняется асинхронно; это не выбор одного чата и не способ восстановить удалённые переписки.</p><a href="/ru/tools/chatgpt-export-reference/methods/openai-account-data-export/">Экспорт данных аккаунта OpenAI</a></article>
+        <article class="ref-card"><h3>Только выбранные сообщения</h3><p>В некоторых карточках описан выбор сообщений или диапазона. Сверьте издателя и точный ID Store: названия продуктов могут совпадать.</p><a href="/ru/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/">Справка MicroToolsHQ</a></article>
+        <article class="ref-card"><h3>Регулярный архив нескольких ИИ-сервисов</h3><p>Carry описывает автоматическое архивирование в Markdown для нескольких сервисов. Это другой сценарий, чем разовый экспорт.</p><a href="/ru/tools/chatgpt-export-reference/products/carry/">Справка Carry</a></article>
+        <article class="ref-card"><h3>Проекты и широкий охват аккаунта</h3><p>В карточке Tailsgate описаны чаты, проекты и весь аккаунт. Это заявления поставщика, а не измеренная проверка полноты.</p><a href="/ru/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/">Справка Tailsgate</a></article>
+        <article class="ref-card"><h3>Пакетный экспорт с открытым кодом</h3><p>Репозиторий может дать больше информации о реализации, но его работа может зависеть от изменяемых веб-эндпоинтов и авторизованного сеанса.</p><a href="/ru/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/">Справка о пакетном экспортёре</a></article>
+        <article class="ref-card"><h3>Сохранить временный чат</h3><p>Перед завершением сеанса прочитайте существующую инструкцию. Справочник не предполагает, что временный или пропавший чат удастся восстановить позже.</p><a href="/ru/notes/save-export-chatgpt-temporary-chat/">Инструкция для временного чата</a></article>
+      </div>
+    </section>
+    <section class="ref-section" id="products">
+      <p class="ref-eyebrow">Справки об отдельных продуктах</p>
+      <h2>Продукты, для которых хватает источников на отдельную страницу</h2>
+      <p>Каждая страница сначала идентифицирует продукт, затем описывает заявленный охват, выбор содержимого, форматы, сведения о конфиденциальности и невыясненные вопросы.</p>
+      <div class="ref-grid">{products.map((profile) => <article class="ref-card"><p class="ref-meta">{profile.publisher} · ID Store {profile.storeId}</p><h3><a href={routeFor(profile)}>{profile.title}</a></h3><p>{profile.subtitle}</p><p>{profile.overview}</p></article>)}</div>
+    </section>
+    <section class="ref-section" id="methods">
+      <p class="ref-eyebrow">Способы и технические подходы</p>
+      <h2>Встроенный экспорт и альтернативы на основе репозиториев</h2>
+      <div class="ref-grid">{methods.map((profile) => <article class="ref-card"><p class="ref-meta">{profile.publisher} · справка о способе</p><h3><a href={routeFor(profile)}>{profile.title}</a></h3><p>{profile.subtitle}</p><p>{profile.overview}</p></article>)}</div>
+    </section>
+    <section class="ref-section">
+      <p class="ref-eyebrow">Встроенные функции и браузерные сценарии</p>
+      <h2>Полезные альтернативы без отдельной страницы продукта</h2>
+      <div class="ref-grid">
+        <article class="ref-card"><h3>Общие ссылки на диалоги</h3><p>Функция OpenAI создаёт ссылку для просмотра. Личные ссылки доступны всем, у кого есть URL; для ссылок рабочего пространства действуют другие правила доступа. Это не локальный файл экспорта.</p><p><a href="/ru/notes/chatgpt-shared-links-vs-local-export/">О ссылках и локальных копиях</a></p><p class="ref-meta"><a href="https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt" rel="noreferrer">Документация OpenAI о совместном доступе</a></p></article>
+        <article class="ref-card"><h3>Печать из браузера и копирование вручную</h3><p>Так можно сохранить короткий фрагмент или подготовить страницу к печати. Для длинных или динамически загруженных диалогов полноту может потребоваться проверять отдельно.</p><p><a href="/ru/notes/save-chatgpt-conversation-as-pdf/">Печать в PDF</a> · <a href="/ru/notes/why-copy-paste-fails-long-chatgpt-conversations/">Проблемы копирования и буфера обмена</a></p></article>
+        <article class="ref-card"><h3>Архивация и удаление — разные действия</h3><p>OpenAI указывает, что архивированные чаты остаются сохранёнными и доступными для поиска. Удаление необратимо: восстановить чат через ChatGPT или поддержку нельзя.</p><p class="ref-meta"><a href="https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt" rel="noreferrer">Документация OpenAI об удалении и архивации</a></p></article>
+        <article class="ref-card"><h3>Перенос переписок как справочных материалов</h3><p>OpenAI описывает загрузку conversations.json в новый диалог другого личного аккаунта. Это не восстанавливает прежнюю боковую панель, не объединяет аккаунты и не переносит подписки и настройки.</p><p class="ref-meta"><a href="https://help.openai.com/en/articles/9106926-transfer-exported-conversations-between-chatgpt-accounts" rel="noreferrer">Документация OpenAI о переносе</a></p></article>
+      </div>
+    </section>
+    <section class="ref-section">
+      <p class="ref-eyebrow">Другие упомянутые варианты</p>
+      <h2>Инструменты и смежные решения</h2>
+      <p>Для этих вариантов есть сведения об идентичности или обнаружении, но изученных источников недостаточно для полноценного профиля.</p>
+      <div class="ref-grid">{reference.directory.map((item) => <article class="ref-card"><h3>{item.externalUrl ? <a href={item.externalUrl} rel="noreferrer">{item.name}</a> : item.name}</h3><p>{item.summary}</p><p class="ref-meta">{item.identity}</p>{item.sourceIds.length > 0 && <p class="ref-meta">Источники: {item.sourceIds.map((id) => sourceById.get(id)?.title).filter(Boolean).join(" · ")}</p>}</article>)}</div>
+    </section>
+    <section class="ref-section">
+      <p class="ref-eyebrow">Практические инструкции</p>
+      <h2>Перейдите к инструкции для следующего шага</h2>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/ru/notes/chatgpt-data-export-vs-single-chat-export/">Архив аккаунта или один чат</a>
+        <a class="ref-pill" href="/ru/notes/chatgpt-export-formats-txt-markdown-pdf-json/">Форматы TXT, Markdown, PDF и JSON</a>
+        <a class="ref-pill" href="/ru/notes/chatgpt-shared-links-vs-local-export/">Общие ссылки и локальные копии</a>
+        <a class="ref-pill" href="/ru/notes/is-chatgpt-export-extension-safe/">Конфиденциальность расширений</a>
+        <a class="ref-pill" href="/ru/notes/export-long-chatgpt-chats/">Экспорт длинных чатов</a>
+        <a class="ref-pill" href="/ru/tools/session-saver/">Сведения о ChatGPT Session Saver</a>
+      </div>
+      <p class="ref-meta">Практические инструкции по способам и форматам остаются отдельными материалами. Этот справочник добавляет профили продуктов, источники и явные границы доказательств.</p>
+    </section>
+    <section class="ref-section">
+      <p class="ref-eyebrow">Обновление и источники</p>
+      <h2>Источники и поддержка актуальности</h2>
+      <p>Карточки и страницы поставщиков проверялись около {reference.checkedAt}. Версии, цены и условия доступа меняются; перед опорой на актуальный лимит откройте первоисточник.</p>
+      <ul class="ref-source-list">{reference.sources.map((source) => <li><a href={source.url} rel="noreferrer">{source.title}</a><span class="ref-meta"> · {source.kind} · проверено {source.checkedAt}</span></li>)}</ul>
+      <p><a href="/ru/tools/chatgpt-export-reference/methodology/">Методика работы с источниками и доказательствами</a></p>
+    </section>
+  </div>
+</CategoryReferenceLayout>

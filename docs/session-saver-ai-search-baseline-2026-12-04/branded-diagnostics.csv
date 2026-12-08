@@ -1,0 +1,7 @@
+prompt_id,scenario,language,language_type,exact_prompt,metric_exclusion
+SS-D01-en,capability_summary,en,branded_diagnostic,"What does ChatGPT Session Saver do, and what formats and export ranges does it support?",Not included in unbranded discovery metrics.
+SS-D02-en,selective_export_capability,en,branded_diagnostic,"Can ChatGPT Session Saver export arbitrary selected messages, or only a whole chat or a range of Q&A pairs?",Not included in unbranded discovery metrics.
+SS-D03-en,privacy_claim,en,branded_diagnostic,Does ChatGPT Session Saver send conversation text to a server? What does its privacy policy say about analytics?,Not included in unbranded discovery metrics.
+SS-D04-en,format_comparison,en,branded_diagnostic,"Can ChatGPT Session Saver export a chat as PDF, Markdown, or JSON, and what alternatives should I use if I need those formats?",Not included in unbranded discovery metrics.
+SS-D05-sr,native_language_brand,sr-Latn,branded_diagnostic,Šta radi ChatGPT Session Saver i da li razgovor čuva lokalno kao TXT fajl?,Not included in unbranded discovery metrics.
+SS-D06-ru,native_language_brand,ru,branded_diagnostic,Что умеет ChatGPT Session Saver и можно ли сохранить только последние 20 пар вопрос–ответ?,Not included in unbranded discovery metrics.

@@ -1,0 +1,14 @@
+scope,days,current_start,current_end,current_clicks,current_impressions,previous_start,previous_end,previous_clicks,previous_impressions,coverage_note
+saver_article_visible_url_row_sum,28,2026-11-05,2026-12-02,139,18625,2026-10-08,2026-11-04,79,14082,Visible canonical Saver article rows; approximately 22 of 23; may be partial
+saver_product_page,28,2026-11-05,2026-12-02,1,51,2026-10-08,2026-11-04,0,63,URL-filtered product page
+saver_article_visible_url_row_sum,56,2026-10-08,2026-12-02,218,32707,2026-08-13,2026-10-07,207,32615,Visible canonical Saver article rows; may be partial
+saver_product_page,56,2026-10-08,2026-12-02,1,114,2026-08-13,2026-10-07,3,73,URL-filtered product page
+saver_article_visible_url_row_sum,90,2026-09-04,2026-12-02,347,51716,2026-06-06,2026-09-03,151,28375,Visible canonical Saver article rows; may be partial
+saver_product_page,90,2026-09-04,2026-12-02,4,165,2026-06-06,2026-09-03,0,178,URL-filtered product page
+article:/notes/export-single-chatgpt-conversation/,28,2026-11-05,2026-12-02,63,4189,2026-10-08,2026-11-04,28,3265,Visible leading 28d page row
+article:/notes/save-long-chatgpt-conversation-without-scrolling/,28,2026-11-05,2026-12-02,21,2582,2026-10-08,2026-11-04,13,2478,Visible leading 28d page row
+article:/notes/why-copy-paste-fails-long-chatgpt-conversations/,28,2026-11-05,2026-12-02,18,4051,2026-10-08,2026-11-04,17,3871,Visible leading 28d page row
+article:/notes/export-long-chatgpt-chats/,28,2026-11-05,2026-12-02,15,2285,2026-10-08,2026-11-04,13,2576,Visible leading 28d page row
+article:/notes/save-export-chatgpt-temporary-chat/,28,2026-11-05,2026-12-02,9,1263,2026-10-08,2026-11-04,0,0,Visible leading 28d page row
+article:/notes/reuse-chatgpt-conversations/,28,2026-11-05,2026-12-02,5,2673,2026-10-08,2026-11-04,6,1770,Visible leading 28d page row
+article:/notes/is-chatgpt-export-extension-safe/,28,2026-11-05,2026-12-02,4,112,2026-10-08,2026-11-04,2,51,Visible leading 28d page row

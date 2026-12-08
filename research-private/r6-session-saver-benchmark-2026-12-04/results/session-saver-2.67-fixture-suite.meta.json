@@ -1,0 +1,35 @@
+{
+  "captured_at_local": "2026-12-04T19:58:43.623530+01:00",
+  "captured_at_utc": "2026-12-04T18:58:43.623530+00:00",
+  "working_directory": "/Users/ivangetmanov/PycharmProjects/plagins/ChatGPT_Session_Saver stable\u00a0\u2014 \u0432\u0435\u0442\u043a\u0430 2 (actual)",
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "tests/dom-adapter.test.js",
+    "tests/extraction-engine.test.js",
+    "tests/extraction-validation.test.js",
+    "tests/job-registry.test.js",
+    "tests/popup-rehydration.test.js",
+    "tests/session-saver-telemetry.test.js"
+  ],
+  "node_version": "v24.14.0",
+  "platform": "macOS-26.3-arm64-arm-64bit",
+  "browser": "Not involved; Node/jsdom deterministic fixtures only.",
+  "exit_code": 0,
+  "test_files": [
+    "tests/dom-adapter.test.js",
+    "tests/extraction-engine.test.js",
+    "tests/extraction-validation.test.js",
+    "tests/job-registry.test.js",
+    "tests/popup-rehydration.test.js",
+    "tests/session-saver-telemetry.test.js"
+  ],
+  "summary": [
+    "1..92",
+    "# tests 215",
+    "# pass 215",
+    "# fail 0"
+  ],
+  "output_file": "session-saver-2.67-fixture-suite.tap.txt"
+}

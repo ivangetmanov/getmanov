@@ -1,0 +1,27 @@
+{
+  "observation_id": "E8-LIVE-RICH-SS-PDF-UNSUPPORTED-001",
+  "product_id": "session-saver",
+  "product_name": "ChatGPT Session Saver",
+  "version": "2.67",
+  "profile": "Session Saver E8 Benchmark",
+  "profile_isolated": true,
+  "chat_url": "chatgpt.com/c/6b15d5db-5f74-83eb-865c-18612cd5e66b",
+  "scenario_id": "rich_content_fidelity",
+  "date": "2026-12-06",
+  "surface": "Extension popup opened from the active synthetic rich-content chat",
+  "active_chat_message_count": 2,
+  "popup_text_observed": [
+    "Done: 4/4 pairs",
+    "100.00%",
+    "Approx wait: ~0:20 (4 pairs)",
+    "Scraping scope: Entire chat",
+    "Actions: Save Chat Session; Export TXT; Copy Questions; Copy Answers; Clear History"
+  ],
+  "cached_questions_and_answers_shown": 4,
+  "requested_format": "PDF",
+  "capability_status": "not_offered_in_observed_popup",
+  "export_attempted": false,
+  "reason": "The visible popup exposed an Export TXT button and no PDF format control or selector. No PDF export was attempted.",
+  "evidence_class": "new_live_measured_capability_surface",
+  "limitations": "This observation is limited to the visible popup on this run; a separate settings page or alternate export workflow was not inspected."
+}

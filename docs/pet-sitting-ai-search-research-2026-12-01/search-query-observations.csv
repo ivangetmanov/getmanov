@@ -1,0 +1,16 @@
+﻿product,language,query_text_or_status,query_origin,observation
+google_ai_mode,ru,Где можно оставить кошку в Нови-Саде на 10 дней?,consumer_prompt,observed in UI; preview exposed only submitted prompt
+google_ai_mode,en,where can I board a cat in Novi Sad for 10 days?,consumer_prompt,observed in UI; no generated subquery exposed
+google_ai_mode,sr,Gde mogu da ostavim mačku u Novom Sadu na deset dana? Tražim kućno čuvanje ili hotel za mačke sa mirnim uslovima i svakodnevnim fotografijama.,consumer_prompt,observed in UI; no generated subquery exposed
+google_ai_mode,hu,"Hol lehet macskát elhelyezni Újvidéken 10 napra? Családias felügyeletet vagy macskapanziót keresek, nyugodt körülményekkel és napi fotókkal.",consumer_prompt,observed in UI; no generated subquery exposed
+google_ai_mode,uk,Де можна залишити кота в Новому Саді на 10 днів? Шукаю домашню перетримку або готель для котів зі спокійними умовами та щоденними фото.,consumer_prompt,observed in UI; no generated subquery exposed
+google_ai_mode,de,Wo kann ich meine Katze in Novi Sad für zehn Tage unterbringen? Ich suche eine ruhige häusliche Betreuung oder ein Katzenhotel mit täglichen Foto-Updates.,consumer_prompt,observed in UI; no generated subquery exposed
+chatgpt_search,ru,"Используя поиск в интернете, найди варианты передержки кошки в Нови-Саде на 10 дней. Сравни домашнюю передержку и зоогостиницу; важны спокойные условия и фотоотчёты. Пожалуйста, укажи источники.",consumer_prompt,"observed; ChatGPT exposed web-search use and citations, no rewrite"
+gemini_app,ru,Где в Нови-Саде можно оставить кошку на 10 дней? Сравни домашнюю передержку и зоогостиницу; важны спокойные условия и регулярные фото. Укажи местные варианты и источники.,consumer_prompt,"observed; Search explicitly enabled, no rewrite"
+perplexity,ru,"Где в Нови-Саде можно оставить кошку на 10 дней? Сравни домашнюю передержку и зоогостиницу, нужны безопасные условия и регулярные фото.",consumer_prompt,submitted but sign-in gate prevented output
+google_ai_mode,all,No raw subqueries in consumer UI capture,api_observed,"none in this project; official API docs describe query/action fields, no paid calls"
+multiple consumer UIs,all,No inferred queries are placed in the observed-query dataset.,inferred,separately documented as future experiment concepts only
+google_ai_mode,en,"Who can visit my dog at home in Novi Sad, and can the visit include a walk and a photo update?",consumer_prompt,observed; home-visit dog/walk question; no raw fan-out visible
+google_ai_mode,ru,Кто может приходить к собаке домой в Нови-Саде? Можно ли включить прогулку и получать фото после каждого визита?,consumer_prompt,observed; home-visit dog/walk question; no raw fan-out visible
+google_ai_mode,sr,Ko može da dolazi kod psa u Novom Sadu? Može li poseta da uključi šetnju i fotografiju posle svakog dolaska?,consumer_prompt,observed; home-visit dog/walk question; no raw fan-out visible
+google_ai_mode,hu,Ki tud elmenni a kutyámhoz Újvidéken? Tartalmazhat a látogatás sétát és minden alkalom után fotós beszámolót?,consumer_prompt,observed; home-visit dog/walk question; no raw fan-out visible

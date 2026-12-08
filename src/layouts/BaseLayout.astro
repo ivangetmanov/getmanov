@@ -2,17 +2,29 @@
 import { readFile } from "node:fs/promises";
 import { telegramUrl } from "../data/pet-sitting";
 import PetMessagingLinks from "../components/PetMessagingLinks.astro";
+import {
+  getSessionSaverLocalization,
+  getSessionSaverPathForLocale,
+} from "../lib/session-saver-localization.mjs";
 
 const frontmatter = Astro.props.frontmatter ?? {};
+const sessionSaverLocalization = getSessionSaverLocalization(Astro.url.pathname);
+const sessionSaverUi = sessionSaverLocalization?.locale.ui ?? null;
 const title = Astro.props.title ?? frontmatter.title ?? "getmanov.com";
 const description =
   Astro.props.description ??
   frontmatter.description ??
   "Experiments, case-based research, tools, and notes.";
-const canonical = Astro.props.canonical ?? frontmatter.canonical;
+const canonical =
+  sessionSaverLocalization && sessionSaverLocalization.localeTag !== "en"
+    ? Astro.url.pathname
+    : Astro.props.canonical ?? frontmatter.canonical;
 const structuredData = Astro.props.structuredData;
-const lang = Astro.props.lang ?? "en";
-const alternates = Astro.props.alternates ?? [];
+const lang =
+  sessionSaverLocalization && sessionSaverLocalization.localeTag !== "en"
+    ? sessionSaverLocalization.localeTag
+    : Astro.props.lang ?? sessionSaverLocalization?.localeTag ?? "en";
+const alternates = Astro.props.alternates ?? sessionSaverLocalization?.alternates ?? [];
 const preferredImage = Astro.props.image ?? frontmatter.image;
 const preferredImageAlt = Astro.props.imageAlt ?? frontmatter.imageAlt ?? title;
 const preferredImageWidth = Astro.props.imageWidth ?? frontmatter.imageWidth;
@@ -28,6 +40,23 @@ const preferredImageUrl = preferredImage
   ? new URL(preferredImage, "https://getmanov.com").href
   : null;
 const robots = Astro.props.robots ?? (preferredImageUrl ? "index,follow,max-image-preview:large" : "index,follow");
+const openGraphLocales = {
+  en: "en_US",
+  ru: "ru_RU",
+  "pt-BR": "pt_BR",
+  es: "es_ES",
+  de: "de_DE",
+  fr: "fr_FR",
+  it: "it_IT",
+  ja: "ja_JP",
+  ko: "ko_KR",
+  "zh-Hans": "zh_CN",
+  sr: "sr_RS",
+  "sr-Latn": "sr_RS",
+  hu: "hu_HU",
+  uk: "uk_UA",
+};
+const openGraphLocale = openGraphLocales[lang] ?? "en_US";
 
 const galleryPages = new Set([
   "/case-studies/seo-case-b2b/",
@@ -37,7 +66,16 @@ const galleryPages = new Set([
   "/notes/export-long-chatgpt-chats/",
   "/tools/session-saver/",
 ]);
-const hasCaseGalleries = galleryPages.has(Astro.url.pathname);
+const hasCaseGalleries =
+  galleryPages.has(Astro.url.pathname) ||
+  Boolean(sessionSaverLocalization && sessionSaverLocalization.basePath === "/tools/session-saver/");
+const sessionSaverToolCandidate = sessionSaverLocalization
+  ? getSessionSaverPathForLocale("/tools/session-saver/", sessionSaverLocalization.localeTag)
+  : null;
+const sessionSaverToolHref =
+  sessionSaverToolCandidate && getSessionSaverLocalization(sessionSaverToolCandidate)
+    ? sessionSaverToolCandidate
+    : "/tools/session-saver/";
 
 const currentPath = Astro.url.pathname.endsWith("/")
   ? Astro.url.pathname
@@ -78,6 +116,7 @@ const petArticleServiceKind = petArticleSlug.includes("cat")
 const petArticleServicePath = `/${petArticleLocale}/novi-sad/pet-sitting/${petArticleServiceKind ? `${petArticleServiceKind}/` : ""}`;
 const hasArticleNavigation =
   (currentPath.startsWith("/notes/") && currentPath !== "/notes/") ||
+  Boolean(sessionSaverLocalization?.isNote) ||
   (currentPath.startsWith("/case-studies/") &&
     currentPath !== "/case-studies/") ||
   isPetSittingArticle;
@@ -135,6 +174,13 @@ const articleCta = isB2BSeoArticle
           title: petArticleServiceKind === "cats" ? "Cat boarding" : petArticleServiceKind === "dogs" ? "Dog boarding" : "Pet boarding in Novi Sad",
           description: "See availability, pricing, conditions, and real guest media.",
         }
+    : sessionSaverLocalization?.isNote
+    ? {
+        href: sessionSaverToolHref,
+        eyebrow: sessionSaverUi.ctaEyebrow,
+        title: sessionSaverUi.ctaTitle,
+        description: sessionSaverUi.ctaDescription,
+      }
     : currentPath.startsWith("/notes/")
     ? {
         href: "/tools/session-saver/",
@@ -165,7 +211,7 @@ const criticalStyles = `${globalStyles}\n${markdownStyles}`;
     ))}
     <meta name="robots" content={robots} />
     <meta property="og:type" content={ogType} />
-    <meta property="og:locale" content={lang === "ru" ? "ru_RU" : lang.startsWith("sr") ? "sr_RS" : lang === "hu" ? "hu_HU" : lang === "uk" ? "uk_UA" : lang === "de" ? "de_DE" : "en_US"} />
+    <meta property="og:locale" content={openGraphLocale} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
@@ -237,7 +283,8 @@ const criticalStyles = `${globalStyles}\n${markdownStyles}`;
           target_url: targetUrl.href,
         };
 
-        if (targetUrl.origin === window.location.origin && targetUrl.pathname === '/tools/session-saver/') {
+        const sessionSaverPath = /^\/(?:(?:ru|pt-br|es|de|fr|it|ja|ko|zh-hans)\/)?tools\/session-saver\/$/i;
+        if (targetUrl.origin === window.location.origin && sessionSaverPath.test(targetUrl.pathname)) {
           window.gtag('event', 'session_saver_cta_click', parameters);
         }
 
@@ -292,7 +339,7 @@ const criticalStyles = `${globalStyles}\n${markdownStyles}`;
       </div>
     )}
 
-    <a class="skip-link" href="#content">{lang === "ru" ? "К основному содержимому" : lang.startsWith("sr") ? "Pređite na glavni sadržaj" : lang === "hu" ? "Ugrás a fő tartalomhoz" : lang === "uk" ? "Перейти до основного вмісту" : lang === "de" ? "Zum Hauptinhalt springen" : "Skip to content"}</a>
+    <a class="skip-link" href="#content">{sessionSaverUi?.skip ?? (lang === "ru" ? "К основному содержимому" : lang.startsWith("sr") ? "Pređite na glavni sadržaj" : lang === "hu" ? "Ugrás a fő tartalomhoz" : lang === "uk" ? "Перейти до основного вмісту" : lang === "de" ? "Zum Hauptinhalt springen" : "Skip to content")}</a>
 
     <header class:list={["site-header", { "site-header--pet": isPetSittingSection }]}>
       <div class="container header-inner">
@@ -319,6 +366,32 @@ const criticalStyles = `${globalStyles}\n${markdownStyles}`;
               ))}
             </span>
           </nav>
+        ) : sessionSaverLocalization ? (
+          <nav
+            class:list={[
+              "nav",
+              "session-saver-nav",
+              { "session-saver-nav--translated": sessionSaverLocalization.hasTranslations },
+            ]}
+            aria-label={sessionSaverUi.navLabel}
+          >
+            <a href="/tools/" aria-current={currentPath === "/tools/" ? "page" : undefined}>{sessionSaverUi.tools}</a>
+            <a href="/case-studies/" aria-current={currentPath === "/case-studies/" ? "page" : undefined}>{sessionSaverUi.caseStudies}</a>
+            <a href="/notes/" aria-current={currentPath === "/notes/" ? "page" : undefined}>{sessionSaverUi.notes}</a>
+            {sessionSaverLocalization.localeLinks.length > 1 && (
+              <span class="session-saver-locales" aria-label={sessionSaverUi.language}>
+                {sessionSaverLocalization.localeLinks.map((locale) => (
+                  <a
+                    href={locale.href}
+                    hreflang={locale.languageTag}
+                    lang={locale.languageTag}
+                    title={locale.nativeName}
+                    aria-current={locale.languageTag === sessionSaverLocalization.localeTag ? "page" : undefined}
+                  >{locale.shortLabel}</a>
+                ))}
+              </span>
+            )}
+          </nav>
         ) : (
           <nav class="nav">
             <a href="/tools/">Tools</a>
@@ -341,7 +414,7 @@ const criticalStyles = `${globalStyles}\n${markdownStyles}`;
           <slot />
           {hasArticleNavigation && (
             <details class="article-mobile-toc">
-              <summary>{lang === "ru" ? "Содержание" : lang.startsWith("sr") ? "Sadržaj" : petSectionLabels.toc}</summary>
+              <summary>{sessionSaverUi?.toc ?? (lang === "ru" ? "Содержание" : lang.startsWith("sr") ? "Sadržaj" : petSectionLabels.toc)}</summary>
               <ol class="article-mobile-toc__list"></ol>
             </details>
           )}
@@ -349,7 +422,7 @@ const criticalStyles = `${globalStyles}\n${markdownStyles}`;
 
         {hasArticleNavigation && (
           <aside class="article-toc" aria-labelledby="article-toc-title">
-            <a class="article-author" href="/" aria-label={lang === "ru" ? "Об Иване Гетманове" : lang.startsWith("sr") ? "O Ivanu Getmanovu" : lang === "hu" ? "Ivan Getmanov bemutatása" : lang === "uk" ? "Про Івана Гетманова" : lang === "de" ? "Über Ivan Getmanov" : "About Ivan Getmanov"}>
+            <a class="article-author" href="/" aria-label={sessionSaverUi?.aboutAuthor ?? (lang === "ru" ? "Об Иване Гетманове" : lang.startsWith("sr") ? "O Ivanu Getmanovu" : lang === "hu" ? "Ivan Getmanov bemutatása" : lang === "uk" ? "Про Івана Гетманова" : lang === "de" ? "Über Ivan Getmanov" : "About Ivan Getmanov")}>
               <img
                 src="/images/ivan-getmanov.webp"
                 alt=""
@@ -358,14 +431,14 @@ const criticalStyles = `${globalStyles}\n${markdownStyles}`;
                 loading="eager"
               />
               <span>
-                <small>{lang === "ru" ? "Автор" : lang.startsWith("sr") ? "Autor" : lang === "hu" ? "Szerző" : lang === "uk" ? "Автор" : lang === "de" ? "Verfasst von" : "Written by"}</small>
+                <small>{sessionSaverUi?.author ?? (lang === "ru" ? "Автор" : lang.startsWith("sr") ? "Autor" : lang === "hu" ? "Szerző" : lang === "uk" ? "Автор" : lang === "de" ? "Verfasst von" : "Written by")}</small>
                 <strong>Ivan Getmanov</strong>
               </span>
             </a>
 
             <nav>
               <p id="article-toc-title" class="article-toc__title">
-                {lang === "ru" ? "Содержание" : lang.startsWith("sr") ? "Sadržaj" : petSectionLabels.toc}
+                {sessionSaverUi?.toc ?? (lang === "ru" ? "Содержание" : lang.startsWith("sr") ? "Sadržaj" : petSectionLabels.toc)}
               </p>
               <ol class="article-toc__list"></ol>
             </nav>
@@ -375,7 +448,7 @@ const criticalStyles = `${globalStyles}\n${markdownStyles}`;
                 <small>{articleCta.eyebrow}</small>
                 <strong>{articleCta.title}</strong>
                 <span>{articleCta.description}</span>
-                <b aria-hidden="true">{isPetSittingArticle ? lang === "ru" ? "Посмотреть условия →" : lang.startsWith("sr") ? "Pogledajte uslove →" : lang === "hu" ? "Feltételek megtekintése →" : lang === "uk" ? "Переглянути умови →" : lang === "de" ? "Betreuungsdetails ansehen →" : "View boarding details →" : "Open tool →"}</b>
+                <b aria-hidden="true">{isPetSittingArticle ? lang === "ru" ? "Посмотреть условия →" : lang.startsWith("sr") ? "Pogledajte uslove →" : lang === "hu" ? "Feltételek megtekintése →" : lang === "uk" ? "Переглянути умови →" : lang === "de" ? "Betreuungsdetails ansehen →" : "View boarding details →" : (sessionSaverUi?.openTool ?? "Open tool") + " →"}</b>
               </a>
             )}
           </aside>
@@ -413,7 +486,7 @@ const criticalStyles = `${globalStyles}\n${markdownStyles}`;
       ) : (
         <div class="container footer-grid">
           <div>
-            <div class="footer-title">Contact</div>
+            <div class="footer-title">{sessionSaverUi?.footerContact ?? "Contact"}</div>
             <div class="footer-text">
               <a href="mailto:ivangetmanov@icloud.com">ivangetmanov@icloud.com</a><br />
               <a href="https://t.me/getmanov_marketing" target="_blank" rel="noreferrer">t.me/getmanov_marketing</a>
@@ -421,17 +494,17 @@ const criticalStyles = `${globalStyles}\n${markdownStyles}`;
           </div>
 
           <div>
-            <div class="footer-title">What this is</div>
+            <div class="footer-title">{sessionSaverUi?.footerAbout ?? "What this is"}</div>
             <div class="footer-text">
-              A personal lab: experiments, case-based research, and tools.<br />
-              Built to be fast, clean, and easy to extend.
+              {sessionSaverUi?.footerAboutText ?? "A personal lab: experiments, case-based research, and tools."}<br />
+              {sessionSaverLocalization && sessionSaverLocalization.localeTag !== "en" ? "" : "Built to be fast, clean, and easy to extend."}
             </div>
           </div>
 
           <div>
-            <div class="footer-title">Status</div>
+            <div class="footer-title">{sessionSaverUi?.footerStatus ?? "Status"}</div>
             <div class="footer-text">
-              Site is live. I actively publish and update articles.
+              {sessionSaverUi?.footerStatusText ?? "Site is live. I actively publish and update articles."}
             </div>
           </div>
         </div>
@@ -444,5 +517,15 @@ const criticalStyles = `${globalStyles}\n${markdownStyles}`;
     {hasArticleNavigation && (
       <script is:inline src="/scripts/article-navigation.js" defer></script>
     )}
+    <style>
+      .session-saver-nav--translated { align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+      .session-saver-locales { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #d7ded9; border-radius: 999px; padding: 4px 7px; max-width: 100%; overflow-x: auto; white-space: nowrap; font-size: 12px; }
+      .session-saver-locales a { text-decoration: none; }
+      .session-saver-locales a[aria-current="page"] { font-weight: 850; }
+      @media (max-width: 700px) {
+        .session-saver-nav--translated { max-width: 68vw; gap: 9px; font-size: 13px; }
+        .session-saver-locales { gap: 4px; padding: 3px 5px; font-size: 11px; }
+      }
+    </style>
   </body>
 </html>

@@ -1,0 +1,8 @@
+channel,current_sessions,previous_sessions,period_start,period_end,comparison_start,comparison_end,source
+Direct,272,220,2026-11-05,2026-12-02,2026-10-08,2026-11-04,Website GA4 Traffic acquisition
+Organic Search,224,122,2026-11-05,2026-12-02,2026-10-08,2026-11-04,Website GA4 Traffic acquisition
+Referral,74,26,2026-11-05,2026-12-02,2026-10-08,2026-11-04,Website GA4 Traffic acquisition
+AI Assistant,5,0,2026-11-05,2026-12-02,2026-10-08,2026-11-04,Website GA4 Traffic acquisition
+Unassigned,3,2,2026-11-05,2026-12-02,2026-10-08,2026-11-04,Website GA4 Traffic acquisition
+Organic Social,0,10,2026-11-05,2026-12-02,2026-10-08,2026-11-04,Website GA4 Traffic acquisition; report has 0 current tracked sessions
+unreconciled_source_row_variance,0,1,2026-11-05,2026-12-02,2026-10-08,2026-11-04,Difference between prior-period report total (381) and visible native source/medium row sum (380); not a GA4 channel

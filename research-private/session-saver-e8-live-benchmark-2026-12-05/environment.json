@@ -1,0 +1,65 @@
+{
+  "field_date": "2026-12-05",
+  "profile_name": "Session Saver E8 Benchmark",
+  "profile_isolated": true,
+  "chrome_sync_signed_in": false,
+  "browser": {
+    "name": "Google Chrome",
+    "version": "158.0.8127.89",
+    "build": "Official Build",
+    "architecture": "arm64"
+  },
+  "operating_system": {
+    "name": "macOS",
+    "version": "26.3",
+    "build": "25D125"
+  },
+  "chatgpt": {
+    "host": "chatgpt.com",
+    "temporary_chat_requested": true,
+    "auth_state": "signed_in",
+    "temporary_chat_open": true,
+    "sidebar_hidden": true,
+    "account_plan": "not_recorded",
+    "synthetic_conversation_created": null,
+    "synthetic_prompt_submission_status": "unknown_after_profile_switch",
+    "last_verified_page_state": "Blank temporary chat in isolated Session Saver E8 Benchmark profile; immediately before prompt attempt."
+  },
+  "session_saver": {
+    "store_id": "negkdfmbiophoipcalliiemalkghlidj",
+    "installed_version": "2.67",
+    "installed_from": "Chrome Web Store",
+    "host_access_granted": true,
+    "manifest_permissions_from_r6_source_review": [
+      "activeTab",
+      "scripting",
+      "storage",
+      "unlimitedStorage"
+    ],
+    "optional_host_access_from_r6_source_review": [
+      "https://getmanov.com/*"
+    ],
+    "install_prompt": "No site permission text was displayed in the Chrome add-extension sheet.",
+    "page_state": "Isolated profile and blank temporary chat were verified; Session Saver showed Has access to this site. First synthetic prompt action was interrupted when Chrome focus returned to the personal profile. Submission is unknown; no export was observed.",
+    "observed_access_scope": "Toolbar showed Has access to this site on the current chatgpt.com page in the isolated profile.",
+    "optional_telemetry_host_access_granted": false
+  },
+  "competitor": {
+    "name": "ChatGPT Exporter - ChatGPT to PDF, MD, and more",
+    "store_id": "ilmdofdhpnhffldihboadndccenlnfll",
+    "listing_version": "6.18.0",
+    "installation_state": "canceled_at_permission_prompt",
+    "requested_origins": [
+      "chatgptexporter.com",
+      "chat.openai.com",
+      "chatgpt.com"
+    ],
+    "permission_granted": false
+  },
+  "paid_usage": {
+    "incurred": false,
+    "paid_api_calls": 0,
+    "purchases": 0
+  },
+  "export_runs_completed": 0
+}

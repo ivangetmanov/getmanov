@@ -1,0 +1,8 @@
+record_type,source_or_path,sessions,engaged_sessions,average_engagement,period_start,period_end,join_note
+source,chatgpt.com / ai-assistant,4,3,26s,2026-11-05,2026-12-02,GA4 source-level row
+source,perplexity.ai / ai-assistant,1,1,6m39s,2026-11-05,2026-12-02,GA4 source-level row
+landing,/en/novi-sad/pet-sitting/home-visits,2,,,2026-11-05,2026-12-02,AI Assistant landing-page aggregate; source pairing not available
+landing,/case-studies,1,,,2026-11-05,2026-12-02,AI Assistant landing-page aggregate; source pairing not available
+landing,/ru/novi-sad/pet-sitting,1,,,2026-11-05,2026-12-02,AI Assistant landing-page aggregate; source pairing not available
+landing,/ru/novi-sad/pet-sitting/prices,1,,,2026-11-05,2026-12-02,AI Assistant landing-page aggregate; source pairing not available
+landing,/tools/session-saver/,0,,,2026-11-05,2026-12-02,No Saver landing URL appeared among the five visible AI sessions

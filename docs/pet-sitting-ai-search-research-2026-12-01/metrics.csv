@@ -1,0 +1,12 @@
+﻿product,language,n_query_runs,runs_with_getmanov_citation,site_citation_incidence,runs_with_explicit_getmanov_recommendation,recommendation_incidence,runs_where_getmanov_was_first_explicit_choice,first_choice_incidence,citation_share,interpretation
+Google AI Mode,en,3,3,3/3,2,2/3,1,1/3,not estimable; complete citation denominator not captured,"Cat-boarding matched panel plus home-visit/dog panel; signed-in, gl=rs; exploratory only"
+Google AI Mode,ru,4,0,0/4,0,0/4,0,0/4,not estimable; complete citation denominator not captured,"Cat-boarding matched panel plus home-visit/dog panel; signed-in, gl=rs; exploratory only"
+Google AI Mode,sr,3,2,2/3,2,2/3,0,0/3,not estimable; complete citation denominator not captured,"Cat-boarding matched panel plus home-visit/dog panel; signed-in, gl=rs; exploratory only"
+Google AI Mode,hu,3,0,0/3,0,0/3,0,0/3,not estimable; complete citation denominator not captured,"Cat-boarding matched panel plus home-visit/dog panel; signed-in, gl=rs; exploratory only"
+Google AI Mode,uk,2,2,2/2,0,0/2,0,0/2,not estimable; complete citation denominator not captured,"Cat-boarding matched panel plus home-visit/dog panel; signed-in, gl=rs; exploratory only"
+Google AI Mode,de,2,1,1/2,1,1/2,1,1/2,not estimable; complete citation denominator not captured,"Cat-boarding matched panel plus home-visit/dog panel; signed-in, gl=rs; exploratory only"
+ChatGPT Search,ru,1,1,observed 1/1; excluded from unbiased baseline,1,observed 1/1; excluded,1,observed 1/1; excluded,excluded,One RU consumer result; memory/custom-instruction contamination possible
+Gemini app with Google Search,ru,1,0,0/1,0,0/1,0,0/1,not estimable,One exploratory consumer result; temporary signed-in chat; Search explicitly enabled
+Perplexity consumer,ru,0,0,n/a,0,n/a,0,n/a,n/a,Sign-in wall before output; no query-run result
+Microsoft Copilot consumer,ru,0,0,n/a,0,n/a,0,n/a,n/a,Sign-in gate; no answer obtained
+Bing Webmaster Tools AI Performance,all,0,0,n/a,0,n/a,0,n/a,n/a,Site-property AI report not accessible

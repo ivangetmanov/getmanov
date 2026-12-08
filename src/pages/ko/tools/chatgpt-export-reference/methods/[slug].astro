@@ -1,0 +1,100 @@
+---
+import CategoryReferenceLayout from "../../../../../components/CategoryReferenceLayout.astro";
+import reference from "../../../../../data/session-saver-category-reference.ko.json";
+
+export function getStaticPaths() {
+  return reference.profiles
+    .filter((profile) => profile.type === "method")
+    .map((profile) => ({ params: { slug: profile.slug }, props: { profile } }));
+}
+
+const { profile } = Astro.props;
+const sources = profile.sourceIds.map((id) => reference.sources.find((source) => source.id === id)).filter(Boolean);
+const canonical = "/ko/tools/chatgpt-export-reference/methods/" + profile.slug + "/";
+const pageTitle = profile.title + " 참고 자료 | ChatGPT 내보내기 지식 센터";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: pageTitle,
+  description: profile.overview,
+  inLanguage: "ko",
+  url: "https://getmanov.com" + canonical,
+};
+---
+
+<CategoryReferenceLayout
+  title={pageTitle}
+  description={profile.overview}
+  canonical={canonical}
+  breadcrumbs={{ ariaLabel: "이동 경로", tools: "도구", toolsHref: "/tools/", category: "ChatGPT 내보내기 참고 자료", categoryHref: "/ko/tools/chatgpt-export-reference/", page: profile.title }}
+  structuredData={structuredData}
+>
+  <article class="reference-content">
+    <header>
+      <p class="ref-eyebrow">내보내기 방법 참고 자료 · 2026년 12월 5일 확인</p>
+      <h1>{profile.title}</h1>
+      <p class="ref-lede">{profile.subtitle}</p>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/ko/tools/chatgpt-export-reference/">지식 센터</a>
+        <a class="ref-pill" href="/ko/tools/chatgpt-export-reference/compare/">방법 비교</a>
+        <span class="ref-pill">방법 제공자: {profile.publisher}</span>
+      </div>
+    </header>
+
+    <aside class="ref-callout">
+      <h2>방법 식별 정보와 근거</h2>
+      <p>{profile.identity}</p>
+      <p>{reference.disclosure}</p>
+    </aside>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">방법 개요</p>
+      <h2>범위와 사용 목적</h2>
+      <p>{profile.overview}</p>
+      <h3>다음 상황에서 살펴볼 만합니다</h3>
+      <ul class="ref-list">{profile.fit.map((item) => <li>{item}</li>)}</ul>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">출처가 있는 정보</p>
+      <h2>현재 출처에 기재된 내용</h2>
+      <div class="ref-facts">
+        {profile.facts.map((fact) => (
+          <article class="ref-fact">
+            <span class="ref-evidence">{fact.evidence}</span>
+            <h3>{fact.label}</h3>
+            <p>{fact.value}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">알려진 한계</p>
+      <h2>이 근거만으로는 확인할 수 없는 내용</h2>
+      <ul class="ref-list">{profile.limits.map((item) => <li>{item}</li>)}</ul>
+      <div class="ref-callout"><p>{profile.sourceNote}</p></div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">주요 출처</p>
+      <h2>출처 목록</h2>
+      <ul class="ref-source-list">
+        {sources.map((source) => (
+          <li><a href={source.url} rel="noreferrer">{source.title}</a><span class="ref-meta"> · {source.kind} · 확인일 {source.checkedAt}</span></li>
+        ))}
+      </ul>
+      <p class="ref-meta">이용 자격과 진행 절차는 바뀔 수 있습니다. 현재 단계는 공식 출처에서 확인하세요.</p>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">관련 카테고리 자료</p>
+      <h2>현재 채팅 내보내기 방법과 비교하기</h2>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/ko/tools/chatgpt-export-reference/compare/">시나리오 비교</a>
+        <a class="ref-pill" href="/ko/notes/chatgpt-data-export-vs-single-chat-export/">계정 내보내기와 채팅 하나 비교</a>
+        <a class="ref-pill" href="/ko/notes/chatgpt-export-formats-txt-markdown-pdf-json/">파일 형식 안내</a>
+      </div>
+    </section>
+  </article>
+</CategoryReferenceLayout>

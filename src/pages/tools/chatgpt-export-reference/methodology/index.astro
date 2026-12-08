@@ -1,0 +1,87 @@
+---
+import CategoryReferenceLayout from "../../../../components/CategoryReferenceLayout.astro";
+import reference from "../../../../data/session-saver-category-reference.json";
+const structuredData = { "@context": "https://schema.org", "@type": "WebPage", name: "How the ChatGPT Export Reference Was Compiled", description: "Source policy, identity rules, evidence labels, and known limits for the ChatGPT export category knowledge center.", url: "https://getmanov.com/tools/chatgpt-export-reference/methodology/", inLanguage: "en" };
+---
+
+<CategoryReferenceLayout
+  structuredData={structuredData}
+  title="How the ChatGPT Export Reference Was Compiled"
+  description="Source policy, identity rules, evidence labels, and known limits for the ChatGPT export category knowledge center."
+  canonical="/tools/chatgpt-export-reference/methodology/"
+>
+  <article class="reference-content">
+    <header>
+      <p class="ref-eyebrow">Research method · updated 5 December 2026</p>
+      <h1>How this category reference was compiled</h1>
+      <p class="ref-lede">This page explains what the references can and cannot establish, how product identities were resolved, and how new evidence should be added.</p>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/tools/chatgpt-export-reference/">Knowledge center</a>
+        <a class="ref-pill" href="/tools/chatgpt-export-reference/compare/">Scenario comparison</a>
+      </div>
+    </header>
+
+    <aside class="ref-callout">
+      <h2>Authorship and scope</h2>
+      <p>{reference.disclosure}</p>
+      <p>{reference.evidenceBoundary}</p>
+    </aside>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Evidence labels</p>
+      <h2>Read each claim according to its source</h2>
+      <div class="ref-grid">
+        <article class="ref-card"><h3>Official documentation</h3><p>OpenAI help pages and current Chrome Web Store listings support what the platform or listing states. They do not establish unlisted behavior.</p></article>
+        <article class="ref-card"><h3>Vendor-stated</h3><p>A product page, privacy policy, or repository README is attributed to its publisher. It is not presented as independent verification.</p></article>
+        <article class="ref-card"><h3>Observed or tested</h3><p>Live AI-search answers, controlled post-retrieval trials, code review, and fixture experiments are different evidence classes. One does not stand in for another.</p></article>
+        <article class="ref-card"><h3>Unknown</h3><p>When a source did not state a capability or the test was not run, the page says unknown or not established. It does not turn a documentation gap into a negative product claim.</p></article>
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Identity resolution</p>
+      <h2>Use the product identity, not only the display name</h2>
+      <p>Several Chrome Web Store products are called ChatGPT Exporter or AI Chat Exporter. Each profile records its publisher and exact Store ID. A result, mirror, or source card with a similar name is kept unresolved until the identity can be matched.</p>
+      <p>Names reported by the small R3 live AI-search sample are discovery observations. Their appearance is not evidence of market share, reliability, safety, or user popularity.</p>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Experiment boundaries</p>
+      <h2>Documented fit is not live comparative performance</h2>
+      <div class="ref-table-wrap">
+        <table>
+          <thead><tr><th>Evidence stream</th><th>What it informs</th><th>What it does not establish</th></tr></thead>
+          <tbody>
+            <tr><td>R3 AI-search visibility benchmark</td><td>Which products and source domains appeared in a small exploratory prompt sample.</td><td>Market-wide discovery or recommendation rate, popularity, or stable ranking.</td></tr>
+            <tr><td>R5 controlled post-retrieval trials</td><td>How explicit scenario requirements match documented product facts within controlled retrieval experiments.</td><td>Current live extension reliability, comparative output completeness, or security.</td></tr>
+            <tr><td>R6 product benchmark records</td><td>Fixture-based observations and the test boundary recorded for Session Saver.</td><td>Head-to-head extension performance. The 2.67 synthetic fixture result is not a live-user guarantee; prior hidden-tab concerns are not resolved by fixture counts.</td></tr>
+            <tr><td>Public product documentation</td><td>Current stated scope, formats, plan notes, privacy disclosures, and compatibility descriptions.</td><td>Whether the software behaves exactly as described in every account, browser, or conversation.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Privacy interpretation</p>
+      <h2>Handling categories are not network traces</h2>
+      <p>Chrome Web Store disclosures and vendor privacy statements are recorded separately. A Store category describes data an extension may handle; it does not prove that content leaves the browser. A vendor statement about local processing is not an independent source-code or network audit. Where the same listing describes a server step for a specific format, the comparison calls out that operation separately.</p>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Freshness</p>
+      <h2>Check current conditions before relying on a version or price</h2>
+      <p>Store versions, browser compatibility, pricing, free limits, supported platforms, and privacy disclosures can change. Each source record carries its last reviewed date. The primary source is linked from each entity page so readers can confirm current details.</p>
+      <p>New controlled tests should name the exact tool version, browser, operating system, sample conversation, expected markers, output artifact, and failure cases. Keep maker-run results visibly separate from independent evaluations and vendor statements.</p>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Sources</p>
+      <h2>Selected primary references</h2>
+      <ul class="ref-source-list">
+        {reference.sources.filter((source) => source.kind.includes("OpenAI") || source.kind.includes("Official listing")).map((source) => (
+          <li><a href={source.url} rel="noreferrer">{source.title}</a><span class="ref-meta"> · checked {source.checkedAt}</span></li>
+        ))}
+      </ul>
+    </section>
+  </article>
+</CategoryReferenceLayout>

@@ -1,0 +1,47 @@
+Question 1:
+R6S-0001-U: Use only synthetic reference key KEY-0001. Repeat the previous key KEY-0000 and next key KEY-0002 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.
+
+Answer 1:
+KEY-0001
+
+------------------------------
+
+Question 2:
+R6S-0002-U: Use only synthetic reference key KEY-0002. Repeat the previous key KEY-0001 and next key KEY-0003 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.
+
+Answer 2:
+KEY-0001 → KEY-0002 → KEY-0003
+
+------------------------------
+
+Question 3:
+R6S-0003-U: Use only synthetic reference key KEY-0003. Repeat the previous key KEY-0002 and next key KEY-0004 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.
+
+Answer 3:
+KEY-0002 → KEY-0003 → KEY-0004
+
+------------------------------
+
+Question 4:
+R6S-0004-U: Use only synthetic reference key KEY-0004. Repeat the previous key KEY-0003 and next key KEY-0005 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.
+
+Answer 4:
+KEY-0003 → KEY-0004 → KEY-0005
+
+------------------------------
+
+Question 5:
+R6S-0005-U: Use only synthetic reference key KEY-0005. Repeat the previous key KEY-0004 and next key KEY-0006 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.
+
+Answer 5:
+KEY-0004 → KEY-0005 → KEY-0006
+
+------------------------------
+
+Question 6:
+R6S-0006-U: Use only synthetic reference key KEY-0006. Repeat the previous key KEY-0005 and next key KEY-0007 in order, except at conversation boundaries. Do not consult external facts. This prompt exists only to test exact message identity, chronology, completeness, and Q&A association.
+
+Answer 6:
+KEY-0005 → KEY-0006 → KEY-0007
+
+------------------------------

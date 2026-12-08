@@ -1,0 +1,235 @@
+---
+import CategoryReferenceLayout from "../../../../../components/CategoryReferenceLayout.astro";
+import reference from "../../../../../data/session-saver-category-reference.it.json";
+
+const rows = [
+  { name: "OpenAI account data export", href: "/it/tools/chatgpt-export-reference/methods/openai-account-data-export/", scope: "Archivio dei dati dell’account disponibili per l’esportazione", selection: "Richiesta a livello di account; nessun selettore per la singola chat", formats: "ZIP con JSON delle conversazioni e visualizzatore HTML", privacy: "Archivio dell’account scaricato; conservarlo con attenzione", evidence: "Documentazione ufficiale OpenAI" },
+  { name: "ChatGPT Session Saver", href: "/it/tools/session-saver/", scope: "Una conversazione attiva di ChatGPT", selection: "Intera chat, numero di coppie Q/R recenti oppure intervallo dalla posizione corrente", formats: "TXT con coppie domanda-risposta strutturate", privacy: "Il produttore dichiara l’elaborazione locale; consultare informativa e dichiarazione dello Store", evidence: "Scheda del produttore e pagina del prodotto; studio R5 controllato di corrispondenza con gli scenari, non test comparativo delle prestazioni" },
+  { name: "ChatGPT Exporter · ChatGPT Extensions", href: "/it/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-extensions/", scope: "Ramo acquisito nella vista corrente", selection: "Singoli messaggi, ramo corrente o solo risposte", formats: "PDF, Word, Markdown, HTML, TXT, JSON", privacy: "Il produttore dichiara la generazione nel browser; la scheda dello Store dichiara un ampio accesso ai siti", evidence: "Scheda ufficiale dello Store; output non testato" },
+  { name: "ChatGPT Exporter · MicroToolsHQ", href: "/it/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/", scope: "Una chat e esportazione in blocco", selection: "Messaggi, intervalli selezionati con Maiusc-clic e preset di domande/risposte", formats: "PDF, Word, Markdown, TXT, JSON, CSV e altri formati", privacy: "Il produttore dichiara la conversione nel browser; non verificata da audit", evidence: "Scheda ufficiale e guida; output non testato" },
+  { name: "ChatGPT Exporter · Tailsgate", href: "/it/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/", scope: "Chat, progetto o account", selection: "Ambiti ampi; non sono indicati intervalli di messaggi selezionati", formats: "PDF, Markdown, JSON, ZIP", privacy: "Il produttore dichiara backup e indice locali; lo Store elenca categorie di dati", evidence: "Scheda ufficiale e assistenza del produttore; non testato" },
+  { name: "ChatGPT Exporter · full history/Projects", href: "/it/tools/chatgpt-export-reference/products/chatgpt-exporter-full-history-projects/", scope: "Cronologia delle chat e progetti, incluse dichiarazioni su Teams/Business", selection: "Archivio completo; selezione arbitraria dei messaggi non specificata", formats: "Markdown e JSON; allegati facoltativi", privacy: "Il produttore dichiara che i file restano sul dispositivo; CWS riporta che lo sviluppatore non raccoglierà né userà dati", evidence: "Scheda ufficiale; nessuna esportazione reale o verifica delle autorizzazioni" },
+  { name: "Carry", href: "/it/tools/chatgpt-export-reference/products/carry/", scope: "Archivio ricorrente per più servizi di IA", selection: "Archiviazione automatica, senza selettore di messaggi documentato", formats: "Archivio Markdown; strumenti locali separati per convertire ZIP", privacy: "Il produttore dichiara che le chat restano sul dispositivo; l’informativa documenta flussi limitati di metadati e rete", evidence: "Scheda ufficiale, documentazione e informativa del produttore; non sottoposti ad audit" },
+  { name: "AI Toolbox", href: "/it/tools/chatgpt-export-reference/products/ai-toolbox/", scope: "Chat di più servizi di IA; organizzazione ed esportazione in blocco", selection: "Esportazione in blocco descritta; la selezione esatta varia in base al flusso", formats: "TXT e opzioni a pagamento Markdown, JSON, PDF e ZIP", privacy: "Dipende dalla funzione: alcune inviano il testo selezionato al server del produttore", evidence: "Scheda ufficiale, sito e informativa; non sottoposti ad audit" },
+  { name: "AI Chat Exporter · Neo Cortex", href: "/it/tools/chatgpt-export-reference/products/ai-chat-exporter-neo-cortex/", scope: "Chat corrente e batch per diversi servizi di IA", selection: "Chat corrente e archivio in batch", formats: "PDF, Markdown, JSON, testo semplice", privacy: "Il produttore descrive formati locali e rendering PDF temporaneo su server", evidence: "Scheda ufficiale del Chrome Web Store; dichiarazioni del produttore non verificate in modo indipendente" },
+  { name: "AI Chat Exporter · ai-exporter.github.io", href: "/it/tools/chatgpt-export-reference/products/ai-chat-exporter-ai-exporter-github/", scope: "Chat corrente su ChatGPT, Gemini e AI Studio", selection: "Intera conversazione attiva; selezione dei singoli messaggi non specificata", formats: "PDF, Markdown, JSON, appunti", privacy: "Il produttore dichiara l’elaborazione locale; CWS elenca attività utente e contenuti dei siti", evidence: "Scheda ufficiale del Chrome Web Store; nessun test di rete" },
+  { name: "AI Exporter · SaveAI", href: "/it/tools/chatgpt-export-reference/products/ai-exporter-saveai/", scope: "Dichiarati oltre 16 siti di IA supportati", selection: "Selezione tramite fumetti dei messaggi", formats: "PDF, Word, Markdown, JSON, TXT, immagini", privacy: "CWS elenca dati personali, attività e contenuti dei siti; il flusso di elaborazione non è noto", evidence: "Scheda ufficiale del Chrome Web Store; dichiarazioni del produttore non testate in modo indipendente" },
+  { name: "ExportGPT", href: "/it/tools/chatgpt-export-reference/products/exportgpt/", scope: "Contenuti Web di ChatGPT e link condivisi", selection: "Seleziona tutto, inverti selezione o solo risposte", formats: "Markdown, screenshot, PDF, HTML ed Excel tra i formati pubblicizzati", privacy: "Il percorso di elaborazione non è stato stabilito nelle fonti esaminate", evidence: "Scheda ufficiale; elenco completo dei formati e output non testati" },
+  { name: "ChatGPT Exporter · ChatGPTExporter.com", href: "/it/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-exporter-com/", scope: "Conversazione corrente e risposte selezionate", selection: "Selezione di risposte e intervalli pubblicizzata", formats: "PDF, Markdown, TXT, CSV, JSON, appunti", privacy: "La scheda distingue tra testo elaborato localmente nel browser e PDF elaborato su server", evidence: "Scheda ufficiale del Chrome Web Store; output non testato" },
+  { name: "ChatExports local converter", href: "/it/tools/chatgpt-export-reference/products/chatexports-local-converter/", scope: "ZIP ufficiale dell’account già scaricato; conversione in blocco", selection: "Ricerca, filtri per data e selezione multipla annotati in R2", formats: "Markdown, DOCX, PDF e CSV annotati in R2", privacy: "Il produttore dichiara la conversione locale nel browser; non verificata da audit", evidence: "Pagina corrente del produttore e verifica diretta R2 precedente; nessuna conversione testata" },
+  { name: "Open-source bulk exporter", href: "/it/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/", scope: "Chat o un progetto; filtro per data", selection: "Descritta la selezione di più chat", formats: "Markdown, JSON, HTML e allegati in ZIP", privacy: "Il repository dichiara che usa la sessione con accesso e non invia dati al server del progetto", evidence: "README del repository; nessuna esecuzione dal vivo o audit" },
+];
+const scenarios = [
+  { task: "Ottenere una copia di tutti i dati account esportabili", start: "Esportazione dei dati dell’account OpenAI", href: "/it/tools/chatgpt-export-reference/methods/openai-account-data-export/", caveat: "La procedura può richiedere fino a sette giorni e il link scade dopo 24 ore. Non è documentata come recupero delle chat eliminate né come selettore per una singola chat." },
+  { task: "Salvare una chat attiva come testo locale leggibile", start: "Confrontare gli strumenti per esportare una singola chat, incluso Session Saver", href: "/it/notes/export-single-chatgpt-conversation/", caveat: "Verifica come ciascuno strumento gestisce i messaggi meno recenti caricati, gli intervalli selezionati e il controllo dell’output. Non esistono test comparativi aggiornati sulla completezza che giustifichino una classifica di affidabilità." },
+  { task: "Conservare solo alcuni messaggi o un intervallo", start: "MicroToolsHQ o un’altra scheda che descriva esplicitamente la selezione", href: "/it/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/", caveat: "I controlli di selezione sono descritti dal produttore. Verifica l’identità esatta del prodotto e controlla il file generato." },
+  { task: "Archiviare automaticamente più servizi di IA", start: "Carry o AI Toolbox", href: "/it/tools/chatgpt-export-reference/products/carry/", caveat: "Confronta frequenza degli aggiornamenti, piattaforme supportate, prezzi, elaborazione locale o su server e modalità per esportare l’archivio in seguito." },
+  { task: "Salvare istruzioni di progetto, file o un ambito ChatGPT più ampio", start: "Scheda Tailsgate o esportazione account OpenAI", href: "/it/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/", caveat: "Le dichiarazioni sull’esportazione di progetti e account non sono state verificate in modo indipendente per completezza; l’idoneità all’esportazione OpenAI varia in base all’account." },
+  { task: "Condividere una conversazione con un’altra persona", start: "Link di condivisione delle conversazioni OpenAI", href: "/it/notes/chatgpt-shared-links-vs-local-export/", caveat: "Un link condiviso consente la consultazione, ma non è un backup locale privato. Prima di condividerlo, verifica accesso e contenuti." },
+  { task: "Eseguire uno script e verificarne l’implementazione", start: "Repository dell’esportatore in blocco open source", href: "/it/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/", caveat: "Esamina il codice e lo stato attuale della manutenzione. Gli endpoint Web che richiedono l’accesso possono cambiare; esportazioni grandi e allegati potrebbero non riuscire." },
+  { task: "Creare un PDF", start: "Confrontare la stampa dal browser con strumenti che indicano esplicitamente il PDF", href: "/it/notes/save-chatgpt-conversation-as-pdf/", caveat: "La disponibilità dell’opzione PDF non dimostra la fedeltà di immagini, tabelle, citazioni o thread lunghi. Alcuni strumenti documentano l’elaborazione PDF su server." },
+];
+const referenceRoutes = new Map([
+  ["Session Saver", "/it/tools/session-saver/"],
+  ["ChatGPT Extensions experimental exporter", "/it/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-extensions/"],
+  ["MicroToolsHQ ChatGPT Exporter", "/it/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/"],
+  ["Tailsgate ChatGPT Exporter", "/it/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/"],
+  ["Full-history/Projects ChatGPT Exporter", "/it/tools/chatgpt-export-reference/products/chatgpt-exporter-full-history-projects/"],
+  ["ExportGPT", "/it/tools/chatgpt-export-reference/products/exportgpt/"],
+  ["ChatGPTExporter.com ChatGPT Exporter", "/it/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-exporter-com/"],
+  ["Carry", "/it/tools/chatgpt-export-reference/products/carry/"],
+  ["AI Toolbox", "/it/tools/chatgpt-export-reference/products/ai-toolbox/"],
+  ["Neo Cortex AI Chat Exporter", "/it/tools/chatgpt-export-reference/products/ai-chat-exporter-neo-cortex/"],
+  ["ai-exporter.github.io AI Chat Exporter", "/it/tools/chatgpt-export-reference/products/ai-chat-exporter-ai-exporter-github/"],
+  ["SaveAI AI Exporter", "/it/tools/chatgpt-export-reference/products/ai-exporter-saveai/"],
+  ["ChatExports", "/it/tools/chatgpt-export-reference/products/chatexports-local-converter/"],
+  ["pionxzh ChatGPT Exporter userscript", "/it/tools/chatgpt-export-reference/products/chatgpt-exporter-pionxzh/"],
+  ["Open-source ChatGPT Bulk Exporter", "/it/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/"],
+  ["OpenAI native export", "/it/tools/chatgpt-export-reference/methods/openai-account-data-export/"],
+  ["OpenAI account export", "/it/tools/chatgpt-export-reference/methods/openai-account-data-export/"],
+  ["Other profiled extensions", "/it/tools/chatgpt-export-reference/compare/#capability-table"],
+]);
+const referenceRoute = (name) => referenceRoutes.get(name) || "/it/tools/chatgpt-export-reference/";
+const formatRows = [
+  { name: "Session Saver", outputs: "TXT", rich: "Testo domanda-risposta; fedeltà esatta di allegati, Canvas, citazioni e immagini remote non specificata", evidence: "Documentazione del produttore; nessun test comparativo dal vivo" },
+  { name: "ChatGPT Exporter · ChatGPT Extensions", outputs: "PDF, Word, Markdown, HTML, TXT, JSON", rich: "Strutture comuni elencate; immagini remote non disponibili; rami nascosti e Canvas esclusi", evidence: "Dichiarazioni della scheda dello Store" },
+  { name: "ChatGPT Exporter · MicroToolsHQ", outputs: "PDF, Word, Markdown, TXT, JSON, CSV e altri formati Web/immagine", rich: "Dichiarati supporto per codice, tabelle, matematica, immagini, link, fonti e citazioni", evidence: "Scheda e guida dello Store; output non esaminato" },
+  { name: "ChatGPT Exporter · Tailsgate", outputs: "PDF, Markdown, JSON, ZIP", rich: "Dichiarati file di progetto, caricamenti, immagini generate, codice, tabelle e fonti", evidence: "Dichiarazioni della scheda dello Store" },
+  { name: "ChatGPT Exporter · full history/Projects", outputs: "Markdown e JSON; file/immagini facoltativi", rich: "Descritto il download degli allegati; fedeltà della formattazione non misurata", evidence: "Dichiarazioni della scheda dello Store" },
+  { name: "ExportGPT", outputs: "Markdown, screenshot, PDF, HTML ed Excel tra i formati indicati", rich: "Dichiarati contenuti immagine e link condivisi; fedeltà non testata", evidence: "Dichiarazioni della scheda dello Store; elenco completo dei formati sconosciuto" },
+  { name: "ChatGPTExporter.com ChatGPT Exporter", outputs: "PDF, Markdown, TXT, CSV, JSON, appunti", rich: "Dichiarati codice, tabelle, matematica e citazioni; il PDF usa una fase di rendering su server", evidence: "Dichiarazioni della scheda dello Store" },
+  { name: "Carry", outputs: "Archivio Markdown; conversione PDF/Markdown dello ZIP OpenAI tramite strumenti separati", rich: "Descritti chat, progetti e file; la conversione è un flusso distinto", evidence: "Pagine del produttore" },
+  { name: "AI Toolbox", outputs: "TXT; opzioni a pagamento Markdown, JSON, PDF e ZIP", rich: "Descritti più servizi di IA e esportazioni in blocco; fedeltà per formato sconosciuta", evidence: "Pagine del produttore" },
+  { name: "Neo Cortex AI Chat Exporter", outputs: "PDF, Markdown, JSON, testo semplice", rich: "Dichiarati codice, matematica, tabelle, immagini, chat lunghe e archivio batch", evidence: "Scheda dello Store; rendering PDF dichiarato" },
+  { name: "ai-exporter.github.io AI Chat Exporter", outputs: "PDF, Markdown, JSON, appunti", rich: "Dichiarati scorrimento della conversazione attiva e mantenimento della formattazione; output non testato", evidence: "Dichiarazioni della scheda dello Store" },
+  { name: "AI Exporter · SaveAI", outputs: "PDF, Word, Markdown, JSON, TXT, immagini", rich: "Dichiarati matematica, codice, tabelle, immagini insieme al testo, Deep Research e link condivisi", evidence: "Dichiarazioni della scheda dello Store" },
+  { name: "ChatExports", outputs: "Markdown, DOCX, PDF, CSV secondo la verifica R2", rich: "Documenti singoli o un file unificato dal ZIP dell’account; la pagina attuale potrebbe essere cambiata", evidence: "Verifica diretta R2 precedente e pagina del produttore" },
+  { name: "pionxzh ChatGPT Exporter userscript", outputs: "Testo, screenshot PNG, Markdown, HTML, JSON", rich: "“Export All” per molte conversazioni; limiti per chat lunghe non specificati", evidence: "README del repository; codice e output non verificati" },
+  { name: "Open-source ChatGPT Bulk Exporter", outputs: "Markdown, JSON, HTML e allegati in ZIP", rich: "Descritti filtri per progetto/chat/data; indicate limitazioni per esportazioni grandi e allegati", evidence: "README del repository; nessuna esecuzione dal vivo" },
+  { name: "OpenAI native export", outputs: "ZIP con JSON delle conversazioni e visualizzatore HTML", rich: "Archivio dei dati dell’account; i dettagli del pacchetto possono cambiare", evidence: "Documentazione ufficiale OpenAI" },
+];
+const longChatRows = [
+  { name: "Session Saver", behavior: "Il produttore dichiara l’acquisizione attiva dei messaggi meno recenti caricati dinamicamente; controlla eventuali omissioni. La pagina del prodotto riporta un’esportazione manuale di 584 coppie, senza garanzie.", evidence: "Esempio del produttore; la fixture R6 2.67 è sintetica e non è un test di affidabilità dal vivo" },
+  { name: "ChatGPT Exporter · ChatGPT Extensions", behavior: "La scheda afferma che scorre il ramo corrente e consiglia di controllare inizio e fine; nessun benchmark di completezza.", evidence: "Metodo di acquisizione dichiarato dal produttore; output non testato" },
+  { name: "Neo Cortex AI Chat Exporter", behavior: "La scheda dichiara che le chat molto lunghe vengono esportate integralmente ed elaborate automaticamente.", evidence: "Solo dichiarazione del produttore; nessun test comparativo" },
+  { name: "ai-exporter.github.io AI Chat Exporter", behavior: "La scheda afferma che scorre automaticamente il contenitore della chat attiva; non indica lunghezza massima né risultati sulla completezza.", evidence: "Solo dichiarazione del produttore; nessun test" },
+  { name: "AI Exporter · SaveAI", behavior: "La scheda dichiara l’esportazione completa delle conversazioni molto lunghe; non fornisce risultati misurati.", evidence: "Solo dichiarazione del produttore; nessun test" },
+  { name: "OpenAI account export", behavior: "Archivio dell’account anziché acquisizione della chat visibile; la consegna può richiedere fino a sette giorni.", evidence: "Documentazione ufficiale; nessuna richiesta di esportazione account" },
+  { name: "Other profiled extensions", behavior: "Nelle fonti pubbliche esaminate non è stata stabilita alcuna procedura o misura di completezza per le chat lunghe.", evidence: "Dato sconosciuto nelle fonti esaminate; non è una limitazione confermata" },
+];
+const privacyRows = [
+  { name: "Session Saver", href: "/it/tools/session-saver/", statement: "Il produttore dichiara l’elaborazione locale delle chat; la telemetria facoltativa richiede consenso e autorizzazione host.", store: "Il manifest R6 elenca activeTab, scripting, storage e unlimitedStorage; lo Store dichiara attività utente e contenuti dei siti.", limit: "Nessuna traccia di rete dal vivo; la revisione del codice e dei test unitari R6 indica che la telemetria facoltativa non contiene contenuti." },
+  { name: "AI Toolbox", href: "/it/tools/chatgpt-export-reference/products/ai-toolbox/", statement: "Dipende dalla funzione: il produttore afferma che la maggior parte dell’elaborazione delle chat è locale; l’esportazione PDF e alcune funzioni di contesto/sintesi possono inviare testo ai servizi.", store: "La dichiarazione dello Store include categorie relative a dati personali, comunicazioni e siti.", limit: "Nessun audit indipendente della rete a livello di singola funzione." },
+  { name: "Carry", href: "/it/tools/chatgpt-export-reference/products/carry/", statement: "Il produttore afferma che i contenuti delle chat restano locali; documenta flussi distinti di compatibilità, conteggio d’uso e licenza.", store: "La dichiarazione dello sviluppatore nello Store afferma che non raccoglie né usa dati.", limit: "Elaborazione locale e telemetria facoltativa non verificate in modo indipendente." },
+  { name: "MicroToolsHQ", href: "/it/tools/chatgpt-export-reference/products/chatgpt-exporter-microtoolshq/", statement: "Il produttore afferma che la conversione avviene nel browser e che il testo delle chat non viene inviato al server.", store: "Lo Store elenca informazioni personali identificabili e di autenticazione.", limit: "Autorizzazioni precise e comportamento di rete non esaminati." },
+  { name: "Tailsgate", href: "/it/tools/chatgpt-export-reference/products/chatgpt-exporter-tailsgate/", statement: "Il produttore afferma che backup e indice di ricerca sono locali; la scheda descrive un controllo della licenza.", store: "Lo Store elenca dati di identificazione e autenticazione, cronologia Web e attività.", limit: "Nessun audit indipendente; autorizzazioni precise non esaminate." },
+  { name: "Full-history/Projects ChatGPT Exporter", href: "/it/tools/chatgpt-export-reference/products/chatgpt-exporter-full-history-projects/", statement: "Il produttore afferma che i file vengono scritti in una cartella locale e non inviati allo sviluppatore.", store: "Chrome Web Store dichiara che lo sviluppatore afferma di non raccogliere né usare dati.", limit: "Nessuna installazione, concessione delle autorizzazioni o verifica della rete durante l’esecuzione." },
+  { name: "ChatGPT Extensions experimental exporter", href: "/it/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-extensions/", statement: "Il produttore afferma che non carica le conversazioni e non usa telemetria.", store: "La scheda dichiara accesso a tutti i siti per una versione sperimentale e specifica che l’acquisizione è limitata ai domini supportati.", limit: "Nessuna installazione, verifica del prompt delle autorizzazioni o test di rete." },
+  { name: "ExportGPT", href: "/it/tools/chatgpt-export-reference/products/exportgpt/", statement: "Le fonti del prodotto esaminate non stabiliscono dove avviene l’elaborazione.", store: "Lo Store elenca contenuti dei siti e una dichiarazione dello sviluppatore contro la vendita o l’uso non correlato.", limit: "Set di autorizzazioni preciso e percorso dei dati per formato non esaminati." },
+  { name: "Neo Cortex AI Chat Exporter", href: "/it/tools/chatgpt-export-reference/products/ai-chat-exporter-neo-cortex/", statement: "Il produttore afferma che i formati di testo sono locali; per il PDF l’HTML viene inviato a un server per il rendering in memoria e poi non viene conservato.", store: "La dichiarazione dello Store afferma che lo sviluppatore non raccoglie né usa dati.", limit: "Le dichiarazioni vanno interpretate per funzione; nessuna traccia di rete." },
+  { name: "ai-exporter.github.io AI Chat Exporter", href: "/it/tools/chatgpt-export-reference/products/ai-chat-exporter-ai-exporter-github/", statement: "Il produttore dichiara elaborazione locale e nessun caricamento di dati.", store: "Lo Store elenca attività utente e contenuti dei siti.", limit: "Le categorie dello Store non dimostrano un trasferimento di rete; nessuna traccia eseguita." },
+  { name: "AI Exporter · SaveAI", href: "/it/tools/chatgpt-export-reference/products/ai-exporter-saveai/", statement: "La scheda esaminata non associa ogni funzione a un luogo di elaborazione.", store: "Lo Store elenca informazioni personali identificabili, attività utente e contenuti dei siti.", limit: "Nessun audit indipendente dei flussi di dati." },
+  { name: "ChatGPTExporter.com exporter", href: "/it/tools/chatgpt-export-reference/products/chatgpt-exporter-chatgpt-exporter-com/", statement: "Il produttore afferma che la maggior parte dei formati di testo viene elaborata nel browser; il PDF usa un’elaborazione temporanea su server e viene poi eliminato.", store: "Lo Store elenca informazioni di identificazione personale.", limit: "Eliminazione e trattamento locale sono dichiarazioni del produttore; nessun audit." },
+  { name: "ChatExports local converter", href: "/it/tools/chatgpt-export-reference/products/chatexports-local-converter/", statement: "La pagina del produttore afferma che la conversione avviene localmente nel browser dopo aver fornito uno ZIP OpenAI.", store: "Non è un’estensione del browser.", limit: "Nessun audit di rete; l’archivio può includere dati personali dell’intero account." },
+  { name: "pionxzh ChatGPT Exporter userscript", href: "/it/tools/chatgpt-export-reference/products/chatgpt-exporter-pionxzh/", statement: "Nel README esaminato non è stata stabilita alcuna dichiarazione specifica di rete o privacy.", store: "Non è un’estensione dello Store; richiede un gestore di userscript su una pagina con accesso effettuato.", limit: "Nessun audit del codice o della rete; esamina lo script prima di eseguirlo." },
+  { name: "Open-source ChatGPT Bulk Exporter", href: "/it/tools/chatgpt-export-reference/methods/open-source-bulk-exporter/", statement: "Il repository afferma che usa la sessione con accesso effettuato e non invia conversazioni al server del progetto.", store: "Non è un’estensione dello Store.", limit: "Solo dichiarazione del README; nessun audit del codice o della rete." },
+  { name: "OpenAI account export", href: "/it/tools/chatgpt-export-reference/methods/openai-account-data-export/", statement: "ZIP ufficiale dell’account scaricato dall’utente.", store: "Non è un’estensione; nessuna autorizzazione di estensione.", limit: "L’archivio può includere altri dati dell’account; idoneità e contenuti dipendono dal contesto dell’account." },
+];
+const structuredData = { "@context": "https://schema.org", "@type": "WebPage", "inLanguage": "it", name: "Confronta i metodi di esportazione di ChatGPT", description: "Confronto basato su fonti dei metodi di esportazione di ChatGPT: ambito, formati, dichiarazioni sulla privacy, limiti e aspetti non noti.", url: "https://getmanov.com/it/tools/chatgpt-export-reference/compare/" };
+
+---
+
+<CategoryReferenceLayout
+  structuredData={structuredData}
+  breadcrumbs={{ tools: "Strumenti", category: "Riferimento per l’esportazione di ChatGPT", ariaLabel: "Riferimento per l’esportazione di ChatGPT", toolsHref: "/tools/", categoryHref: "/it/tools/chatgpt-export-reference/" }}
+  title="Confronta i metodi di esportazione di ChatGPT per ambito, selezione e privacy"
+  description="Confronta l’esportazione nativa dell’account, gli strumenti per esportare una singola chat, quelli per selezionare messaggi, gli archivi automatici e i metodi open source, distinguendo le dichiarazioni documentate dagli aspetti non noti."
+  canonical="/it/tools/chatgpt-export-reference/compare/"
+>
+  <div class="reference-content">
+    <header>
+      <p class="ref-eyebrow">Confronto per scenario · verificato il 5 dicembre 2026</p>
+      <h1>Confronta i metodi di esportazione per ambito, selezione, formato e trattamento dei dati</h1>
+      <p class="ref-lede">Non esiste un unico flusso di esportazione adatto a ogni esigenza. Questo confronto riassume le finalità indicate dalle fonti esaminate e segnala dove le prestazioni nell’interfaccia attuale non sono note.</p>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/it/tools/chatgpt-export-reference/">Torna al centro di conoscenza</a>
+        <a class="ref-pill" href="#scenario-map">Scegli in base allo scenario</a>
+        <a class="ref-pill" href="#capability-table">Apri la tabella delle funzionalità</a>
+        <a class="ref-pill" href="#formats">Matrice dei formati</a>
+        <a class="ref-pill" href="#long-chat">Dati sulle chat lunghe</a>
+        <a class="ref-pill" href="#privacy">Matrice della privacy</a>
+      </div>
+    </header>
+
+    <aside class="ref-callout">
+      <h2>Limiti delle evidenze</h2>
+      <p>{reference.disclosure}</p>
+      <p>{reference.evidenceBoundary}</p>
+      <p class="ref-meta">La tabella riassume documentazione ufficiale, dichiarazioni dei produttori e informazioni dei repository. Non classifica la completezza o la sicurezza di esportazioni testate.</p>
+    </aside>
+
+    <section class="ref-section" id="scenario-map">
+      <p class="ref-eyebrow">Scegli in base all’attività</p>
+      <h2>Punti di partenza in base alle esigenze</h2>
+      <div class="ref-table-wrap">
+        <table>
+          <thead><tr><th>Esigenza</th><th>Punto di partenza secondo l’ambito documentato</th><th>Aspetti da verificare</th></tr></thead>
+          <tbody>
+            {scenarios.map((scenario) => <tr><td>{scenario.task}</td><td><a href={scenario.href}>{scenario.start}</a></td><td>{scenario.caveat}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ref-section" id="capability-table">
+      <p class="ref-eyebrow">Riferimento alle funzionalità</p>
+      <h2>Ambito dichiarato per ciascun metodo</h2>
+      <div class="ref-table-wrap">
+        <table>
+          <thead><tr><th>Prodotto o metodo</th><th>Ambito</th><th>Selezione</th><th>Formats</th><th>Fonte sulla privacy o sul trattamento</th><th>Stato delle evidenze</th></tr></thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr>
+                <td><a href={row.href}>{row.name}</a></td>
+                <td>{row.scope}</td>
+                <td>{row.selection}</td>
+                <td>{row.formats}</td>
+                <td>{row.privacy}</td>
+                <td>{row.evidence}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="ref-meta">“Dichiarato dal produttore” indica la fonte di un’affermazione sulle funzionalità, non una verifica indipendente. “Non specificato” e “sconosciuto” non significano “non supportato” o “non sicuro”.</p>
+    </section>
+
+    <section class="ref-section" id="formats">
+      <p class="ref-eyebrow">Compatibilità dei formati</p>
+      <h2>Formati e dichiarazioni sui contenuti complessi</h2>
+      <div class="ref-table-wrap">
+        <table>
+          <thead><tr><th>Prodotto o metodo</th><th>Formati indicati</th><th>Contenuti complessi e note sull’ambito</th><th>Evidenze</th></tr></thead>
+          <tbody>{formatRows.map((row) => <tr><td><a href={referenceRoute(row.name)}>{row.name}</a></td><td>{row.outputs}</td><td>{row.rich}</td><td>{row.evidence}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="ref-meta">La presenza di un formato nell’elenco non ne dimostra la fedeltà. Controlla immagini, riferimenti ai file, formule, codice, tabelle, citazioni, ordine dei messaggi ed eventuali contenuti mancanti nella parte centrale.</p>
+    </section>
+
+    <section class="ref-section" id="long-chat">
+      <p class="ref-eyebrow">Riferimento alla compatibilità con chat lunghe</p>
+      <h2>Cosa è documentato sulle conversazioni lunghe</h2>
+      <div class="ref-table-wrap">
+        <table>
+          <thead><tr><th>Prodotto o metodo</th><th>Comportamento documentato</th><th>Limiti delle evidenze</th></tr></thead>
+          <tbody>{longChatRows.map((row) => <tr><td><a href={referenceRoute(row.name)}>{row.name}</a></td><td>{row.behavior}</td><td>{row.evidence}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="ref-meta">Una dichiarazione del produttore sullo scorrimento o sulla completezza non equivale a un test con marcatori noti all’inizio, a metà e alla fine. Il risultato della fixture Session Saver di R6 resta sintetico e non verifica il comportamento attuale in produzione rispetto ai concorrenti.</p>
+    </section>
+
+    <section class="ref-section" id="privacy">
+      <p class="ref-eyebrow">Matrice di privacy e autorizzazioni</p>
+      <h2>Distingui le dichiarazioni del produttore da quelle dello Store</h2>
+      <div class="ref-table-wrap">
+        <table>
+          <thead><tr><th>Prodotto o metodo</th><th>Dichiarazione del produttore</th><th>Dichiarazione dello Store o evidenza sulle autorizzazioni</th><th>Aspetti ancora sconosciuti</th></tr></thead>
+          <tbody>{privacyRows.map((row) => <tr><td><a href={row.href}>{row.name}</a></td><td>{row.statement}</td><td>{row.store}</td><td>{row.limit}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="ref-meta">Una categoria di dati dichiarata allo Store non è una traccia di rete e la dichiarazione di elaborazione locale del produttore non è un audit indipendente. Confronta il formato e la funzionalità che intendi usare.</p>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Flussi di lavoro sensibili per la privacy</p>
+      <h2>Verifica l’operazione specifica, non solo uno slogan generico sulla privacy</h2>
+      <div class="ref-grid">
+        <article class="ref-card"><h3>Generazione locale</h3><p>Un produttore può dichiarare che l’esportazione viene generata nel browser. Verifica se conversione PDF, riepiloghi, sincronizzazione, attivazione o controlli di compatibilità usano un percorso di rete diverso.</p></article>
+        <article class="ref-card"><h3>Dichiarazioni dello Store</h3><p>Le dichiarazioni sui dati del Chrome Web Store identificano le categorie che un’estensione può trattare. Non sono una cattura dei pacchetti, un audit del codice sorgente o la prova che ogni funzione trasmetta contenuti.</p></article>
+        <article class="ref-card"><h3>Archivi dell’account</h3><p>Uno ZIP ufficiale può includere più dati della conversazione che ti serve. Mantieni privato l’archivio, controlla a quale account appartiene e non considerarlo un punto di ripristino automatico.</p></article>
+      </div>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Fonti utili</p>
+      <h2>Verifica i limiti attuali nella fonte primaria</h2>
+      <ul class="ref-source-list">
+        {reference.sources.map((source) => (
+          <li><a href={source.url} rel="noreferrer">{source.title}</a><span class="ref-meta"> · {source.kind} · checked {source.checkedAt}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="ref-section">
+      <p class="ref-eyebrow">Guide pratiche esistenti</p>
+      <h2>Consulta le guide esistenti per le istruzioni dettagliate</h2>
+      <div class="ref-pills">
+        <a class="ref-pill" href="/it/notes/chatgpt-data-export-vs-single-chat-export/">Archivio dell’account o singola chat</a>
+        <a class="ref-pill" href="/it/notes/chatgpt-export-formats-txt-markdown-pdf-json/">Scegli un formato</a>
+        <a class="ref-pill" href="/it/notes/chatgpt-shared-links-vs-local-export/">Link condivisi e copie locali</a>
+        <a class="ref-pill" href="/it/notes/is-chatgpt-export-extension-safe/">Privacy delle estensioni</a>
+        <a class="ref-pill" href="/it/notes/export-long-chatgpt-chats/">Risoluzione dei problemi delle chat lunghe</a>
+      </div>
+    </section>
+  </div>
+</CategoryReferenceLayout>

@@ -1,0 +1,8 @@
+date,surface,attempt,result,conditions,limits
+2026-12-05,Chrome Incognito native window,Setup,Window visibly confirmed; body inaccessible in available CUA,No shared Chrome tabs navigated; no Incognito extension access setting changed,No query submitted in Incognito; moved to signed-out IAB.
+2026-12-05,Google AI Mode IAB,E11-01..08,8 complete answers,Signed out; Sign in link visible; Serbia/Petrovaradin by IP; Russian UI; fresh query URL per prompt,No generated query/fan-out/full retrieval set.
+2026-12-05,Brave Search AI / Ask IAB,E11-09..10,2 complete answers,Fresh blank Ask page; prior shared sidebar conversations not opened,Process summaries not query strings.
+2026-12-04,Perplexity consumer,R3 A-001,"Sign-in modal after prompt typed, before submit",No sign-in/bypass,No complete answer.
+2026-12-04,Copilot consumer,R3 A-002,Sign-in screen before prompt submit,No sign-in/bypass,No complete answer.
+2026-12-04,Claude Search,R3 A-003,Login redirect before prompt submit,No sign-in/bypass,No complete answer.
+2026-12-04,ChatGPT and Gemini consumer,R3,Prior signed-out responses; Gemini Auto showed Searching the internet,Prior R3 prompts only,"Retained as context, not added to E11 denominators."

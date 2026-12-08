@@ -1,0 +1,14 @@
+scenario_id,product_id,status,evidence,raw_export
+short_full_6,session-saver,pass_live,12/12 messages in order; matched observed short chat,raw/session-saver-short-6-matched-2026-12-06.txt
+short_full_6,chatgpt-exporter-highvis,pass_live,12/12 messages in order; matched observed short chat,raw/chatgpt-exporter-short-6-2026-12-06.txt
+medium_full_30,session-saver,pass_live,60/60 messages; exact pair order and observed text,raw/session-saver-medium-30-2026-12-06.txt
+medium_full_30,chatgpt-exporter-highvis,pass_live,60/60 messages; exact pair order and observed text,raw/chatgpt-exporter-medium-30-2026-12-06.txt
+recent_10_20_30,session-saver,mixed_live_fail,Last 10 and Last 20 report full counts but substitute pairs 1-3 for required start pairs; Last 30 matches full conversation,raw/session-saver-last10-2026-12-06.txt; raw/session-saver-last20-2026-12-06.txt; raw/session-saver-last30-2026-12-06.txt
+recent_10_20_30,chatgpt-exporter-highvis,pass_live,Last 10 (pairs 21-30) and Last 20 (pairs 11-30) selected message ranges verified exactly; full 30 chat also verified,raw/chatgpt-exporter-last10-2026-12-06.txt; raw/chatgpt-exporter-last20-2026-12-06.txt; raw/chatgpt-exporter-medium-30-2026-12-06.txt
+selective_nonadjacent,session-saver,not_exposed_in_scope_menu,"Observed scope menu offers Entire, Last 10/20/30, and current-position Up/Down; no arbitrary-message selection option",
+selective_contiguous_3,chatgpt-exporter-highvis,pass_live,Six selected messages for contiguous pairs 10-12 exported exactly,raw/chatgpt-exporter-selective-10-12-2026-12-06.txt
+selective_nonadjacent_3,chatgpt-exporter-highvis,pass_live,"Six individually selected messages for pairs 3, 16, and 29 exported in order with exact text",raw/chatgpt-exporter-selective-nonadjacent-3-16-29-2026-12-06.txt
+format_fidelity_last20,chatgpt-exporter-highvis,pass_live,"JSON, Markdown, and CSV each preserved exactly pairs 11-30 (40 messages), order, text, and Q&A association",raw/chatgpt-exporter-last20-2026-12-06.json; raw/chatgpt-exporter-last20-2026-12-06.md; raw/chatgpt-exporter-last20-2026-12-06.csv
+rich_content_fidelity,session-saver,fail_live,Current one-pair rich chat export reported four pairs and included three stale R6M pairs; code/table/link formatting was flattened,raw/session-saver-rich-content-2026-12-06.txt
+format_pdf_rich_content,session-saver,not_offered_in_observed_ui,Popup showed Export TXT only and no PDF control; no PDF export attempted. See evidence/session-saver-pdf-capability-2026-12-06.json,
+rich_content_fidelity,chatgpt-exporter-highvis,partial_live,"Markdown and JSON contained one prompt/response pair; PDF contained one pair across three A4 pages. Rich formatting rendered partly, while link labels and PDF pagination changed",raw/chatgpt-exporter-rich-content-2026-12-06.md; raw/chatgpt-exporter-rich-content-2026-12-06.json; raw/chatgpt-exporter-rich-content-2026-12-06.pdf

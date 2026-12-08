@@ -1,0 +1,4 @@
+event,current_count,current_users,previous_count,previous_users,period_start,period_end,comparison_start,comparison_end,source_note
+chrome_store_click,23,21,18,15,2026-11-05,2026-12-02,2026-10-08,2026-11-04,Website GA4 Events report; event source/page parameters not surfaced
+session_saver_cta_click,19,17,16,16,2026-11-05,2026-12-02,2026-10-08,2026-11-04,Website GA4 Events report; event source/page parameters not surfaced
+session_start,579,517,379,354,2026-11-05,2026-12-02,2026-10-08,2026-11-04,Website GA4 Events report; event count differs from Traffic acquisition sessions metric

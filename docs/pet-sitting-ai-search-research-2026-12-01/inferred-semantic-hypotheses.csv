@@ -1,0 +1,7 @@
+﻿hypothesis_id,inferred_query_cluster,status,separate_from_observed_queries,evidence_needed
+I01,cat hotel vs home boarding Novi Sad + stay duration,inferred from prompts and customer questions,yes,search-engine query traces or broader manually observed prompts
+I02,home cat visits frequency/price/photo updates,inferred,yes,consumer query details; current pages indexed
+I03,dog home visits with walk/photo report,inferred; prompt panel was tested in four languages,yes,additional platform-language runs and exact query traces
+I04,"special care/medication, access/keys, meet-and-greet",inferred from service decision needs,yes,consumer prompt panel and citation/fact scoring
+I05,multi-pet household pricing and same-household accommodation,inferred,yes,constrained prompts; compare landing page and exact rate extraction
+I06,"holiday boarding availability, vaccinations, introductions",inferred,yes,time-specific queries repeated over time

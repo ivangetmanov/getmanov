@@ -5,7 +5,7 @@ description: "Learn how to save a long ChatGPT conversation without endless scro
 canonical: "/notes/save-long-chatgpt-conversation-without-scrolling/"
 heroImage: "/images/notes/save-long-chatgpt-conversation-without-scrolling/save-long-chatgpt-conversation-without-scrolling.webp"
 datePublished: "2026-06-12"
-dateModified: "2026-06-13"
+dateModified: "2026-12-05"
 faq:
   - question: "Can I save a long ChatGPT conversation without scrolling?"
     answer: "Yes. You can avoid manual scrolling by using official data export, a shared link, print-to-PDF, or a browser-based export tool. The best option depends on whether you want a full archive, a shareable link, a readable document, or reusable notes."
@@ -288,6 +288,7 @@ For important long ChatGPT conversations, use a simple export workflow:
 6. Add a clear filename with the topic and date.
 7. Store the file in your notes app, project folder, or local archive.
 8. Avoid shared links for private or sensitive conversations.
+9. For a long export, search for one distinctive exchange near the beginning, middle, and end, then check their order and Q&A pairing. A returned message or pair count alone does not prove that the middle is intact; see the [long-chat completeness check](/notes/export-long-chatgpt-chats/).
 
 This workflow turns ChatGPT from a temporary chat interface into a reusable thinking archive.
 

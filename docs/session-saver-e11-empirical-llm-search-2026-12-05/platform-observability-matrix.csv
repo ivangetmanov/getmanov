@@ -1,0 +1,8 @@
+platform,E11_new_complete_responses,prior_context,original_prompt_visible,generated_query_strings_observed,query_rewrites_fanout_observed,other_visible_activity,sources_and_citations,access_limit,evidence_refs
+Google AI Mode,8,R3 5 complete core; R4 consumer Search observability,Yes; original prompt in chat and q URL,0,0,Answer/source groups; no raw action trace,Cards and some inline links; not full candidate set,Anonymous signed-out IAB; Serbia/Petrovaradin IP; Russian UI,E11-01..08; R3 R-001/R-004/R-005/R-010/R-011; R4
+Brave Search AI / Ask,2,R3 1 complete core,Yes,0,0,"Visible status summaries: Summarized, Synthesizing, Evaluating, Compare",Source cards/links; full retrieval list not established,Fresh blank Ask page; prior sidebar sessions not opened,E11-09..10; R3 R-009
+ChatGPT consumer Search,0,R3 2 complete responses; R4 5 exploratory consumer Search runs,Yes in prior runs,0 in retained evidence,0 in retained evidence,Visible search state in some runs; citation pills,Answer-visible citations; not full candidate set,No new E11 prompt submitted,R3 R-002/R-006; R4 C01-C05
+Gemini consumer app,0,R3 2 complete responses,Yes in prior runs,0,0,Auto mode displayed Searching the internet,Visible source buttons/popovers,No new E11 prompt submitted,R3 R-003/R-007
+Perplexity consumer,0,R3 access attempt,Prompt typed before modal; not submitted,0,0,Sign-in modal,None captured,No sign-in/bypass; 0 complete answers,R3 A-001
+Microsoft Copilot consumer,0,R3 access attempt,No prompt submitted,0,0,Sign-in screen,None captured,No sign-in/bypass; 0 complete answers,R3 A-002
+Claude Search,0,R3 access attempt,No prompt submitted,0,0,Login redirect,None captured,No sign-in/bypass; 0 complete answers,R3 A-003

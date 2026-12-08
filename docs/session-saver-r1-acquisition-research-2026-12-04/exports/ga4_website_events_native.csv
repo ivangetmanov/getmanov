@@ -1,0 +1,39 @@
+# ----------------------------------------
+# Events: Event name
+# Account: Getmanov Marketing
+# Property: Getmanov.com
+# ----------------------------------------
+# 
+# All Users
+# Start date: 20261105
+# End date: 20261202
+Event name,Event count,Total users,Event count per active user,Total revenue
+page_view,789,517,1.5320388349514562,0
+session_start,579,517,1.1242718446601943,0
+first_visit,514,512,1.00390625,0
+user_engagement,302,212,1.4803921568627452,0
+scroll,117,85,1.3764705882352941,0
+click,27,19,1.4210526315789473,0
+chrome_store_click,23,21,1.0952380952380953,0
+session_saver_cta_click,19,17,1.1176470588235294,0
+home_visits_form_start,3,3,1,0
+pet_sitting_direct_contact_click,2,2,1,0
+form_start,1,1,1,0
+home_visits_telegram_click,1,1,1,0
+
+# All Users
+# Start date: 20261008
+# End date: 20261104
+Event name,Event count,Total users,Event count per active user,Total revenue
+page_view,418,354,1.1841359773371105,0
+session_start,379,354,1.0736543909348442,0
+first_visit,350,350,1,0
+user_engagement,179,137,1.325925925925926,0
+scroll,73,61,1.1967213114754098,0
+click,21,17,1.2352941176470589,0
+chrome_store_click,18,15,1.2,0
+session_saver_cta_click,16,16,1,0
+home_visits_form_start,0,0,0,0
+pet_sitting_direct_contact_click,0,0,0,0
+form_start,0,0,0,0
+home_visits_telegram_click,2,1,2,0

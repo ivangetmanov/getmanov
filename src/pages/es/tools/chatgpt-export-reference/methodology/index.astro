@@ -1,0 +1,58 @@
+---
+import CategoryReferenceLayout from "../../../../../components/CategoryReferenceLayout.astro";
+import reference from "../../../../../data/session-saver-category-reference.es.json";
+
+const structuredData = { "@context": "https://schema.org", "@type": "WebPage", name: "Cómo se elaboró la referencia sobre exportación de ChatGPT", description: "Política de fuentes, reglas de identidad, etiquetas de evidencia y límites conocidos del centro de conocimiento sobre exportación de ChatGPT.", url: "https://getmanov.com/es/tools/chatgpt-export-reference/methodology/", inLanguage: "es" };
+---
+
+<CategoryReferenceLayout structuredData={structuredData} breadcrumbs={{ tools: "Herramientas", category: "Referencia sobre exportación de ChatGPT", ariaLabel: "Referencia sobre exportación de ChatGPT", toolsHref: "/tools/", categoryHref: "/es/tools/chatgpt-export-reference/" }} title="Cómo se elaboró la referencia sobre exportación de ChatGPT" description="Política de fuentes, reglas de identidad, etiquetas de evidencia y límites conocidos del centro de conocimiento sobre exportación de ChatGPT." canonical="/es/tools/chatgpt-export-reference/methodology/">
+  <article class="reference-content">
+    <header>
+      <p class="ref-eyebrow">Metodología de investigación · actualizada el 5 de diciembre de 2026</p>
+      <h1>Cómo se elaboró esta referencia</h1>
+      <p class="ref-lede">Esta página explica qué pueden y qué no pueden demostrar las referencias, cómo se resolvieron las identidades de los productos y cómo deben incorporarse nuevas pruebas.</p>
+      <div class="ref-pills"><a class="ref-pill" href="/es/tools/chatgpt-export-reference/">Centro de conocimiento</a><a class="ref-pill" href="/es/tools/chatgpt-export-reference/compare/">Comparación por escenarios</a></div>
+    </header>
+    <aside class="ref-callout"><h2>Autoría y alcance</h2><p>{reference.disclosure}</p><p>{reference.evidenceBoundary}</p></aside>
+    <section class="ref-section">
+      <p class="ref-eyebrow">Etiquetas de evidencia</p><h2>Interpreta cada afirmación según su fuente</h2>
+      <div class="ref-grid">
+        <article class="ref-card"><h3>Documentación oficial</h3><p>Las páginas de ayuda de OpenAI y las fichas actuales de Chrome Web Store respaldan lo que afirma la plataforma o la ficha. No demuestran comportamientos que no se mencionan.</p></article>
+        <article class="ref-card"><h3>Declaración del proveedor</h3><p>La página de un producto, su política de privacidad o el README de un repositorio se atribuyen a quien los publica. No se presentan como verificaciones independientes.</p></article>
+        <article class="ref-card"><h3>Observado o probado</h3><p>Las respuestas de búsqueda con IA, las pruebas controladas tras la recuperación, la revisión de código y los experimentos con fixtures son clases de evidencia distintas. Una no sustituye a otra.</p></article>
+        <article class="ref-card"><h3>Desconocido</h3><p>Si una fuente no describe una función o no se hizo la prueba, la página indica que se desconoce o no se ha establecido. Una laguna documental no se convierte en una afirmación negativa sobre el producto.</p></article>
+      </div>
+    </section>
+    <section class="ref-section">
+      <p class="ref-eyebrow">Resolución de identidad</p><h2>Comprueba la identidad del producto, no solo el nombre visible</h2>
+      <p>Varias extensiones de Chrome Web Store se llaman ChatGPT Exporter o AI Chat Exporter. Cada ficha registra el editor y el ID exacto de Store. Un resultado, espejo o ficha con un nombre parecido se mantiene sin resolver hasta confirmar que corresponde al mismo producto.</p>
+      <p>Los nombres detectados en la pequeña muestra de búsqueda con IA R3 son observaciones de descubrimiento. Su aparición no demuestra cuota de mercado, fiabilidad, seguridad ni popularidad.</p>
+    </section>
+    <section class="ref-section">
+      <p class="ref-eyebrow">Límites de los experimentos</p><h2>La adecuación documentada no equivale al rendimiento comparativo en uso real</h2>
+      <div class="ref-table-wrap">
+        <table><thead><tr><th>Fuente de evidencia</th><th>Qué permite evaluar</th><th>Qué no demuestra</th></tr></thead>
+          <tbody>
+            <tr><td>Benchmark de visibilidad en búsqueda con IA R3</td><td>Qué productos y dominios aparecieron en una pequeña muestra exploratoria de consultas.</td><td>Descubrimiento en todo el mercado, tasa general de recomendaciones, popularidad ni clasificación estable.</td></tr>
+            <tr><td>Pruebas controladas tras la recuperación R5</td><td>Cómo corresponden los requisitos explícitos de un escenario con los datos documentados de los productos en experimentos controlados.</td><td>Fiabilidad actual de las extensiones, integridad comparativa de sus archivos ni seguridad.</td></tr>
+            <tr><td>Registros de pruebas del producto R6</td><td>Observaciones con fixtures y límites de prueba registrados para Session Saver.</td><td>Rendimiento frente a otras extensiones. El resultado 2.67 con un fixture sintético no garantiza resultados para usuarios reales; la cantidad de fixtures no resuelve las dudas previas sobre pestañas ocultas.</td></tr>
+            <tr><td>Documentación pública del producto</td><td>Alcance, formatos, notas de planes, declaraciones de privacidad y compatibilidad que se indican actualmente.</td><td>Que el software se comporte exactamente como se describe en todas las cuentas, navegadores o conversaciones.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="ref-section">
+      <p class="ref-eyebrow">Interpretación de privacidad</p><h2>Las categorías de tratamiento no son una captura de red</h2>
+      <p>Las divulgaciones de Chrome Web Store y las declaraciones de privacidad de los proveedores se registran por separado. Una categoría de datos de Store describe qué podría tratar una extensión; no demuestra que el contenido salga del navegador. La afirmación del proveedor sobre procesamiento local no es una auditoría independiente del código o de la red. Si la misma ficha describe un paso de servidor para un formato concreto, la comparación lo señala por separado.</p>
+    </section>
+    <section class="ref-section">
+      <p class="ref-eyebrow">Vigencia</p><h2>Comprueba las condiciones actuales antes de confiar en una versión o un precio</h2>
+      <p>Las versiones de Store, la compatibilidad con navegadores, los precios, los límites gratuitos, las plataformas admitidas y las declaraciones de privacidad pueden cambiar. Cada fuente incluye la fecha de la última revisión. La ficha de cada entidad enlaza a la fuente primaria para que puedas confirmar los datos vigentes.</p>
+      <p>Las nuevas pruebas controladas deben indicar la versión exacta, el navegador, el sistema operativo, la conversación de muestra, los marcadores esperados, el archivo resultante y los casos de fallo. Los resultados del propio proveedor deben distinguirse claramente de las evaluaciones independientes y de las afirmaciones comerciales.</p>
+    </section>
+    <section class="ref-section">
+      <p class="ref-eyebrow">Fuentes</p><h2>Referencias primarias seleccionadas</h2>
+      <ul class="ref-source-list">{reference.sources.filter((source) => source.kind.includes("OpenAI") || source.kind.includes("Ficha oficial")).map((source) => <li><a href={source.url} rel="noreferrer">{source.title}</a><span class="ref-meta"> · revisado {source.checkedAt}</span></li>)}</ul>
+    </section>
+  </article>
+</CategoryReferenceLayout>
