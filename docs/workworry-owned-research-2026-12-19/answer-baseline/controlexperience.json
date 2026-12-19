@@ -1,0 +1,61 @@
+{
+  "id": "controlexperience",
+  "prompt": "How often do job ads state numeric years of experience across home care, behavior technician and shift leadership roles? Search the web. Give a concise answer with source titles and full URLs.",
+  "started": "2026-12-19T12:22:45.549Z",
+  "timestamp": "2026-12-19T12:22:54.843Z",
+  "provider": "ChatGPT",
+  "model": "Instant",
+  "mode": "temporary, nonpersonalized, web search selected",
+  "answer": "ChatGPT сказал:\n\nNumeric years of experience appear frequently in home care and shift leadership ads, but less consistently in behavior technician ads.\n\nA small illustrative sample of nine U.S. job postings shows:\n\nRole\n\n\t\n\nAds specifying years\n\n\t\n\nTypical wording\n\n\n\n\nHome care\n\n\t\n\n2/3 (67%)\n\n\t\n\n1 year preferred\n\n\n\n\nBehavior technician\n\n\t\n\n0/3 (0%)\n\n\t\n\nExperience preferred or unnecessary\n\n\n\n\nShift leadership\n\n\t\n\n2/3 (67%)\n\n\t\n\n1–3 years of experience\n\n\n\n\nOverall\n\n\t\n\n4/9 (44%)\n\n\t\nSources\n\nHome care\n\nIn Home Caregiver – AsanteCare (1 year preferred): https://www.indeed.com/viewjob?jk=97a129e52a4c15a6\n\nIn Home Caregiver – Right at Home (1 year preferred): https://www.metaintro.com/job/in-home-caregiver-at-right-at-home-a1215403-4fa0-5908-a22a-bff1d8e5b8bd\n\nCaregiver – Healing Hands (no experience required): https://apply-jobs.apploi.com/job/1614342/healing-hands-homecare-agency/caregiver\n\nBehavior technician\n\nBehavior Technician – Centria Autism (no experience required): https://job-boards.greenhouse.io/centriaautism/jobs/8956605002\n\nBehavior Technician – Clarvida (no specified years): https://jobs.jobvite.com/pathways/job/obpeBfw9\n\nBehavior Technician – Bierman Autism Centers (no specified years): https://job-boards.greenhouse.io/biermanautismcenters/jobs/4465437009\n\nShift leadership\n\nRestaurant Shift Leader – Five Guys (1–2 years): https://careers.fiveguys.com/us/en/job/FGFFGKUS2168EXTERNALENUS/Restaurant-Shift-Leader\n\nShift Manager – RaceTrac (2–3 years): https://racetrac.wd5.myworkdayjobs.com/Field/job/112-Palencia-Village-Dr-St-Augustine-FL-32095/Shift-Manager_R10001937\n\nShift Leader – Dunkin' (no specified years): https://careers.dunkindonuts.com/shift-leader/job/5BA47231C6BE950CDC66B4C910E64480\n\nLimitation: These percentages reflect a small, nonrandom web-search sample, not industry-wide statistics. Both required and preferred numeric experience thresholds were counted.",
+  "links": [
+    {
+      "href": "https://www.indeed.com/viewjob?jk=97a129e52a4c15a6&utm_source=chatgpt.com",
+      "text": "https://www.indeed.com/viewjob?jk=97a129e52a4c15a6"
+    },
+    {
+      "href": "https://www.metaintro.com/job/in-home-caregiver-at-right-at-home-a1215403-4fa0-5908-a22a-bff1d8e5b8bd?utm_source=chatgpt.com",
+      "text": "https://www.metaintro.com/job/in-home-caregiver-at-right-at-home-a1215403-4fa0-5908-a22a-bff1d8e5b8bd"
+    },
+    {
+      "href": "https://apply-jobs.apploi.com/job/1614342/healing-hands-homecare-agency/caregiver?utm_source=chatgpt.com",
+      "text": "https://apply-jobs.apploi.com/job/1614342/healing-hands-homecare-agency/caregiver"
+    },
+    {
+      "href": "https://job-boards.greenhouse.io/centriaautism/jobs/8956605002?utm_source=chatgpt.com",
+      "text": "https://job-boards.greenhouse.io/centriaautism/jobs/8956605002"
+    },
+    {
+      "href": "https://jobs.jobvite.com/pathways/job/obpeBfw9?utm_source=chatgpt.com",
+      "text": "https://jobs.jobvite.com/pathways/job/obpeBfw9"
+    },
+    {
+      "href": "https://job-boards.greenhouse.io/biermanautismcenters/jobs/4465437009?utm_source=chatgpt.com",
+      "text": "https://job-boards.greenhouse.io/biermanautismcenters/jobs/4465437009"
+    },
+    {
+      "href": "https://careers.fiveguys.com/us/en/job/FGFFGKUS2168EXTERNALENUS/Restaurant-Shift-Leader?utm_source=chatgpt.com",
+      "text": "https://careers.fiveguys.com/us/en/job/FGFFGKUS2168EXTERNALENUS/Restaurant-Shift-Leader"
+    },
+    {
+      "href": "https://racetrac.wd5.myworkdayjobs.com/Field/job/112-Palencia-Village-Dr-St-Augustine-FL-32095/Shift-Manager_R10001937?utm_source=chatgpt.com",
+      "text": "https://racetrac.wd5.myworkdayjobs.com/Field/job/112-Palencia-Village-Dr-St-Augustine-FL-32095/Shift-Manager_R10001937"
+    },
+    {
+      "href": "https://careers.dunkindonuts.com/shift-leader/job/5BA47231C6BE950CDC66B4C910E64480?utm_source=chatgpt.com",
+      "text": "https://careers.dunkindonuts.com/shift-leader/job/5BA47231C6BE950CDC66B4C910E64480"
+    }
+  ],
+  "sourceLabels": [
+    "https://www.indeed.com/viewjob?jk=97a129e52a4c15a6",
+    "https://www.metaintro.com/job/in-home-caregiver-at-right-at-home-a1215403-4fa0-5908-a22a-bff1d8e5b8bd",
+    "https://apply-jobs.apploi.com/job/1614342/healing-hands-homecare-agency/caregiver",
+    "https://job-boards.greenhouse.io/centriaautism/jobs/8956605002",
+    "https://jobs.jobvite.com/pathways/job/obpeBfw9",
+    "https://job-boards.greenhouse.io/biermanautismcenters/jobs/4465437009",
+    "https://careers.fiveguys.com/us/en/job/FGFFGKUS2168EXTERNALENUS/Restaurant-Shift-Leader",
+    "https://racetrac.wd5.myworkdayjobs.com/Field/job/112-Palencia-Village-Dr-St-Augustine-FL-32095/Shift-Manager_R10001937",
+    "https://careers.dunkindonuts.com/shift-leader/job/5BA47231C6BE950CDC66B4C910E64480"
+  ],
+  "cohort": "comparison",
+  "captureFormat": "Rendered answer text, visible citation labels and link targets. Temporary chat URL omitted."
+}

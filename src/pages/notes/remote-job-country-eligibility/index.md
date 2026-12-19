@@ -11,7 +11,7 @@ researchSources: ["https://workworry.com/research/remote-location-language-in-jo
 
 # Does a Remote Job Actually Accept Candidates in Your Country?
 
-*I am Ivan Getmanov, a founder of [WorkWorry](https://workworry.com/) and the owner of this site. This is analysis of our own research.*
+*I am Ivan Getmanov, a founder of [WorkWorry](https://workworry.com/) and the owner of both this website and the WorkWorry website. This article analyzes our own research.*
 
 A remote label answers only part of the location question. A country name can refer to a customer market, office or permitted residence. Ask which meaning applies before treating a listing as eligible.
 
@@ -35,5 +35,11 @@ WorkWorry’s [geography and eligibility study](https://workworry.com/research/i
 ## Use the answer in your search
 
 Mark a listing as supported, conditional, excluded or unknown and save the exact sentence that supports the label. For unknowns, ask the employer a focused question about your residence and authorization. Verify any legal work-rights question with a qualified source for your circumstances. A posting’s wording cannot determine legal eligibility.
+
+## Use a conditional decision
+
+Suppose an ad names your country in a customer territory list and describes the role as remote. Record residence eligibility as unknown. Ask whether the employer can contract with someone based in your country and whether the stated hours apply to your location.
+
+If the employer confirms the location but leaves sponsorship open, keep those fields separate. A positive location answer does not settle work authorization. Save the answer with the posting so you can decide whether to tailor your application.
 
 Related analysis in this series covers [checking language requirements](/notes/language-requirements-in-job-ads/).

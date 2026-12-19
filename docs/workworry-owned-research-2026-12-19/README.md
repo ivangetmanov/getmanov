@@ -4,6 +4,8 @@
 - [Published research inventory](research-inventory.csv)
 - [Opportunity map](opportunity-map.md)
 - [Article-to-source citation map](citation-map.csv)
+- [Publication review](publication-review.md)
+- [Live answer baseline](baseline-report.md)
 - [Measurement plan](measurement-plan.md)
 - [Search baseline](search-baseline.json)
 - [Provisional cohorts](geo-cohort.json)

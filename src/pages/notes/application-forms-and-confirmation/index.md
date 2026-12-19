@@ -11,13 +11,13 @@ researchSources: ["https://workworry.com/research/greenhouse-job-application-sch
 
 # What Counts as a Completed Job Application?
 
-*I am Ivan Getmanov, a founder of [WorkWorry](https://workworry.com/) and the owner of this site. This is analysis of our own research.*
+*I am Ivan Getmanov, a founder of [WorkWorry](https://workworry.com/) and the owner of both this website and the WorkWorry website. This article analyzes our own research.*
 
 A completed profile, a filled form and a confirmed employer submission are different events. Keeping them separate helps you investigate a stalled search.
 
 ## What a form schema can show
 
-WorkWorry’s [public Greenhouse schema study](https://workworry.com/research/greenhouse-job-application-schemas-2026/) examined 209 successful public API responses retrieved December 8, 2026. The mean was 13.56 question objects and 15.39 non-hidden nested controls per response. The study started from 265 observed public forms, established 230 endpoints and received 21 HTTP 404 responses. Another 35 forms had no directly established endpoint.
+WorkWorry’s [public Greenhouse schema study](https://workworry.com/research/greenhouse-job-application-schemas-2026/) examined 209 successful public API responses retrieved December 8, 2026. The unweighted means were 13.56 question objects and 15.39 non-hidden nested controls per successful response. The study started from 265 observed public forms, established 230 endpoints and received 21 HTTP 404 responses. Another 35 forms had no directly established endpoint.
 
 This selected subset is not representative of all employers or applicant tracking systems. A question may contain multiple controls. A non-hidden configuration does not prove a field appeared in the browser, and a file control does not establish a required document. The study did not measure submission outcomes.
 
@@ -35,5 +35,11 @@ If confirmation is missing, check the employer portal and inbox before retrying.
 If a form failed, capture the error and check the employer’s instructions. If the employer confirmed receipt but no interview followed, examine eligibility and role fit across comparable applications. If interviews started, review the stage where progress stopped.
 
 Use the [WorkWorry stage-by-stage diagnostic](https://workworry.com/research/job-search-no-interviews-diagnostic/) to organize the investigation. A small personal history can reveal missing records and recurring friction. It cannot establish why an employer rejected an application.
+
+## Reconcile a form with your record
+
+Suppose a form offers either an uploaded CV or a text field for the same question. A schema may list both controls. Check the rendered instructions to see what satisfies the question before treating both as required.
+
+After submitting, record the confirmation message and the role identifier. If the portal shows an uncertain status, mark the outcome unknown and check the employer’s guidance before retrying. This creates a record you can use when asking support about the application.
 
 Related analysis in this series covers [evaluating experience requirements](/notes/entry-level-experience-decision/).

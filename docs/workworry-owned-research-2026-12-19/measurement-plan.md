@@ -2,9 +2,9 @@
 
 ## Baseline status
 
-The [search baseline](search-baseline.json) records the web search tool’s returned results for 11 fixed queries on December 19, 2026. It is a limited search observation with up to five returned result labels per query. It does not measure a stable rank, search-engine-wide indexing or generated answers. The new notes are unmerged and have not been deployed.
+The [answer baseline](baseline-report.md) contains live non-branded ChatGPT Search runs collected before release. Each [raw capture](answer-baseline/) preserves the exact prompt, rendered answer, visible source labels, link targets and completion timestamp. The earlier [search baseline](search-baseline.json) records separate search-tool observations.
 
-No independent answer-engine runs, Search Console, analytics or referral data were available for this initiative. Those fields remain unmeasured. Before an authorized release, capture the answer-engine baseline using the protocol below. Do not convert missing or blocked runs to zero citations.
+Only one answer provider was available for completed runs. Perplexity required sign-in. Indexing, referral analytics and other answer providers remain unmeasured. The new notes are unmerged and have not been deployed. Capture another wave before release if the baseline becomes stale.
 
 ## Cohorts
 
@@ -16,7 +16,7 @@ Preserve WorkWorry’s frozen benchmarks and run ledger unchanged. Its December 
 
 ## Run protocol
 
-1. Use the fixed queries in the search baseline for exploratory answer tests. Add a separate branded association query about Ivan Getmanov and WorkWorry. Save prompt text verbatim. Record the provider, model, search setting, locale, login state, date and run number.
+1. Replay the exact prompts in the answer captures. Use fresh nonpersonalized sessions and record provider, displayed model, search setting, locale, login state, timestamps and run number. Keep any branded association tests separate.
 2. Before release, run each question in each available answer engine with fresh sessions. Save full answer text and the cited URLs. Record errors and unavailable engines. Repeat three times per condition where practical to observe variation.
 3. After an authorized release, verify the live note, canonical and sitemap. Record the release timestamp. Recheck at 7, 28 and 56 days with the same prompts and conditions. Check indexing independently and record unknowns. Add newly useful content freely and mark exposure changes.
 4. Classify each answer for direct WorkWorry citation, getmanov.com citation, explicit WorkWorry attribution via the founder article, unlinked WorkWorry mention, newly discovered research URL, cross-domain retrieval and founder/company association. Check whether attribution and findings are accurate. Use the answer as the unit for rates and retain the underlying URLs.

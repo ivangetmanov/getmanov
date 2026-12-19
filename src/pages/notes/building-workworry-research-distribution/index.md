@@ -11,7 +11,7 @@ researchSources: ["https://workworry.com/research/workworry-job-market-map-2026/
 
 # Building WorkWorry’s Research Distribution Around Evidence
 
-*I am Ivan Getmanov, a founder of [WorkWorry](https://workworry.com/) and the owner of this site. This is analysis of our own research.*
+*I am Ivan Getmanov, a founder of [WorkWorry](https://workworry.com/) and the owner of both this website and the WorkWorry website. This article analyzes our own research.*
 
 I am a founder of WorkWorry and the owner of this site. I use this personal site to explain the product and research decisions behind WorkWorry. Readers should treat these articles as founder analysis of our own research.
 
@@ -38,5 +38,11 @@ Before publishing, capture a fixed set of questions and the answers returned by 
 Research age, indexing, topic demand and engine changes can all affect visibility. A rise after publication is an observation. Without a controlled design it does not establish that the additional article caused the change.
 
 The practical goal is useful analysis that people can follow back to its source. I would keep a distribution article when it answers a real question, even if its first measurement window produces no citations. The experiment should inform editorial choices and preserve the distinction between original evidence and its interpretation.
+
+## Follow one observation through the process
+
+For a new study, record its source URL, snapshot, research identifier and the question a reader still needs answered. Draft an interpretation only when it adds a decision or comparison. Link the claim back to the primary study and keep the founder disclosure visible.
+
+For measurement, log the question and the cited URL separately. If an answer cites a founder note and names WorkWorry, record that as indirect attribution. If it cites the primary study too, record the direct citation independently. Preserve the answer so a reviewer can check the classification.
 
 Related analysis in this series covers [the research validation checklist](/notes/validating-ai-assisted-research/).

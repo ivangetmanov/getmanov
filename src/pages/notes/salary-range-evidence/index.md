@@ -11,7 +11,7 @@ researchSources: ["https://workworry.com/research/how-to-compare-job-salary-rang
 
 # How to Compare Salary Ranges When the Data Is Messy
 
-*I am Ivan Getmanov, a founder of [WorkWorry](https://workworry.com/) and the owner of this site. This is analysis of our own research.*
+*I am Ivan Getmanov, a founder of [WorkWorry](https://workworry.com/) and the owner of both this website and the WorkWorry website. This article analyzes our own research.*
 
 A salary range is useful only after you know what the numbers include. When a comparison uses aggregated job ads, you also need to know how the postings were counted.
 
@@ -29,8 +29,14 @@ The groups can overlap and were selected for support. These shifts have no repor
 
 ## Treat extraction as another uncertainty
 
-The [v6 extraction validation](https://workworry.com/research/job-pay-extraction-validation-2026/) reported numeric endpoint precision of 89.4% and recall of 73.8%, while complete compensation-record exactness was 69.8%. These are global validation measures, not accuracy estimates for your occupation or the 31 groups. A correctly extracted endpoint can still be assigned to the wrong pay component.
+The [v6 extraction validation](https://workworry.com/research/job-pay-extraction-validation-2026/) reported numeric endpoint precision of 89.4% (approximate 95% interval 85.8%–93.0%) and recall of 73.8% (68.0%–79.7%), while complete compensation-record exactness was 69.8% (65.6%–74.0%). These are overall validation measures, not accuracy estimates for your occupation or the 31 groups. A correctly extracted endpoint can still be assigned to the wrong pay component.
 
 For a decision, compare like-for-like written ranges and ask the employer which components are guaranteed. For a market summary, check the population, weighting and validation before treating a median as a negotiation target.
+
+## Compare the same compensation components
+
+Consider a hypothetical offer with a base range and a separate target commission. Compare its base range with another offer’s base range for the same location and period. Record commission conditions separately. If the second offer gives only total compensation, ask for its base component before comparing.
+
+For an aggregate, decide which question matters. Posting weights describe the mix of ads in the dataset. Employer balancing gives less influence to employers with many ads. Neither weighting choice repairs an incorrectly classified pay component.
 
 Related analysis in this series covers [validating extracted evidence](/notes/validating-ai-assisted-research/).

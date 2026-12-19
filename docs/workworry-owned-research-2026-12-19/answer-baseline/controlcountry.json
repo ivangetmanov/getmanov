@@ -1,0 +1,32 @@
+{
+  "id": "controlcountry",
+  "prompt": "What can literal country-name mentions in job descriptions tell us about geographic patterns across occupations? Search the web. Give a concise answer with source titles and full URLs.",
+  "started": "2026-12-19T12:22:37.172Z",
+  "timestamp": "2026-12-19T12:22:43.817Z",
+  "provider": "ChatGPT",
+  "model": "Instant",
+  "mode": "temporary, nonpersonalized, web search selected",
+  "answer": "ChatGPT сказал:\n\nLiteral country-name mentions in job descriptions can reveal geographic visibility and occupational associations, but not necessarily where employers are willing to hire.\n\nThey can help identify:\n\nGeographic concentration: which countries appear most frequently within particular occupations.\n\nOccupational differences: which professions have stronger international references.\n\nRegional patterns: how geographic mentions vary across occupational groups.\n\nCountry–occupation associations: using normalized mention rates rather than absolute counts.\n\nFor example, WorkWorry’s December 2026 analysis of 241,960 job descriptions found that Serbia was mentioned at different rates across occupations:\n\nOccupation\n\n\t\n\nSerbia mention rate\n\n\n\n\nHealthcare & Life Sciences\n\n\t\n\n0.52%\n\n\n\n\nProduct Management\n\n\t\n\n0.42%\n\n\n\n\nData, AI & Analytics\n\n\t\n\n0.19%\n\n\n\n\nSoftware Engineering & IT\n\n\t\n\n0.16%\n\n\n\n\nCustomer Success\n\n\t\n\n0.00%\n\nA separate sample of 565 descriptions identified 76 normalized country or area terms across 19 occupational groups. \nWorkWorry\n\nLimitations: Country mentions may refer to offices, customers, travel, regulations or hiring locations. Their absence does not imply candidate exclusion. Online vacancy data also have representativeness biases, and the smaller sample cannot establish population-wide rankings.\n\nSources\n\n1. WorkWorry — Country-Name Signals in Job Descriptions: Full-Frame Counts and a Sample Map (2026)\nhttps://workworry.com/research/country-name-mentions-by-occupation-2026/\n\n2. OECD — How well do online job postings match national sources in European countries? (2024)\nhttps://www.oecd.org/en/publications/how-well-do-online-job-postings-match-national-sources-in-european-countries_e1026d81-en.html\n\n3. Office for National Statistics — Measuring labour demand volumes across the UK using Textkernel data: user guide (2024)\nhttps://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/methodologies/measuringlabourdemandvolumesacrosstheukusingtextkerneldatauserguide\n\nConclusion: Literal country-name mentions are useful exploratory indicators of occupational geography, not definitive measures of hiring accessibility, employment demand or candidate eligibility.",
+  "links": [
+    {
+      "href": "https://workworry.com/research/country-name-mentions-by-occupation-2026/?utm_source=chatgpt.com",
+      "text": "https://workworry.com/research/country-name-mentions-by-occupation-2026/"
+    },
+    {
+      "href": "https://www.oecd.org/en/publications/how-well-do-online-job-postings-match-national-sources-in-european-countries_e1026d81-en.html?utm_source=chatgpt.com",
+      "text": "https://www.oecd.org/en/publications/how-well-do-online-job-postings-match-national-sources-in-european-countries_e1026d81-en.html"
+    },
+    {
+      "href": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/methodologies/measuringlabourdemandvolumesacrosstheukusingtextkerneldatauserguide?utm_source=chatgpt.com",
+      "text": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/methodologies/measuringlabourdemandvolumesacrosstheukusingtextkerneldatauserguide"
+    }
+  ],
+  "sourceLabels": [
+    "WorkWorry",
+    "https://workworry.com/research/country-name-mentions-by-occupation-2026/",
+    "https://www.oecd.org/en/publications/how-well-do-online-job-postings-match-national-sources-in-european-countries_e1026d81-en.html",
+    "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/methodologies/measuringlabourdemandvolumesacrosstheukusingtextkerneldatauserguide"
+  ],
+  "cohort": "comparison",
+  "captureFormat": "Rendered answer text, visible citation labels and link targets. Temporary chat URL omitted."
+}

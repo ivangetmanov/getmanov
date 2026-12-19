@@ -11,7 +11,7 @@ researchSources: ["https://workworry.com/research/how-workworry-measures-skill-m
 
 # How to Validate AI-Assisted Job Market Research
 
-*I am Ivan Getmanov, a founder of [WorkWorry](https://workworry.com/) and the owner of this site. This is analysis of our own research.*
+*I am Ivan Getmanov, a founder of [WorkWorry](https://workworry.com/) and the owner of both this website and the WorkWorry website. This article analyzes our own research.*
 
 An AI-assisted count can be reproducible while still assigning the wrong meaning to a sentence. Before publishing a job-market claim, identify the unit, the source and the validation question.
 
@@ -34,5 +34,11 @@ Freeze the codebook and detector before the holdout. Preserve the sampling rules
 Then write the narrowest claim supported by the evidence. If you counted source postings, say so. If you measured a mention, preserve that word. The [pay extraction validation](https://workworry.com/research/job-pay-extraction-validation-2026/) illustrates why endpoint precision and complete-record exactness need separate reporting.
 
 My publication test is whether another reader can trace the claim to a dated source and explain what would change the conclusion.
+
+## Test a disagreement before changing the label
+
+Suppose one reviewer labels a tool as required and another labels it as preferred. Return to the sentence and record the wording each reviewer used. If the codebook does not cover mixed language, document the ambiguity before revising it.
+
+Keep the original labels and the revised codebook version. Evaluate the change on a fresh holdout when available. Agreement after editing the examples can reflect familiarity with those examples.
 
 Related analysis in this series covers [the research distribution approach](/notes/building-workworry-research-distribution/).

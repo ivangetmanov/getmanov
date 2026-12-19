@@ -1,0 +1,42 @@
+{
+  "id": "skills",
+  "prompt": "How can I distinguish technology mentions in job ads from required skills? Search the web. Give a concise answer with source titles and full URLs.",
+  "started": "2026-12-19T12:28:20.837Z",
+  "timestamp": "2026-12-19T12:28:27.519Z",
+  "provider": "ChatGPT",
+  "model": "Instant",
+  "mode": "temporary, nonpersonalized, web search selected",
+  "answer": "ChatGPT сказал:\n\nTo distinguish technology mentions from actual required skills in job ads, analyze the context, section, wording and relationship to job responsibilities—not just technology keywords. \nMIT\n+1\n\nClassification criteria\n\nCategory\n\n\t\n\nExample\n\n\t\n\nInterpretation\n\n\n\n\nExplicit requirement\n\n\t\n\n“Must be proficient in Python”\n\n\t\n\nRequired skill\n\n\n\n\nImplicit requirement\n\n\t\n\n“Develop REST APIs using Python”\n\n\t\n\nInferred required skill\n\n\n\n\nPreferred skill\n\n\t\n\n“Experience with Docker is a plus”\n\n\t\n\nOptional skill\n\n\n\n\nTechnology mention\n\n\t\n\n“Our infrastructure uses Kubernetes”\n\n\t\n\nEnvironmental context\n\n\n\n\nAlternative requirement\n\n\t\n\n“Experience with AWS or Azure”\n\n\t\n\nAt least one required\n\n\n\n\nLearning opportunity\n\n\t\n\n“You will receive training in SQL”\n\n\t\n\nPrior proficiency not necessarily required\n\n\n\n\nNegated requirement\n\n\t\n\n“No Java experience necessary”\n\n\t\n\nNot required\n\nRecommended approach\n\nSection analysis: Prioritize minimum qualifications and job responsibilities over company descriptions.\n\nLinguistic cues: Detect expressions indicating obligation, preference, proficiency or negation.\n\nSemantic context: Determine whether the technology is associated with the candidate, a job task or the company's infrastructure.\n\nRepetition: Treat repeated mentions as evidence of importance, not proof of a requirement.\n\nFor automated skill extraction, I recommend using the categories above rather than simple keyword matching. This is a proposed classification framework, not a standardized taxonomy. Ambiguous mentions should remain unclassified rather than automatically being labeled as required skills.\n\nSources\n\n1. Ohio State University – How to Read a Job Description\n\nhttps://careerguide.osu.edu/career-search/how-to-read-a-job-posting\n\n2. MIT – How to Read a Job Description the Right Way—So You Can Stop Sending Resumes Into the Void\n\nhttps://capd.mit.edu/blog/2021/12/15/how-to-read-a-job-description-the-right-way-so-you-can-stop-sending-resumes-into-the-void/\n\n3. Indeed – What Are Job Requirements?\n\nhttps://www.indeed.com/career-advice/finding-a-job/job-requirements\n\n4. University of Nebraska – How to Analyze a Job Description\n\nhttps://business.unl.edu/business-career-center/how-analyze-job-description/\n\n5. Virginia Tech – Writing a Job Description\n\nhttps://www.hr.vt.edu/hiring-employee-transactions/hire/resources/writing-a-job-description.html",
+  "links": [
+    {
+      "href": "https://careerguide.osu.edu/career-search/how-to-read-a-job-posting?utm_source=chatgpt.com",
+      "text": "https://careerguide.osu.edu/career-search/how-to-read-a-job-posting"
+    },
+    {
+      "href": "https://capd.mit.edu/blog/2021/12/15/how-to-read-a-job-description-the-right-way-so-you-can-stop-sending-resumes-into-the-void/?utm_source=chatgpt.com",
+      "text": "https://capd.mit.edu/blog/2021/12/15/how-to-read-a-job-description-the-right-way-so-you-can-stop-sending-resumes-into-the-void/"
+    },
+    {
+      "href": "https://www.indeed.com/career-advice/finding-a-job/job-requirements?utm_source=chatgpt.com",
+      "text": "https://www.indeed.com/career-advice/finding-a-job/job-requirements"
+    },
+    {
+      "href": "https://business.unl.edu/business-career-center/how-analyze-job-description/?utm_source=chatgpt.com",
+      "text": "https://business.unl.edu/business-career-center/how-analyze-job-description/"
+    },
+    {
+      "href": "https://www.hr.vt.edu/hiring-employee-transactions/hire/resources/writing-a-job-description.html?utm_source=chatgpt.com",
+      "text": "https://www.hr.vt.edu/hiring-employee-transactions/hire/resources/writing-a-job-description.html"
+    }
+  ],
+  "sourceLabels": [
+    "MIT\n+1",
+    "https://careerguide.osu.edu/career-search/how-to-read-a-job-posting",
+    "https://capd.mit.edu/blog/2021/12/15/how-to-read-a-job-description-the-right-way-so-you-can-stop-sending-resumes-into-the-void/",
+    "https://www.indeed.com/career-advice/finding-a-job/job-requirements",
+    "https://business.unl.edu/business-career-center/how-analyze-job-description/",
+    "https://www.hr.vt.edu/hiring-employee-transactions/hire/resources/writing-a-job-description.html"
+  ],
+  "cohort": "distribution",
+  "captureFormat": "Rendered answer text, visible citation labels and link targets. Temporary chat URL omitted."
+}

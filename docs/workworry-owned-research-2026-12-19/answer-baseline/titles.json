@@ -1,0 +1,31 @@
+{
+  "id": "titles",
+  "prompt": "How should I search across accounting, maintenance, care and shift leadership job titles? Search the web. Give a concise answer with source titles and full URLs.",
+  "started": "2026-12-19T12:24:28.527Z",
+  "timestamp": "2026-12-19T12:24:34.373Z",
+  "provider": "ChatGPT",
+  "model": "Instant",
+  "mode": "temporary, nonpersonalized, web search selected",
+  "answer": "ChatGPT сказал:\n\nSearch using four separate job-title groups, rather than combining all four professions into one search. Use OR between alternative titles and quotation marks around multiword titles.\n\nCategory\n\n\t\n\nSuggested search query\n\n\n\n\nAccounting\n\n\t\n\naccountant OR bookkeeper OR \"accounts assistant\" OR \"finance assistant\"\n\n\n\n\nMaintenance\n\n\t\n\n\"maintenance technician\" OR \"maintenance worker\" OR caretaker OR \"facilities assistant\"\n\n\n\n\nCare\n\n\t\n\n\"care assistant\" OR caregiver OR \"support worker\" OR \"care worker\"\n\n\n\n\nShift leadership\n\n\t\n\n\"shift leader\" OR \"shift supervisor\" OR \"team leader\" OR \"shift manager\"\n\nAdd your preferred location, experience level and employment type using the job platform's filters.\n\nRecommended approach: Save four separate job alerts. Use AND to narrow results and NOT to exclude irrelevant positions where supported.\n\nSources\n\nLinkedIn – Job Search Optimization\nhttps://www.linkedin.com/top-content/career/career-advancement-tips/job-search-optimization/\n\nIndeed – 5 Indeed Job Search Tips\nhttps://www.youtube.com/watch?v=JF0IukoW8to\n\nSocialTalent – The Beginner’s Guide to Boolean Search Operators\nhttps://www.socialtalent.com/blog/recruiting/the-beginners-guide-to-boolean-search-terms\n\nNote: I assumed English-language job titles and a general job search rather than a specific country or industry. Boolean search support varies between platforms.",
+  "links": [
+    {
+      "href": "https://www.linkedin.com/top-content/career/career-advancement-tips/job-search-optimization/?utm_source=chatgpt.com",
+      "text": "https://www.linkedin.com/top-content/career/career-advancement-tips/job-search-optimization/"
+    },
+    {
+      "href": "https://www.youtube.com/watch?v=JF0IukoW8to&utm_source=chatgpt.com",
+      "text": "https://www.youtube.com/watch?v=JF0IukoW8to"
+    },
+    {
+      "href": "https://www.socialtalent.com/blog/recruiting/the-beginners-guide-to-boolean-search-terms?utm_source=chatgpt.com",
+      "text": "https://www.socialtalent.com/blog/recruiting/the-beginners-guide-to-boolean-search-terms"
+    }
+  ],
+  "sourceLabels": [
+    "https://www.linkedin.com/top-content/career/career-advancement-tips/job-search-optimization/",
+    "https://www.youtube.com/watch?v=JF0IukoW8to",
+    "https://www.socialtalent.com/blog/recruiting/the-beginners-guide-to-boolean-search-terms"
+  ],
+  "cohort": "distribution",
+  "captureFormat": "Rendered answer text, visible citation labels and link targets. Temporary chat URL omitted."
+}

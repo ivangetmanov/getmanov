@@ -11,7 +11,7 @@ researchSources: ["https://workworry.com/research/workworry-job-market-map-2026/
 
 # How to Read a Job Market Map Without Mistaking Postings for Jobs
 
-*I am Ivan Getmanov, a founder of [WorkWorry](https://workworry.com/) and the owner of this site. This is analysis of our own research.*
+*I am Ivan Getmanov, a founder of [WorkWorry](https://workworry.com/) and the owner of both this website and the WorkWorry website. This article analyzes our own research.*
 
 A large job-posting map can help you choose where to investigate. It cannot tell you how many people were hired or how many openings exist worldwide. The first step is to identify what the map counts.
 
@@ -32,5 +32,11 @@ In the [blinded title-group review](https://workworry.com/research/occupation-ti
 Choose a family, collect alternative titles, then inspect duties and credentials in actual postings. For accounting, distinguish payroll, tax and financial planning from general accounting using the [WorkWorry accounting title guide](https://workworry.com/research/accounting-job-title-search-guide-2026/). For maintenance, add the equipment or facility setting to the search using the [maintenance and facilities guide](https://workworry.com/research/maintenance-facilities-job-title-search-guide-2026/).
 
 My recommendation is to keep a short list of titles that produce relevant duties and discard those that consistently lead elsewhere. The map supplies search hypotheses. The employer’s description supplies the evidence for a particular application.
+
+## Decide what to do with an unmapped title
+
+Imagine a search for a facilities role returns a title that the map does not classify. Read the duties before excluding it. A description about inspecting building systems may belong in your search even when the title uses a local term.
+
+Keep two lists while reviewing a map. One holds the title families you recognize, and the other holds ambiguous titles worth checking manually. If you change the title rules, record which postings move between lists. This separates a change in the classification from a change in advertised demand.
 
 Related analysis in this series covers [searching across job titles](/notes/searching-across-job-titles/).

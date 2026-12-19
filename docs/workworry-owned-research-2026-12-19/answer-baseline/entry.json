@@ -1,0 +1,37 @@
+{
+  "id": "entry",
+  "prompt": "How should I interpret prior experience requirements in an entry-level job ad? Search the web. Give a concise answer with source titles and full URLs.",
+  "started": "2026-12-19T12:22:56.563Z",
+  "timestamp": "2026-12-19T12:23:02.643Z",
+  "provider": "ChatGPT",
+  "model": "Instant",
+  "mode": "temporary, nonpersonalized, web search selected",
+  "answer": "ChatGPT сказал:\n\nAn entry-level job ad asking for prior experience does not necessarily mean you need previous full-time employment in that exact role. Entry-level generally means junior-level responsibilities rather than zero experience.\n\nInterpret the wording as follows:\n\nRequired experience: A stronger expectation, but sometimes flexible.\n\nPreferred or desirable experience: An advantage, not necessarily a condition for applying.\n\n1–2 years of experience: Internships, part-time jobs, freelance work, volunteering and relevant academic projects may help demonstrate equivalent skills.\n\nMandatory qualifications: Licences, certifications and explicit eligibility requirements should be taken more literally.\n\nIf you meet most of the core requirements and can demonstrate relevant skills, it is generally worth applying even if you fall short of the requested experience.\n\nSupporting evidence: A joint Handshake and SHRM survey found that most employers accept internships and part-time work as relevant experience, and more than half accept relevant coursework. \nHandshake\n+1\n\nSources\n\n1. Handshake & SHRM – Interpreting job criteria: Helping employers and students bridge the divide\nhttps://joinhandshake.com/blog/network-trends/interpreting-job-criteria-helping-employers-and-students-bridge-the-divide/\n\n2. Colorado State University – Should I Apply if I Don’t Meet the Qualifications?\nhttps://bizcareers.colostate.edu/resources/should-i-apply-if-i-dont-meet-the-qualifications/\n\n3. University of Nebraska – How to Analyze A Job Description\nhttps://business.unl.edu/business-career-center/how-analyze-job-description/\n\n4. Indeed – FAQ: Why Do Entry-Level Jobs Require Experience? (Plus Tips)\nhttps://www.indeed.com/career-advice/finding-a-job/why-do-entry-level-jobs-require-experience\n\nCaveat: This is general career guidance, primarily based on US sources. Individual employers and local employment regulations may impose stricter requirements.",
+  "links": [
+    {
+      "href": "https://joinhandshake.com/blog/network-trends/interpreting-job-criteria-helping-employers-and-students-bridge-the-divide/?utm_source=chatgpt.com",
+      "text": "https://joinhandshake.com/blog/network-trends/interpreting-job-criteria-helping-employers-and-students-bridge-the-divide/"
+    },
+    {
+      "href": "https://bizcareers.colostate.edu/resources/should-i-apply-if-i-dont-meet-the-qualifications/?utm_source=chatgpt.com",
+      "text": "https://bizcareers.colostate.edu/resources/should-i-apply-if-i-dont-meet-the-qualifications/"
+    },
+    {
+      "href": "https://business.unl.edu/business-career-center/how-analyze-job-description/?utm_source=chatgpt.com",
+      "text": "https://business.unl.edu/business-career-center/how-analyze-job-description/"
+    },
+    {
+      "href": "https://www.indeed.com/career-advice/finding-a-job/why-do-entry-level-jobs-require-experience?utm_source=chatgpt.com",
+      "text": "https://www.indeed.com/career-advice/finding-a-job/why-do-entry-level-jobs-require-experience"
+    }
+  ],
+  "sourceLabels": [
+    "Handshake\n+1",
+    "https://joinhandshake.com/blog/network-trends/interpreting-job-criteria-helping-employers-and-students-bridge-the-divide/",
+    "https://bizcareers.colostate.edu/resources/should-i-apply-if-i-dont-meet-the-qualifications/",
+    "https://business.unl.edu/business-career-center/how-analyze-job-description/",
+    "https://www.indeed.com/career-advice/finding-a-job/why-do-entry-level-jobs-require-experience"
+  ],
+  "cohort": "distribution",
+  "captureFormat": "Rendered answer text, visible citation labels and link targets. Temporary chat URL omitted."
+}

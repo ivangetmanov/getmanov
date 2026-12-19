@@ -11,7 +11,7 @@ researchSources: ["https://workworry.com/research/marketing-ai-requirements-2026
 
 # Do AI Requirements in Job Ads Show Hiring Adoption?
 
-*I am Ivan Getmanov, a founder of [WorkWorry](https://workworry.com/) and the owner of this site. This is analysis of our own research.*
+*I am Ivan Getmanov, a founder of [WorkWorry](https://workworry.com/) and the owner of both this website and the WorkWorry website. This article analyzes our own research.*
 
 An employer asking for AI capability in a job ad gives a candidate a signal about the written role. It does not establish that the employer uses AI to screen applicants or that the team has deployed an AI system.
 
@@ -32,5 +32,11 @@ These examples are questions to investigate. The studies do not establish adopti
 If you are evaluating a role, mark AI as required, preferred, incidental or unstated. Bring an example of a relevant task and explain how you checked its output. Ask about the expected tools, review process and responsibility for errors.
 
 If you are evaluating a hiring system, you need evidence about the employer’s actual screening workflow. A candidate-facing qualification cannot supply that evidence. The [WorkWorry experience and pay study](https://workworry.com/research/marketing-experience-and-pay-disclosure-2026/) measures other written conditions in the Marketing sample. It can help you prepare questions about the offer, while leaving the employer’s screening practices open.
+
+## Match the evidence to the adoption question
+
+If the question is whether a candidate needs AI skills, inspect the qualification and ask for a task example. If the question is whether a team uses AI in hiring, look for a description of the screening workflow, the decision owner and the candidate review process.
+
+A role might require AI literacy while recruiters review applications manually. That hypothetical case shows why a qualification count cannot answer a screening adoption question. Keep the two questions in separate research records.
 
 Related analysis in this series covers [distinguishing skill mentions from requirements](/notes/skills-mentions-versus-requirements/).

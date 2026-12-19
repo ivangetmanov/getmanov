@@ -11,7 +11,7 @@ researchSources: ["https://workworry.com/research/experience-requirements-and-en
 
 # Should You Apply When an Entry-Level Job Asks for Experience?
 
-*I am Ivan Getmanov, a founder of [WorkWorry](https://workworry.com/) and the owner of this site. This is analysis of our own research.*
+*I am Ivan Getmanov, a founder of [WorkWorry](https://workworry.com/) and the owner of both this website and the WorkWorry website. This article analyzes our own research.*
 
 An entry-level label is an invitation to inspect the requirements. It does not establish that an employer accepts applicants with no experience.
 
@@ -32,5 +32,11 @@ Among numeric-required entry-worded cases in the broad sample, 32 of 33 had a mi
 If the work fits and the requirement permits equivalent experience, identify a truthful example from a project, placement or prior role. Describe the task, your contribution and the result. If a minimum is explicit and you lack it, ask whether alternatives are accepted or prioritize a better fit.
 
 Keep a record of the question you could not answer. That makes a follow-up useful and helps you compare similar postings without assuming that every employer interprets entry-level in the same way.
+
+## Work through an ambiguous minimum
+
+Consider a hypothetical ad that calls the position entry-level and asks for experience with customer reporting. If it says that coursework or placements count, map a relevant project to the reporting task. If it specifies prior paid employment, check whether the employer accepts an alternative before presenting a project as equivalent.
+
+Write down the exact condition and the evidence you can provide. When the ad leaves the type of experience unclear, use that sentence in a short recruiter question. The answer can guide your next application without changing the underlying evidence.
 
 Related analysis in this series covers [tracking application confirmation](/notes/application-forms-and-confirmation/).
