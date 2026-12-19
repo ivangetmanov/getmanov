@@ -78,6 +78,13 @@ const archiveLinks = [
 <BaseLayout
   title="Ivan Getmanov — Growth, Self-Service, and Revenue Diagnostics"
   description="Growth portfolio focused on self-service monetization, revenue diagnostics, B2B SEO, and evidence-based growth systems."
+  structuredData={{
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Person", "@id": "https://getmanov.com/#ivan-getmanov", name: "Ivan Getmanov", url: "https://getmanov.com/" },
+      { "@type": "Organization", "@id": "https://workworry.com/#organization", name: "WorkWorry", url: "https://workworry.com/", founder: { "@id": "https://getmanov.com/#ivan-getmanov" } }
+    ]
+  }}
 >
   <div class="portfolio-home">
     <section class="hero">
@@ -92,6 +99,10 @@ const archiveLinks = [
           The core portfolio is a three-part self-service series: rebuild the
           flow, diagnose the invoice-to-paid constraint, then make the payment
           system observable enough to scale.
+        </p>
+        <p class="hero__note">
+          I am also a founder of <a href="https://workworry.com/">WorkWorry</a>.
+          <a href="/notes/building-workworry-research-distribution/">Read my research distribution notes</a>.
         </p>
         <div class="hero__actions" aria-label="Primary links">
           <a class="button button--primary" href="#featured-cases">View cases</a>
