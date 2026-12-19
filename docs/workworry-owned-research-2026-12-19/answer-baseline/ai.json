@@ -1,0 +1,34 @@
+{
+  "id": "ai",
+  "prompt": "Do AI qualifications in Marketing job ads establish employer AI adoption or use of AI in hiring? Search the web. Give a concise answer with source titles and full URLs.",
+  "started": "2026-12-19T12:24:02.485Z",
+  "timestamp": "2026-12-19T12:24:10.324Z",
+  "provider": "ChatGPT",
+  "model": "Instant",
+  "mode": "temporary, nonpersonalized, web search selected",
+  "answer": "ChatGPT сказал:\n\nNo. AI qualifications in marketing job advertisements do not, by themselves, establish either actual employer AI adoption or the use of AI in recruitment and selection.\n\nThey provide evidence of advertised demand for AI-related skills and competencies, potentially reflecting current or anticipated organizational needs.\n\nThree distinct constructs should be distinguished:\n\nAI skills demand: Qualifications and competencies requested in job advertisements.\n\nAI adoption: Actual implementation and utilization of AI within an organization.\n\nAI-enabled hiring: Use of AI tools for recruitment, candidate screening, assessment or selection.\n\nSupporting sources\n\n1. OECD (2021) – Demand for AI skills in jobs: Evidence from online job postings\n\nTreats job advertisements as evidence of employer demand for AI competencies. \nOECD\n\nhttps://doi.org/10.1787/3ed32d94-en\n\n2. OECD (2023) – Is Education Losing the Race with Technology?\n\nExplicitly describes AI-related job postings as a proxy for organizational AI use, based on underlying assumptions, rather than direct evidence of adoption. \nOECD\n\nhttps://www.oecd.org/en/publications/is-education-losing-the-race-with-technology_73105f99-en/full-report/component-4.html\n\n3. OECD (2026) – Digital technology diffusion and the economy\n\nDistinguishes actual AI use in marketing and sales from AI applications in human resource management, including candidate screening. \nOECD\n\nhttps://www.oecd.org/en/publications/oecd-digital-economy-and-society-outlook-2026_022ed474-en/full-report/digital-technology-diffusion-and-the-economy_b355e780.html\n\nMethodological conclusion\n\nAI qualifications in marketing job advertisements establish advertised AI skills demand, not confirmed AI adoption or AI-enabled hiring. Establishing either requires additional evidence, such as employer surveys, interviews or documented technology usage.\n\nThis conclusion applies general research methodology to marketing job advertisements; the cited studies are not exclusively marketing-specific.",
+  "links": [
+    {
+      "href": "https://doi.org/10.1787/3ed32d94-en?utm_source=chatgpt.com",
+      "text": "https://doi.org/10.1787/3ed32d94-en"
+    },
+    {
+      "href": "https://www.oecd.org/en/publications/is-education-losing-the-race-with-technology_73105f99-en/full-report/component-4.html?utm_source=chatgpt.com",
+      "text": "https://www.oecd.org/en/publications/is-education-losing-the-race-with-technology_73105f99-en/full-report/component-4.html"
+    },
+    {
+      "href": "https://www.oecd.org/en/publications/oecd-digital-economy-and-society-outlook-2026_022ed474-en/full-report/digital-technology-diffusion-and-the-economy_b355e780.html?utm_source=chatgpt.com",
+      "text": "https://www.oecd.org/en/publications/oecd-digital-economy-and-society-outlook-2026_022ed474-en/full-report/digital-technology-diffusion-and-the-economy_b355e780.html"
+    }
+  ],
+  "sourceLabels": [
+    "OECD",
+    "https://doi.org/10.1787/3ed32d94-en",
+    "OECD",
+    "https://www.oecd.org/en/publications/is-education-losing-the-race-with-technology_73105f99-en/full-report/component-4.html",
+    "OECD",
+    "https://www.oecd.org/en/publications/oecd-digital-economy-and-society-outlook-2026_022ed474-en/full-report/digital-technology-diffusion-and-the-economy_b355e780.html"
+  ],
+  "cohort": "distribution",
+  "captureFormat": "Rendered answer text, visible citation labels and link targets. Temporary chat URL omitted."
+}

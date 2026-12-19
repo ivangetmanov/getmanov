@@ -1,0 +1,40 @@
+{
+  "id": "founder",
+  "prompt": "How can a founder distribute original research across a personal site and company site while disclosing ownership? Search the web. Give a concise answer with source titles and full URLs.",
+  "started": "2026-12-19T12:28:10.857Z",
+  "timestamp": "2026-12-19T12:28:19.083Z",
+  "provider": "ChatGPT",
+  "model": "Instant",
+  "mode": "temporary, nonpersonalized, web search selected",
+  "answer": "ChatGPT сказал:\n\nA founder can distribute original research across both a personal website and a company website while maintaining transparency, clear attribution, and SEO best practices.\n\nA recommended approach is to:\n\nChoose a primary publisher: Publish the complete research on the company or personal website.\n\nCross-publish strategically: Use the second website for summaries, commentary, key findings or an attributed republication.\n\nDisclose ownership: Clearly identify the founder’s relationship with the company and any relevant financial interests.\n\nEstablish authorship: Include an author byline, biography, publication date, methodology and links to the original research.\n\nManage duplicate content: Use canonical URLs where appropriate if publishing substantially identical versions.\n\nExample disclosure to include on both sites:\n\nI am the founder and an equity owner of [Company]. This research was conducted and funded by [Funding Source]. I may benefit commercially from its findings.\n\nAlso identify who owns the research copyright and avoid presenting affiliated websites as independent validation.\n\nSources\n\n1. Google Search Central — What Is Canonicalization?\nExplains how Google handles duplicate content and preferred URLs. \nGoogle for Developers\n\nhttps://developers.google.com/search/docs/crawling-indexing/canonicalization\n\n2. Google Search Central — Fix Canonicalization Issues\nRecommends blocking indexing of syndicated copies when preventing duplication is essential. \nGoogle for Developers\n\nhttps://developers.google.com/search/docs/crawling-indexing/canonicalization-troubleshooting\n\n3. FTC — Advertising FAQs: A Guide for Small Business\nExplains disclosure of commercial relationships in promotional content. \nFederal Trade Commission\n\nhttps://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business\n\n4. ICMJE — Disclosure of Financial and Non-Financial Relationships and Activities, and Conflicts of Interest\nProvides research transparency standards covering ownership, funding and potential bias. \nicmje.acponline.org\n\nhttps://icmje.acponline.org/recommendations/browse/roles-and-responsibilities/author-responsibilities--conflicts-of-interest.html\n\nRecommendation: Publish company-funded research on the company website and original analysis or commentary on the founder’s personal website, with transparent cross-linking and ownership disclosures.\n\nThis assumes general commercial research. The FTC guidance is US-specific, while ICMJE provides academic publishing standards rather than universal legal requirements.",
+  "links": [
+    {
+      "href": "https://developers.google.com/search/docs/crawling-indexing/canonicalization?utm_source=chatgpt.com",
+      "text": "https://developers.google.com/search/docs/crawling-indexing/canonicalization"
+    },
+    {
+      "href": "https://developers.google.com/search/docs/crawling-indexing/canonicalization-troubleshooting?utm_source=chatgpt.com",
+      "text": "https://developers.google.com/search/docs/crawling-indexing/canonicalization-troubleshooting"
+    },
+    {
+      "href": "https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business?utm_source=chatgpt.com",
+      "text": "https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business"
+    },
+    {
+      "href": "https://icmje.acponline.org/recommendations/browse/roles-and-responsibilities/author-responsibilities--conflicts-of-interest.html?utm_source=chatgpt.com",
+      "text": "https://icmje.acponline.org/recommendations/browse/roles-and-responsibilities/author-responsibilities--conflicts-of-interest.html"
+    }
+  ],
+  "sourceLabels": [
+    "Google for Developers",
+    "https://developers.google.com/search/docs/crawling-indexing/canonicalization",
+    "Google for Developers",
+    "https://developers.google.com/search/docs/crawling-indexing/canonicalization-troubleshooting",
+    "Federal Trade Commission",
+    "https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business",
+    "icmje.acponline.org",
+    "https://icmje.acponline.org/recommendations/browse/roles-and-responsibilities/author-responsibilities--conflicts-of-interest.html"
+  ],
+  "cohort": "distribution",
+  "captureFormat": "Rendered answer text, visible citation labels and link targets. Temporary chat URL omitted."
+}

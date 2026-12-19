@@ -1,0 +1,292 @@
+{
+  "date": "2026-12-19",
+  "surface": "web search tool, short response; returned result titles only, up to five, no stable ranking claim",
+  "rows": [
+    {
+      "id": "map",
+      "query": "how to interpret job posting counts occupation categories labor market",
+      "returned": [
+        {
+          "title": "More Job Postings Don't Always Mean More Hiring | Propellum",
+          "url": "https://www.propellum.com/blog/blog-interpret-job-data-hiring-demand/"
+        },
+        {
+          "title": "Job Posting",
+          "url": "https://docs.lightcast.io/lc-mcp/docs/dataset-job-posting"
+        },
+        {
+          "title": "Real-Time Labor Market Informati on",
+          "url": "https://www.nhes.nh.gov/elmi/products/documents/real-time-it.pdf#page=14"
+        },
+        {
+          "title": "COVID-19 AND THE FUTURE OF WOR",
+          "url": "https://nebhe.org/wp-content/uploads/2020/05/Job-Posting-Fact-Sheets_-Apr-2019-Apr-2020.pdf#page=15"
+        },
+        {
+          "title": "In addition to Burning Glass information on job postings, they provide “postings/people employed in a given area and location quotients. Together, these can help make sense of raw posting counts, and provide a picture not just of how job postings are distributed across geographies, but how particular types of jobs are concentrated relative to the average, nationwide distribution and where a particular job is advertised more frequently than one would expect given the size of the employed population.”",
+          "url": "https://asmed.com/wp-content/uploads/2021/06/2020-us-tech-town-report-final.pdf#page=31"
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "query": "job ad technology mentions versus required skills research",
+      "returned": [
+        {
+          "title": "Job seekers admit to using AI to improve their skills before an interview - as recruiters admit they sometimes drop good candidates for struggling in interviews",
+          "url": "https://www.techradar.com/pro/job-seekers-admit-to-using-ai-to-improve-their-skills-before-an-interview-as-recruiters-admit-they-sometimes-drop-good-candidates-for-struggling-in-interviews"
+        },
+        {
+          "title": "How Employers Are Talking About AI in Job Postings - Indeed Hiring Lab",
+          "url": "https://hiringlab.indeed.com/2025/10/28/how-employers-are-talking-about-ai-in-job-postings/"
+        },
+        {
+          "title": "Digital skills for all? From computer literacy to AI skills in online job advertisements",
+          "url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC130291/JRC130291_01.pdf#page=8"
+        },
+        {
+          "title": "the technology in the initial firm description or ending boilerplate language, as opposed to the task to be performed by the employee, as we discuss below.",
+          "url": "https://www.ineteconomics.org/uploads/papers/WP_222-Tahoun-Tech-Diffusion-final.pdf#page=16"
+        },
+        {
+          "title": "Competences, skills and tasks in today’s",
+          "url": "https://cris.unibo.it/retrieve/e1dcb339-5af4-7715-e053-1705fe0a6cc9/UPSKILLS%20IO1%20Task%203%20-%20Corpus%20analysis%20of%20job%20ads.pdf#page=19"
+        }
+      ]
+    },
+    {
+      "id": "entry",
+      "query": "entry level job postings asking for years of experience study",
+      "returned": [
+        {
+          "title": "Entry-Level Jobs in 2026: Where They Are, What They Ask",
+          "url": "https://www.hirewithnear.com/insights/what-us-entry-level-jobs-ask-for"
+        },
+        {
+          "title": "Experience the Difference: Why Employers Are Relaxing Some Tenure Requirements - Indeed Hiring Lab",
+          "url": "https://hiringlab.indeed.com/2024/05/23/tenure-requirements/"
+        },
+        {
+          "title": "Does Entry-Level Exist Anymore? Over a Quarter Require 1.5+ Years of Experience",
+          "url": "https://www.kickresume.com/en/press/entry-level-skill-inflation/"
+        },
+        {
+          "title": "Almost 2 in 5 'entry-level' jobs require 2.5 years of experience | Bdaily",
+          "url": "https://www.bdaily.co.uk/articles/2024/01/24/almost-2-in-5-entry-level-jobs-require-25-years-of-experience"
+        },
+        {
+          "title": "Experience Requirements Have Tightened Amid the Tech Hiring Freeze - Indeed Hiring Lab",
+          "url": "https://hiringlab.indeed.com/2025/07/30/experience-requirements-have-tightened-amid-the-tech-hiring-freeze/"
+        }
+      ]
+    },
+    {
+      "id": "remote",
+      "query": "remote job country mention candidate eligibility research",
+      "returned": [
+        {
+          "title": "REMSKA Research Report",
+          "url": "https://epi-bg.org/images/Project_REMSKA/REMSKA-Research-Report_2021_LearningOutcomes_EN.pdf#page=43"
+        },
+        {
+          "title": "Creating a Job Posting to Attract Remote Workers",
+          "url": "https://www.jobtarget.com/hubfs/General%20Recruitment/Ebooks/JobTarget%20-%20Recruitment%20Advertising%20101.pdf#page=23"
+        },
+        {
+          "title": "WHAT TO LOOK FOR IN A REMOTE JOB",
+          "url": "https://cdn-career.grinnell.edu/wp-content/uploads/sites/164/2022/08/What-to-Look-For-in-a-Remote-Job.pdf#page=1"
+        },
+        {
+          "title": "Remote does not always mean work from anywhere: check location eligibility before you apply | RemoRoute",
+          "url": "https://www.remoroute.com/newsroom/remote-job-location-right-to-work-eligibility/"
+        },
+        {
+          "title": "Worldwide Remote Jobs: Check Country Eligibility | RemoteKraft",
+          "url": "https://remotekraft.com/blogs/worldwide-remote-job-location-eligibility"
+        }
+      ]
+    },
+    {
+      "id": "salary",
+      "query": "job salary posting duplicates employer weighting median research",
+      "returned": [
+        {
+          "title": "U.S. Marketing Jobs Report: Methodology & FAQs",
+          "url": "https://www.taligence.com/job-reports/u-s-marketing-jobs-report-methodology-faqs"
+        },
+        {
+          "title": "3. Data, Sample, Key Measures, and Research Design",
+          "url": "https://accounting.unibocconi.eu/sites/default/files/files/media/attachments/Labor%2520Market%2520Concentration%2520and%2520Audit%2520Quality_10102020DA20201105112439.pdf#page=14"
+        },
+        {
+          "title": "company career pages, job boards (e.g., LinkedIn, Indeed), and staffing firms. We then implement a multi-stage deduplication of these postings in which we standardize and consolidate postings into unique job records, which offers a holistic view of labor demand presented in the COSMOS data offering. We begin by normalizing key attributes, such as job role (identified based on raw job titles using Revelio Labs’ proprietary job taxonomy), RCID (Revelio Company Identifier, mapped using available raw company information including company name, website, and other attributes), and location (standardized to city level). We then construct candidate duplicate sets by restricting pairwise comparisons to postings that match on these normalized fields. To further narrow comparisons, we require temporal overlap, defined as postings whose active windows intersect within a ±2-day buffer on both start and end dates.",
+          "url": "https://revelio-client-sample.s3.us-east-2.amazonaws.com/documentation/RPLS/RPLS-Methodology.pdf#page=20"
+        },
+        {
+          "title": "Each observation in the Lightcast microdata corresponds to a single job posting. Lightcast de-duplicates postings across sources to ensure that the same job posting scraped from multiple sources is not represented in the data multiple times.⁴ Job postings typically include the posting date, job title, job location, posted wage/salary information (either a “point” wage/salary offer or a range), job requirements (e.g. years of experience in related industries; educational/degree/certification requirements), pay structure (e.g. part-time/full-time; hourly/salaried), and the employer. Wage/salary information is annualized by Lightcast by converting the salary into a full-time equivalent, assuming 40 hours/week and 50 weeks/year for non-salaried jobs. Annualized wage/salary information is top-coded at $500,000 by Lightcast; this accounts for a negligible share of postings.⁵ Lightcast maps job titles and employers to standard occupational classification and industrial classification systems. Each employer is associated with an industry using the (six-digit) North American Industrial Classification System (NAICS), and each job title is assigned an occupation according to the Standard Occupational Classification (SOC) system and the closely-related O*NET-SOC occupational classification system.",
+          "url": "https://mdroste.com/files/jmp_droste_current.pdf#page=12"
+        },
+        {
+          "title": "which occurred after the sample period of this study, has led to increased transparency but also potential strategic behavior by firms in salary posting. While these developments are not directly addressed in this work due to the timing of the sample, they underscore the value of analyzing recruiter-inputted salaries, which may be less affected by such selection issues and legislative changes.",
+          "url": "https://www.sarahbana.com/papers/working/work2vec-wage-premia.pdf#page=8"
+        }
+      ]
+    },
+    {
+      "id": "forms",
+      "query": "public Greenhouse job application schema questions controls study",
+      "returned": [
+        {
+          "title": "Harvest API | Greenhouse",
+          "url": "https://docs.greenhouse.io/harvest.html"
+        },
+        {
+          "title": "The Sister Study | Baseline | Job Module: Nursery, Greenhouse, Lawn Care",
+          "url": "https://sisterstudy.niehs.nih.gov/english/images/docs/JOB_MODULE_Nursery_Greenhouse_Lawn_acc.pdf#page=1"
+        },
+        {
+          "title": "Greenhouse shows you the form before you apply | iapplyai.app",
+          "url": "https://iapplyai.app/blog/greenhouse-application-form-fields-public"
+        },
+        {
+          "title": "Greenhouse Job Application · browse.sh",
+          "url": "https://browse.sh/skills/greenhouse.com/apply-to-jobs-dsmal1"
+        },
+        {
+          "title": "What Job Applications Ask: 9,401 Forms Analyzed (2026)",
+          "url": "https://applycandid.com/blog/job-application-form-questions-2026"
+        }
+      ]
+    },
+    {
+      "id": "roles",
+      "query": "customer success account management commercial ownership responsibilities study",
+      "returned": [
+        {
+          "title": "3. Establish clear accountability for retention",
+          "url": "https://sbigrowth.com/hubfs/1-Research%20Reports/07.2024%20-%20How%20Declining%20Commercial%20Efficiency%20is%20Holding%20Back%20Profitable%20Growth/SBI-How-Declining-Commercial-Efficiency-is-Holding-Back-Profitable-Growth-Report.pdf#page=14"
+        },
+        {
+          "title": "eBook - The Definitive Guide to CSM Comp Plans (by ClientSuccess)",
+          "url": "https://info.clientsuccess.com/hubfs/eBooks/eBook%20-%20The%20Definitive%20Guide%20to%20CSM%20Comp%20Plans%20%28by%20ClientSuccess%29.pdf#page=5"
+        },
+        {
+          "title": "Customer success vs. account management — how do they differ?",
+          "url": "https://blog.hubspot.com/service/customer-success-vs-account-management"
+        },
+        {
+          "title": "# Which function is compensated for renewals? (2022-2024)",
+          "url": "https://churnzero.com/wp-content/uploads/2024/09/Customer-Success-Leadership-Study-2024.pdf?flowEntry=SignUp%22&flowName=GlifWebSignIn#page=13"
+        },
+        {
+          "title": "# Which function is compensated for renewals? (2022-2024)",
+          "url": "https://churnzero.com/wp-content/uploads/2024/09/Customer-Success-Leadership-Study-2024.pdf?iframe=yes#page=13"
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "query": "validate AI assisted job description classification research",
+      "returned": [
+        {
+          "title": "A new dawn for public employment services (EN)",
+          "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/06/a-new-dawn-for-public-employment-services_25e1e70e/5dc3eb8e-en.pdf#page=49"
+        },
+        {
+          "title": "Techniques for Transversal Skill Classification and Relevant Keyword Extraction from Job Advertisements",
+          "url": "https://www.mdpi.com/2078-2489/16/3/167"
+        },
+        {
+          "title": "Leveraging Generative Artificial Intelligence (AI) for Human Resource Management: The AI Job Description Assignment",
+          "url": "https://journals.sagepub.com/doi/10.1177/10525629241294075"
+        },
+        {
+          "title": "Job description parsing with explainable transformer based ensemble models to extract the technical and non-technical skills",
+          "url": "https://www.sciencedirect.com/science/article/pii/S2949719124000505"
+        },
+        {
+          "title": "AI-enabled curriculum analytics framework for aligning higher education with labour market skill demand",
+          "url": "https://link.springer.com/article/10.1007/s44163-026-02627-9"
+        }
+      ]
+    },
+    {
+      "id": "titles",
+      "query": "search job titles accounting maintenance behavior technician variants",
+      "returned": [
+        {
+          "title": "- Tax = titles include “Senior Tax Accountant”, “Staff Tax Accountant”, “Tax Accountant”, “Tax Specialist”, “Tax Manager”, “Tax Technician”, “Assistant Tax Accountant”, “Junior Tax Staff”",
+          "url": "https://www.csun.edu/sites/default/files/Job%20Search%20Guide%20-%206.2019b.pdf#page=3"
+        },
+        {
+          "title": "Behavior Technician | Lightcast Titles Taxonomy",
+          "url": "https://lightcast.io/taxonomies/titles-taxonomy/ET5C58ED9BA6C30B17/behavior-technician"
+        },
+        {
+          "title": "# Job Titles & Descriptions",
+          "url": "https://www.ntca.org/sites/default/files/documents/2024-05/Schools-Toolkit-Final.pdf#page=11"
+        },
+        {
+          "title": "Job Titles",
+          "url": "https://www.ndt.org/job_titles.asp"
+        },
+        {
+          "title": "Position Overview | ReadySetHire",
+          "url": "https://www.readysethire.com/job-search/position-overview"
+        }
+      ]
+    },
+    {
+      "id": "language",
+      "query": "job postings required preferred language requirements study",
+      "returned": [
+        {
+          "title": "Language as a gatekeeper: Stated requirements, task grounding and recruitment conventions in online job advertisements",
+          "url": "https://journals.rcsi.science/2520-2073/article/view/513423"
+        },
+        {
+          "title": "Inconsistency Detection in Job Postings",
+          "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol093-ldk2021/OASIcs.LDK.2021.25/OASIcs.LDK.2021.25.pdf#page=4"
+        },
+        {
+          "title": "Employers’ language requirements towards",
+          "url": "https://aaltodoc.aalto.fi/server/api/core/bitstreams/531fd294-96d1-4c73-91ee-eefb1865e0da/content#page=11"
+        },
+        {
+          "title": "Demand for Bilingual Skills: About: Indiana Language Roadmap: Indiana University Bloomington",
+          "url": "https://languageroadmap.indiana.edu/about/bilingual.html"
+        },
+        {
+          "title": "Why Inclusive Job Postings Are Crucial for Attracting International Talent - Workeer",
+          "url": "https://workeer.de/en/career-hub/warum-inklusive-stellenanzeigen-entscheidend-fuer-die-ansprache-internationaler-talente-sind"
+        }
+      ]
+    },
+    {
+      "id": "founder",
+      "query": "WorkWorry Ivan Getmanov founder research distribution",
+      "returned": [
+        {
+          "title": "Legal Notice and Complaints | WorkWorry",
+          "url": "https://workworry.com/legal-notice/"
+        },
+        {
+          "title": "Terms of Service | WorkWorry",
+          "url": "https://workworry.com/terms/"
+        },
+        {
+          "title": "WorkWorry Product Guide | Job Search & Application Automation",
+          "url": "https://workworry.com/product/"
+        },
+        {
+          "title": "We Had to Become an AI-First Company - 21 Hats",
+          "url": "https://21hats.com/we-had-to-become-an-ai-first-company/"
+        },
+        {
+          "title": "WorkWorry — Customer Support",
+          "url": "https://workworry.com/human-support/"
+        }
+      ]
+    }
+  ]
+}

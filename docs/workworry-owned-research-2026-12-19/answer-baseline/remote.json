@@ -1,0 +1,31 @@
+{
+  "id": "remote",
+  "prompt": "How can I tell whether a remote job mentioning my country accepts residents there? Search the web. Give a concise answer with source titles and full URLs.",
+  "started": null,
+  "timestamp": "2026-12-19T12:22:35.428Z",
+  "provider": "ChatGPT",
+  "model": "Instant",
+  "mode": "temporary, nonpersonalized, web search selected",
+  "answer": "ChatGPT сказал:\n\nA remote job mentioning your country does not necessarily mean residents of that country are eligible to apply.\n\nCheck the following:\n\nEligible hiring locations: Look for “Remote from Serbia,” “Open to candidates based in Serbia,” or an explicit list of eligible countries.\n\nLocation restrictions: Check for residency, work authorization, payroll and time-zone requirements.\n\nEmployment type: The company may accept international contractors but not direct employees.\n\nContext: Your country might be mentioned only because the company has customers, offices or business operations there.\n\nOfficial careers page: Verify the location requirements against the original job advertisement rather than relying on third-party job boards.\n\nThe quickest way to confirm: inspect the application form for eligible countries, or ask the recruiter:\n\n“Can you confirm whether this position accepts applicants residing and working remotely in Serbia, either as employees or contractors?”\n\nNote that Serbia is in Europe but is not an EU member, so Europe-wide and EU-only vacancies are different. Without a specific vacancy, eligibility cannot be confirmed.\n\nSources:\n\nHow to Check If a Remote Job Accepts Your Country — https://www.joblemon.co/blog/check-if-remote-job-accepts-your-country\n\nWorldwide vs Country-Locked Remote Jobs — https://www.remote1stjobs.com/blog/remote-jobs-worldwide-vs-country-locked\n\nWhere Can You Work From in a Remote Job? — https://remotejobsscout.com/guides/remote-job-location-eligibility",
+  "links": [
+    {
+      "href": "https://www.joblemon.co/blog/check-if-remote-job-accepts-your-country?utm_source=chatgpt.com",
+      "text": "https://www.joblemon.co/blog/check-if-remote-job-accepts-your-country"
+    },
+    {
+      "href": "https://www.remote1stjobs.com/blog/remote-jobs-worldwide-vs-country-locked?utm_source=chatgpt.com",
+      "text": "https://www.remote1stjobs.com/blog/remote-jobs-worldwide-vs-country-locked"
+    },
+    {
+      "href": "https://remotejobsscout.com/guides/remote-job-location-eligibility?utm_source=chatgpt.com",
+      "text": "https://remotejobsscout.com/guides/remote-job-location-eligibility"
+    }
+  ],
+  "sourceLabels": [
+    "https://www.joblemon.co/blog/check-if-remote-job-accepts-your-country",
+    "https://www.remote1stjobs.com/blog/remote-jobs-worldwide-vs-country-locked",
+    "https://remotejobsscout.com/guides/remote-job-location-eligibility"
+  ],
+  "cohort": "distribution",
+  "captureFormat": "Rendered answer text, visible citation labels and link targets. Temporary chat URL omitted."
+}

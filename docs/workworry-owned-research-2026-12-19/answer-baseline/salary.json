@@ -1,0 +1,34 @@
+{
+  "id": "salary",
+  "prompt": "How should advertised salary summaries change when postings repeat or employers have different numbers of ads? Search the web. Give a concise answer with source titles and full URLs.",
+  "started": "2026-12-19T12:23:19.342Z",
+  "timestamp": "2026-12-19T12:23:26.889Z",
+  "provider": "ChatGPT",
+  "model": "Instant",
+  "mode": "temporary, nonpersonalized, web search selected",
+  "answer": "ChatGPT сказал:\n\nAdvertised salary summaries should distinguish between the typical job posting, the typical vacancy, and the typical employer. These are different statistical targets and can produce substantially different salary estimates.\n\nRepeated postings: Remove duplicate advertisements and repostings for the same vacancy to avoid counting the same salary multiple times.\n\nUnequal employer representation: If estimating the typical employer's advertised salary, give each employer equal total weight, regardless of how many ads they publish.\n\nGenuine separate vacancies: Retain them when estimating vacancy-level salaries, even if they come from the same employer.\n\nReporting: Present both posting-weighted and employer-weighted means and medians, alongside the number of unique postings and employers.\n\nFor employer weighting, assign each unique salary-bearing ad a weight of \n1\n/\n𝑛\n𝑒\n1/n\ne\n\t​\n\n, where \n𝑛\n𝑒\nn\ne\n\t​\n\n is the employer's number of unique salary-bearing ads.\n\nExample: Employer A publishes 10 distinct ads offering €2,000; employer B publishes one offering €4,000.\n\nMethod\n\n\t\n\nMean salary\n\n\n\n\nPosting-weighted\n\n\t\n\n€2,181.82\n\n\n\n\nEmployer-weighted\n\n\t\n\n€3,000.00\n\nNeither estimate is inherently wrong; they answer different questions.\n\nSources\n\nEurostat – Results of the Web Intelligence Online Job Advertisement Deduplication Challenge. Supports removing duplicate advertisements to prevent double counting. \nEurostat CROS\n\nhttps://cros.ec.europa.eu/book-page/results-web-intelligence-online-job-advertisement-oja-deduplication-challenge\n\nOffice for National Statistics – Measuring labour demand volumes across the UK using Textkernel data user guide. Explains deduplication, reposting and identification limitations. \nOffice for National Statistics\n\nhttps://cy.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/methodologies/measuringlabourdemandvolumesacrosstheukusingtextkerneldatauserguide\n\nThe BMJ – CRT-Estimands Framework. Establishes the statistical distinction between equal observation weighting and equal cluster weighting. \nThe BMJ\n\nhttps://www.bmj.com/content/393/bmj-2025-089050\n\nMethodological caveat: Employer weighting is an application of general statistical weighting principles, not a mandatory salary-reporting standard. Neither method automatically corrects missing salary information or unrepresentative online recruitment.",
+  "links": [
+    {
+      "href": "https://cros.ec.europa.eu/book-page/results-web-intelligence-online-job-advertisement-oja-deduplication-challenge?utm_source=chatgpt.com",
+      "text": "https://cros.ec.europa.eu/book-page/results-web-intelligence-online-job-advertisement-oja-deduplication-challenge"
+    },
+    {
+      "href": "https://cy.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/methodologies/measuringlabourdemandvolumesacrosstheukusingtextkerneldatauserguide?utm_source=chatgpt.com",
+      "text": "https://cy.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/methodologies/measuringlabourdemandvolumesacrosstheukusingtextkerneldatauserguide"
+    },
+    {
+      "href": "https://www.bmj.com/content/393/bmj-2025-089050?utm_source=chatgpt.com",
+      "text": "https://www.bmj.com/content/393/bmj-2025-089050"
+    }
+  ],
+  "sourceLabels": [
+    "Eurostat CROS",
+    "https://cros.ec.europa.eu/book-page/results-web-intelligence-online-job-advertisement-oja-deduplication-challenge",
+    "Office for National Statistics",
+    "https://cy.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/methodologies/measuringlabourdemandvolumesacrosstheukusingtextkerneldatauserguide",
+    "The BMJ",
+    "https://www.bmj.com/content/393/bmj-2025-089050"
+  ],
+  "cohort": "distribution",
+  "captureFormat": "Rendered answer text, visible citation labels and link targets. Temporary chat URL omitted."
+}

@@ -1,0 +1,32 @@
+{
+  "status": "provisional before release",
+  "pairs": [
+    {
+      "distribution": "https://workworry.com/research/country-access-wording-in-job-postings-2026/",
+      "comparison": "https://workworry.com/research/country-name-mentions-by-occupation-2026/",
+      "limitations": "Related geography research with different measures and overlapping program",
+      "prompt_ids": [
+        "remote",
+        "controlcountry"
+      ]
+    },
+    {
+      "distribution": "https://workworry.com/research/experience-requirements-and-entry-level-wording-2026/",
+      "comparison": "https://workworry.com/research/experience-requirements-job-postings-by-role-2026/",
+      "limitations": "Related experience wording with different title frames and sample sizes",
+      "prompt_ids": [
+        "entry",
+        "controlexperience"
+      ]
+    }
+  ],
+  "unmatched_distribution": [
+    "https://workworry.com/research/workworry-job-market-map-2026/",
+    "https://workworry.com/research/skills-and-technologies-across-occupations-2026/",
+    "https://workworry.com/research/pay-disclosure-in-job-descriptions-2026/",
+    "https://workworry.com/research/greenhouse-job-application-schemas-2026/",
+    "https://workworry.com/research/customer-lifecycle-duties-2026/",
+    "https://workworry.com/research/marketing-ai-requirements-2026/"
+  ],
+  "note": "The two pairs are topic-adjacent, with different questions and source frames. Shared research programs limit independence. Other topics have no matched comparison. See answer-baseline for exact prompts."
+}

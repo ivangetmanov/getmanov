@@ -1,0 +1,40 @@
+{
+  "id": "methods",
+  "prompt": "How should I validate AI-assisted classification of job descriptions? Search the web. Give a concise answer with source titles and full URLs.",
+  "started": "2026-12-19T12:24:15.083Z",
+  "timestamp": "2026-12-19T12:24:23.155Z",
+  "provider": "ChatGPT",
+  "model": "Instant",
+  "mode": "temporary, nonpersonalized, web search selected",
+  "answer": "ChatGPT сказал:\n\nTo validate AI-assisted classification of job descriptions, use a human-verified benchmark, quantitative performance metrics and systematic error analysis. Do not rely solely on the AI's reported confidence or overall accuracy.\n\nRecommended validation methodology\n\nDefine the classification framework. Establish clear categories, definitions, inclusion criteria and rules for ambiguous job descriptions.\n\nCreate a representative validation sample. Include different occupations, industries, seniority levels and ambiguous descriptions.\n\nEstablish a gold standard. Have two subject-matter experts independently classify the descriptions, preferably without seeing the AI predictions. Resolve disagreements through adjudication.\n\nMeasure inter-rater reliability. Use Cohen’s kappa for two reviewers or Krippendorff’s alpha for multiple reviewers.\n\nEvaluate AI performance. Compare AI classifications against the human-validated labels using accuracy, precision, recall, macro-F1 and a confusion matrix.\n\nConduct error and bias analysis. Identify systematically misclassified occupations, underrepresented categories and potential demographic or linguistic biases.\n\nEnsure reproducibility. Document the model version, prompts, classification rules and validation procedures. Repeat testing after significant changes.\n\nSources\n\n1. NIST – Artificial Intelligence Risk Management Framework (AI RMF 1.0)\nSupports representative testing, independent validation, bias assessment and continuous monitoring. \nNIST Publications\n+1\n\nhttps://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf\n\n2. International Labour Organization – International Standard Classification of Occupations (ISCO)\nProvides a standardized framework for classifying jobs according to tasks, duties and skill levels. \nILOSTAT\n\nhttps://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/\n\n3. Scikit-learn – Metrics and Scoring: Quantifying the Quality of Predictions\nExplains classification performance metrics and inter-rater agreement. \nscikit-learn 1.9.1 documentation\n\nhttps://scikit-learn.org/stable/modules/model_evaluation.html\n\n4. Scikit-learn – F1 Score\nExplains macro-F1 and other averaging methods relevant to imbalanced occupational categories. \nscikit-learn 1.10.0 documentation\n\nhttps://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html\n\nImportant methodological consideration: Keep the final validation dataset separate from examples used to develop or refine AI prompts.\n\nI have assumed you are classifying jobs rather than evaluating job applicants. The appropriate sample size and acceptance thresholds depend on your classification framework, research objectives and acceptable error rates; there is no universally applicable threshold.",
+  "links": [
+    {
+      "href": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf?utm_source=chatgpt.com",
+      "text": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+    },
+    {
+      "href": "https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/?utm_source=chatgpt.com",
+      "text": "https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/"
+    },
+    {
+      "href": "https://scikit-learn.org/stable/modules/model_evaluation.html?utm_source=chatgpt.com",
+      "text": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+    },
+    {
+      "href": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html?utm_source=chatgpt.com",
+      "text": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html"
+    }
+  ],
+  "sourceLabels": [
+    "NIST Publications\n+1",
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "ILOSTAT",
+    "https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/",
+    "scikit-learn 1.9.1 documentation",
+    "https://scikit-learn.org/stable/modules/model_evaluation.html",
+    "scikit-learn 1.10.0 documentation",
+    "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html"
+  ],
+  "cohort": "distribution",
+  "captureFormat": "Rendered answer text, visible citation labels and link targets. Temporary chat URL omitted."
+}

@@ -33,6 +33,8 @@ const mentionedToolId = isB2BSeoArticle
   ? "https://getmanov.com/tools/seo-roi-calculator/#application"
   : "https://getmanov.com/tools/session-saver/#software";
 
+const ownedResearch = frontmatter.ownedResearch === true;
+const personId = "https://getmanov.com/#ivan-getmanov";
 const articleSchema = {
   "@type": "Article",
   "@id": `${canonicalUrl}#article`,
@@ -54,9 +56,11 @@ const articleSchema = {
     name: "Ivan Getmanov",
     url: "https://getmanov.com/",
   },
-  mentions: {
-    "@id": mentionedToolId,
-  },
+  ...(ownedResearch ? {
+    author: { "@id": personId },
+    about: { "@id": "https://workworry.com/#organization" },
+    citation: (frontmatter.researchSources ?? []).map((url: string) => ({ "@type": "CreativeWork", url })),
+  } : { mentions: { "@id": mentionedToolId } }),
 };
 
 const toolSchema = isB2BSeoArticle
@@ -144,7 +148,10 @@ const structuredData = {
         },
       ],
     },
-    toolSchema,
+    ...(ownedResearch ? [
+      { "@type": "Person", "@id": personId, name: "Ivan Getmanov", url: "https://getmanov.com/" },
+      { "@type": "Organization", "@id": "https://workworry.com/#organization", name: "WorkWorry", url: "https://workworry.com/", founder: { "@id": personId } },
+    ] : [toolSchema]),
   ],
 };
 ---

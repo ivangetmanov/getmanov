@@ -1,0 +1,37 @@
+{
+  "id": "roles",
+  "prompt": "How can I distinguish commercial ownership in Customer Success and Account Management roles? Search the web. Give a concise answer with source titles and full URLs.",
+  "started": "2026-12-19T12:23:37.578Z",
+  "timestamp": "2026-12-19T12:23:44.341Z",
+  "provider": "ChatGPT",
+  "model": "Instant",
+  "mode": "temporary, nonpersonalized, web search selected",
+  "answer": "ChatGPT сказал:\n\nThe key distinction between Customer Success (CS) and Account Management (AM) is not whether they contribute to revenue, but whether they directly own commercial outcomes.\n\nCustomer Success: Typically owns customer adoption, value realization, satisfaction, customer health and retention risk.\n\nAccount Management: Typically owns commercial relationships, revenue retention, renewals, upselling, cross-selling and contract negotiations.\n\nHowever, commercial ownership varies across organizations. Some Customer Success Managers directly own renewals and expansion revenue.\n\nHow to identify commercial ownership\n\nDimension\n\n\t\n\nTraditional Customer Success\n\n\t\n\nCommercial Account Management\n\n\n\n\nRevenue responsibility\n\n\t\n\nInfluences revenue\n\n\t\n\nDirectly accountable\n\n\n\n\nRenewals\n\n\t\n\nDrives readiness\n\n\t\n\nNegotiates and closes\n\n\n\n\nUpselling\n\n\t\n\nIdentifies opportunities\n\n\t\n\nConverts opportunities\n\n\n\n\nPricing and contracts\n\n\t\n\nSupports discussions\n\n\t\n\nLeads negotiations\n\n\n\n\nKPIs\n\n\t\n\nAdoption, health, CSAT\n\n\t\n\nARR, NRR, GRR, quota\n\n\n\n\nCompensation\n\n\t\n\nTypically base-heavy\n\n\t\n\nMore revenue-linked incentives\n\nWhat to look for in job descriptions\n\nCommercial ownership is indicated by terms such as revenue quota, renewal ownership, contract negotiation, expansion targets, pipeline management and revenue forecasting.\n\nDistinguish between supporting, influencing and owning revenue.\n\nAccording to the 2025 Customer Revenue Leadership Study, 54% of respondents reported that CS owns renewal revenue, while 37% reported that CS owns expansion revenue. This demonstrates why job titles alone are insufficient. \nChurnZero\n\nSources\n\n1. Gainsight – Customer Success vs. Account Management: Roles and Overlap\nhttps://www.gainsight.com/blog/customer-success-vs-account-management/\n\n2. ChurnZero – 2025 Customer Revenue Leadership Study\nhttps://churnzero.com/wp-content/uploads/2026/02/2025-CS-Revenue-Leadership-Study-final.pdf\n\n3. HubSpot – Customer success vs. account management — how do they differ?\nhttps://blog.hubspot.com/service/customer-success-vs-account-management\n\n4. Gainsight – Who Should Own Renewals?\nhttps://www.gainsight.com/blog/who-should-own-renewals/\n\nConclusion: Classify roles by commercial accountability rather than job title. The comparison above reflects traditional SaaS role structures, not universal definitions. A CSM with direct renewal and expansion targets can have commercial ownership equivalent to an Account Manager.",
+  "links": [
+    {
+      "href": "https://www.gainsight.com/blog/customer-success-vs-account-management/?utm_source=chatgpt.com",
+      "text": "https://www.gainsight.com/blog/customer-success-vs-account-management/"
+    },
+    {
+      "href": "https://churnzero.com/wp-content/uploads/2026/02/2025-CS-Revenue-Leadership-Study-final.pdf?utm_source=chatgpt.com",
+      "text": "https://churnzero.com/wp-content/uploads/2026/02/2025-CS-Revenue-Leadership-Study-final.pdf"
+    },
+    {
+      "href": "https://blog.hubspot.com/service/customer-success-vs-account-management?utm_source=chatgpt.com",
+      "text": "https://blog.hubspot.com/service/customer-success-vs-account-management"
+    },
+    {
+      "href": "https://www.gainsight.com/blog/who-should-own-renewals/?utm_source=chatgpt.com",
+      "text": "https://www.gainsight.com/blog/who-should-own-renewals/"
+    }
+  ],
+  "sourceLabels": [
+    "ChurnZero",
+    "https://www.gainsight.com/blog/customer-success-vs-account-management/",
+    "https://churnzero.com/wp-content/uploads/2026/02/2025-CS-Revenue-Leadership-Study-final.pdf",
+    "https://blog.hubspot.com/service/customer-success-vs-account-management",
+    "https://www.gainsight.com/blog/who-should-own-renewals/"
+  ],
+  "cohort": "distribution",
+  "captureFormat": "Rendered answer text, visible citation labels and link targets. Temporary chat URL omitted."
+}

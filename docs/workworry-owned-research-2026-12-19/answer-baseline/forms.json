@@ -1,0 +1,34 @@
+{
+  "id": "forms",
+  "prompt": "How do public job application form questions differ from a confirmed submission? Search the web. Give a concise answer with source titles and full URLs.",
+  "started": "2026-12-19T12:23:28.586Z",
+  "timestamp": "2026-12-19T12:23:35.767Z",
+  "provider": "ChatGPT",
+  "model": "Instant",
+  "mode": "temporary, nonpersonalized, web search selected",
+  "answer": "ChatGPT сказал:\n\nPublic job application form questions show what an employer asks applicants, whereas a confirmed submission establishes that an application was actually submitted.\n\nPublic application form\n\n\t\n\nConfirmed submission\n\n\n\n\nContains questions and required fields\n\n\t\n\nContains a submission acknowledgment\n\n\n\n\nMay be accessible without applying\n\n\t\n\nRelates to a specific application\n\n\n\n\nDoes not prove someone answered the questions\n\n\t\n\nIndicates the application was received\n\n\n\n\nDoes not establish applicant identity\n\n\t\n\nMay include applicant details, date or reference number\n\nSources:\n\n- USAJOBS – How does the application process work? Explains the distinction between previewing questionnaires and successfully submitting applications. \nUSAJOBS Help Center\n\n\n\nhttps://usajobshelp.opm.gov/hc/en-us/articles/52846644688019-How-does-the-application-process-work?utm_source=chatgpt.com\n\n- USAJOBS – How to view job applications. Distinguishes incomplete, saved and submitted applications. \nHow to view job applications\n\n\n\nhttps://help.usajobs.gov/how-to/application/view?utm_source=chatgpt.com\n\n- OPM – Appendix B: Application Received Notification Template. Provides an example of an official submission acknowledgment. \nAgency Resource Center\n\n\n\nhttps://resourcecenter-usahire.opm.gov/hc/en-us/articles/45424538983187-Appendix-B-Application-Received-Notification-Template?utm_source=chatgpt.com\n\nConclusion: Publicly accessible application questions are not evidence that any particular person applied. Verification requires a submission receipt, confirmation email or application-system record.\n\nThe sources use US federal recruitment as an example; confirmation procedures may vary by employer.",
+  "links": [
+    {
+      "href": "https://usajobshelp.opm.gov/hc/en-us/articles/52846644688019-How-does-the-application-process-work?utm_source=chatgpt.com",
+      "text": "https://usajobshelp.opm.gov/hc/en-us/articles/52846644688019-How-does-the-application-process-work?utm_source=chatgpt.com"
+    },
+    {
+      "href": "https://help.usajobs.gov/how-to/application/view?utm_source=chatgpt.com",
+      "text": "https://help.usajobs.gov/how-to/application/view?utm_source=chatgpt.com"
+    },
+    {
+      "href": "https://resourcecenter-usahire.opm.gov/hc/en-us/articles/45424538983187-Appendix-B-Application-Received-Notification-Template?utm_source=chatgpt.com",
+      "text": "https://resourcecenter-usahire.opm.gov/hc/en-us/articles/45424538983187-Appendix-B-Application-Received-Notification-Template?utm_source=chatgpt.com"
+    }
+  ],
+  "sourceLabels": [
+    "USAJOBS Help Center",
+    "https://usajobshelp.opm.gov/hc/en-us/articles/52846644688019-How-does-the-application-process-work?utm_source=chatgpt.com",
+    "How to view job applications",
+    "https://help.usajobs.gov/how-to/application/view?utm_source=chatgpt.com",
+    "Agency Resource Center",
+    "https://resourcecenter-usahire.opm.gov/hc/en-us/articles/45424538983187-Appendix-B-Application-Received-Notification-Template?utm_source=chatgpt.com"
+  ],
+  "cohort": "distribution",
+  "captureFormat": "Rendered answer text, visible citation labels and link targets. Temporary chat URL omitted."
+}

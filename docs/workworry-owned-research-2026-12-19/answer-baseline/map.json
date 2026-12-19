@@ -1,0 +1,32 @@
+{
+  "id": "map",
+  "prompt": "How should job posting counts by occupation be interpreted when postings may repeat? Search the web. Give a concise answer with source titles and full URLs.",
+  "started": "2026-12-19T12:23:12.229Z",
+  "timestamp": "2026-12-19T12:23:17.682Z",
+  "provider": "ChatGPT",
+  "model": "Instant",
+  "mode": "temporary, nonpersonalized, web search selected",
+  "answer": "ChatGPT сказал:\n\nJob posting counts by occupation should be interpreted as indicators of advertised labour demand, not necessarily counts of unique job vacancies.\n\nRepeated advertisements, reposting, and publication across multiple platforms can inflate counts. Even after deduplication, one advertisement may represent multiple vacancies, and some vacancies may never be advertised online.\n\nFor occupational comparisons, differences in recruitment and reposting practices should therefore be considered.\n\nIdeally, postings should be deduplicated before analysis. Without dataset-specific methodology, the extent of duplicate counting cannot be established. \nEurostat\n+2\n\nSources:\n\nEurostat – Job vacancy rate by occupation and region: Explains duplicate counting and occupational coverage bias.\nhttps://ec.europa.eu/eurostat/web/statistics-under-development/topics/job-vacancy-rate-by-occupation-region\n\nOECD – How well do online job postings match national sources in European countries? (2024): Discusses deduplication and limitations of vacancy estimates.\nhttps://www.oecd.org/content/dam/oecd/en/publications/reports/2024/03/how-well-do-online-job-postings-match-national-sources-in-european-countries_5e6fb2bd/e1026d81-en.pdf\n\nEuropean Commission – Skills intelligence from online job advertisements: Distinguishes job advertisements from actual vacancies.\nhttps://joint-research-centre.ec.europa.eu/scientific-activities/employment/skills-intelligence-online-job-advertisements_en",
+  "links": [
+    {
+      "href": "https://ec.europa.eu/eurostat/web/statistics-under-development/topics/job-vacancy-rate-by-occupation-region?utm_source=chatgpt.com",
+      "text": "https://ec.europa.eu/eurostat/web/statistics-under-development/topics/job-vacancy-rate-by-occupation-region"
+    },
+    {
+      "href": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/03/how-well-do-online-job-postings-match-national-sources-in-european-countries_5e6fb2bd/e1026d81-en.pdf?utm_source=chatgpt.com",
+      "text": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/03/how-well-do-online-job-postings-match-national-sources-in-european-countries_5e6fb2bd/e1026d81-en.pdf"
+    },
+    {
+      "href": "https://joint-research-centre.ec.europa.eu/scientific-activities/employment/skills-intelligence-online-job-advertisements_en?utm_source=chatgpt.com",
+      "text": "https://joint-research-centre.ec.europa.eu/scientific-activities/employment/skills-intelligence-online-job-advertisements_en"
+    }
+  ],
+  "sourceLabels": [
+    "Eurostat\n+2",
+    "https://ec.europa.eu/eurostat/web/statistics-under-development/topics/job-vacancy-rate-by-occupation-region",
+    "https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/03/how-well-do-online-job-postings-match-national-sources-in-european-countries_5e6fb2bd/e1026d81-en.pdf",
+    "https://joint-research-centre.ec.europa.eu/scientific-activities/employment/skills-intelligence-online-job-advertisements_en"
+  ],
+  "cohort": "distribution",
+  "captureFormat": "Rendered answer text, visible citation labels and link targets. Temporary chat URL omitted."
+}
